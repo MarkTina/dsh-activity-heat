@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.17.1 — 2026-11-24
+
+**按设计系统 V2 落地实测走查修复（功能 / 数据结构不变）。**
+
+- **修复深色主题下卡片文字发暗**：V2 已改为轻玻璃，但旧的 `glassDecorate` 采样器仍在运行——采样到深色背景时给卡片加 `.ah-card--glass-light`（深墨 `--ah-ink` + `mix-blend-mode: multiply`），而 V2 又把深色主题卡底强制成深色 → 深底配深墨。现 V2 显式重置 `--ah-ink/--ah-ink-soft/--ah-ink-faint` 为宿主主题令牌、把 `.ah-card-title/.ah-card-sub/.ah-card-meta/.ah-card-time` 的 `mix-blend-mode` 重置为 `normal`，并在 `enhanceGlassCards` 首行短路（不再逐卡 `elementsFromPoint` 采样 + 生成位移贴图，同时省掉这部分开销）。
+- **修复侧栏悬停卡在深色主题下变成「亮白底 + 浅灰字」**：补齐宿主 0.16.2 的 `--dsw-alias-hovercard-bg` + `--dsw-alias-hovercard-label-*` 令牌覆盖（旧 `--dsw-hovercard-bg` 与 `_hoverTitle` 等类保留兼容），使插件内容所在卡在两种主题下都跟随正文配色。见 PITFALLS §13。
+- **运行中卡片上下内边距对称**：V2 已删除底部鲸鱼，但会话卡仍留 `padding: 13px 14px 18px 0`、工作区卡 `14px 16px 20px`（为鲸鱼预留的底部空白）。统一为上下 `12px`，三段式垂直居中。
+- **状态标识改为紧凑缺口圆弧转圈**：`StatusDot` 进行中从 14px 闭合圆环降到 10px（`border-top-color: transparent` + `ah-orbit .85s`），`StatusTag` 默认单行水平排布（不再竖排），与设计系统 `bundle.css` 的 `dsah-status--running` 完全一致。
+- **工作区卡（`GroupCard`）右侧列归位**：相对时间从左侧指标流（`renderMetaGroups`）移到右侧列，与会话卡「上热度条 + 下相对时间」同一栅格；右侧列改为纵向两行（热度条 + `#排名` 在上，时间在下），左侧指标流不再被时间挤断。
+- **默认纯色底**：`bgEnabled` 默认值 `true → false`（配置中心的外部 `pro-threads` 背景能力保留，用户可随时勾选开启），使「安静中性底」成为开箱默认，符合设计系统 §3.3。
+- **设计系统产物同步**：`designs/dsh-activity-heat/` 的 `bundle.css` / `bundle.js` / `SessionCard` / `WorkspaceCard` / `index.d.ts` / README 全部对齐插件实际渲染（提示词预览、迷你进度条指标流、右侧列、运行中蓝环、紧凑状态点）；`artifact.mjs check` 0 problems。
+- `pnpm test` 五项全绿。
+
 ## 0.17.0 — 2026-11-24
 
 **UI 视觉重构：按新设计系统收敛（功能 / 数据 / 结构不变，只改视觉层）。**

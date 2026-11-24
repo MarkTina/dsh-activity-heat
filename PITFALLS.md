@@ -224,11 +224,27 @@ emoji 带彩色和不同字重，和文字不在一个体系。统一用 13px、
 
 ### 13. 宿主行悬停卡是固定深色，插件内容会低对比
 
-- **现象**：侧栏会话行 hover 出来的卡是深色 `#2C2C2E`，插件内容用主题 token，在浅色主题下变成深灰字，看不清。
-  **根因**：宿主 HoverCard 硬编码 `--dsw-hovercard-bg:#2C2C2E`（类名 `_card_38jqx_9`），并用固定浅色写死行内的标题/时间/状态（`wnFoaW_hoverTitle{color:#fff}`、`_hoverPath/_hoverTime/#cfd3d6`、`_hoverStatus/#adb2b8`）。它假设所有 slot 内容都用浅色字。
+- **现象**：侧栏会话行 hover 出来的卡是深色 `#2C2C2E`，插件内容用主题 token，在浅色主题下变成深灰字，看不清。**升级宿主后复现过一次：卡又变回深色，插件内容仍低对比**。
+  **根因**：宿主 HoverCard 是**设计上恒深色的浮层**，不随明暗主题变。它的取色方式随版本变过：
+  - **0.16.2（当前）**：卡片类名 `_card_<hash>_<n>`（如 `_card_l6gf9_9`），背景 `background: var(--dsw-alias-hovercard-bg)`，卡片内文字 `--dsw-alias-hovercard-label-primary/secondary/tertiary`；这些令牌在主题文件（`dsh-client-ui-theme` 的 `design-platform.css`）里两个主题块**都写死**成 `static-neutral-bluish-850`(#2C2C2E) / `bluish-00`(#fff) 等。新版**不再有** `_hoverTitle/_hoverPath/_hoverTime/_hoverStatus` 独立文字类。
+  - **旧宿主**：直接 `--dsw-hovercard-bg:#2C2C2E`（类名 `_card_38jqx_9`），并用 `wnFoaW_hoverTitle{color:#fff}`、`_hoverPath/_hoverTime/#cfd3d6`、`_hoverStatus/#adb2b8` 写死浅色。
+  插件内容用的是正文主题 token（浅色主题=深字），落在深底上就低对比。
   **做法**：给插件内容根节点加 `.ah-hover-content`，用
-  `[class*="_card_"]:has(.ah-hover-content)` 覆盖 `--dsw-hovercard-bg: var(--dsw-alias-bg-base)`，并同时把 `[class*="_hoverTitle"]`、`[class*="_hoverPath"]`、`[class*="_hoverTime"]`、`[class*="_hoverStatus"]` 改回 `label-primary/secondary`。**只改背景不改文字会白底白字**。
-  **注意**：`38jqx` / `wnFoaW` 是构建 hash，插件用 `[class*="_card_"]`、`[class*="_hoverTitle"]` 这类 local 名后缀匹配；宿主升级若改了 local 名，卡又会变深，需重新核对后缀。
+  `[class*="_card_"]:has(.ah-hover-content)` 覆盖**两代**变量名：0.16.2 的 `--dsw-alias-hovercard-bg` + `--dsw-alias-hovercard-label-*`（→ `bg-base` / `label-primary/secondary/tertiary`），旧宿主的 `--dsw-hovercard-bg` + `_hoverTitle/_hoverPath/_hoverTime/_hoverStatus` 类。**只改背景不改文字会白底白字**（宿主原生渲染的状态行用卡片标签令牌）。
+  **注意**：`38jqx`/`l6gf9`/`wnFoaW` 都是构建 hash，插件用 `[class*="_card_"]` 这类 local 名后缀匹配；宿主升级若改了 local 名或令牌名，卡又会变深，需重新核对（本次即因 0.16.2 把 `--dsw-hovercard-bg` 换成 `--dsw-alias-hovercard-bg`、删掉 `_hoverTitle` 等类而失效）。
+
+### 14. V2 轻玻璃上线后深色主题文字发暗（JS 采样墨色 × CSS 主题底色打架）
+
+- **现象**：0.17.0 换成 V2 轻玻璃后，深色主题下面板卡片标题/副标题明显发暗、对比度不足；同屏侧栏悬停卡变成「亮白底 + 极浅灰字」几乎看不清。
+  **根因**：两套明暗判定同时存在——
+  1. `glassDecorate` 仍在跑，按 `glassSampleBackdrop` 采样背景平均亮度，`luma >= 0.5` 就给卡加 `.ah-card--glass-light`。这个 class 会写死 `--ah-ink: rgba(14,18,26,.94)`（深墨）并给 `.ah-card-title/-sub/-meta/-time` 加 `mix-blend-mode: multiply`。
+  2. V2 又把深色主题的卡底强制成 `color-mix(bg-base 90%)`（`#1c1c1e` 系）。
+  → 深色卡底 + 深墨文字 + 正片叠底 = 不可读。悬停卡那侧同理：插件只覆盖了旧变量名，宿主 0.16.2 的新令牌没被覆盖，背景按 `bg-base` 变亮而宿主卡片标签令牌仍是写死浅色。
+  **做法**：
+  - `AH_CSS_V2` 里显式重置 `--ah-ink / --ah-ink-soft / --ah-ink-faint` 为 `--dsw-alias-label-primary/secondary/tertiary`（浅色/深色主题各一组），并把 `.ah-card-title,.ah-card-sub,.ah-card-meta,.ah-card-time` 的 `mix-blend-mode` 强制 `normal !important`。
+  - `enhanceGlassCards(root)` **首行 `if (AH_CSS_V2) return;`**：V2 生效时完全不采样背景、不生成位移贴图、不加玻璃 class（顺带省掉每卡 `elementsFromPoint` 与 canvas 开销）。
+  - 悬停卡按 §13 覆盖两代令牌（0.17.1 已补）。
+  **注意**：`glassDecorate` / `glassSampleBackdrop` / `glassBuildMap` / `feDisplacementMap` 的定义**不能删**——`test/panel.cjs` 第 7 节有源码静态断言引用它们；删定义要同时改测试。**今后卡内文字颜色只走 `--dsw-alias-label-*`，禁止再用 `mix-blend-mode` 做文字着色**（VETO D-008）。
 
 ---
 

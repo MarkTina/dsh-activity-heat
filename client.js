@@ -1244,13 +1244,28 @@ function build(require) {
     '@media (hover: hover){.ah-heat-ring:hover{filter:brightness(1.14) saturate(1.08);}}',
 
     /* ---------- 宿主行悬停卡：从固定深色改为跟随主题 ----------
-     * 宿主的 HoverCard 硬编码 --dsw-hovercard-bg:#2C2C2E，并用 #fff/#cfd3d6 写死标题/时间/
-     * 状态的文字色（类名 wnFoaW_hoverTitle 等）。插件内容用的是主题 token，在深色卡上
-     * 反而变成深字低对比。这里用 :has(.ah-hover-content) 精确定位"装了本插件内容的卡"，
-     * 把底色与宿主那几行文字一起改回主题色。宿主升级若改了 local 名，需要同步这些选择器。
+     * 宿主 HoverCard 是固定的深色浮层：背景走令牌 `--dsw-alias-hovercard-bg`
+     * （主题里两个主题块都写死成 static-neutral-bluish-850 = #2C2C2E），卡片内文字
+     * 走 `--dsw-alias-hovercard-label-primary/secondary/tertiary`（写死浅色）。
+     * 插件内容用的是正文主题 token（浅色主题=深字），落在深底上就低对比。
+     * 这里用 :has(.ah-hover-content) 精确锁定"装了本插件内容的卡"，把背景与卡片内
+     * 文字令牌一起改回正文主题色，浅色主题下即白卡深字。
+     *
+     * 兼容两代宿主：
+     *  - 0.16.2 起：`--dsw-alias-hovercard-bg` + `--dsw-alias-hovercard-label-*`（当前主路径）。
+     *  - 旧宿主：`--dsw-hovercard-bg:#2C2C2E` + `_hoverTitle/_hoverPath/_hoverTime/_hoverStatus`
+     *    独立文字类；这两套一并保留，旧版宿主上仍生效，新版上多余但无害。
+     * 宿主升级若改了令牌名或类名后缀，卡会重新变深，需重新核对（见 PITFALLS §13）。
      */
-    '[class*="_card_"]:has(.ah-hover-content){--dsw-hovercard-bg:var(--dsw-alias-bg-base, #fff);',
+    '[class*="_card_"]:has(.ah-hover-content){',
+    '--dsw-alias-hovercard-bg:var(--dsw-alias-bg-base, #fff);',
+    '--dsw-alias-hovercard-label-primary:var(--dsw-alias-label-primary);',
+    '--dsw-alias-hovercard-label-secondary:var(--dsw-alias-label-secondary);',
+    '--dsw-alias-hovercard-label-tertiary:var(--dsw-alias-label-tertiary);',
+    /* 旧宿主变量名，保留兼容 */
+    '--dsw-hovercard-bg:var(--dsw-alias-bg-base, #fff);',
     'color:var(--dsw-alias-label-primary);}',
+    /* 旧宿主独立文字类（新版已无这些类，留作兼容） */
     '[class*="_card_"]:has(.ah-hover-content) [class*="_hoverTitle"]{color:var(--dsw-alias-label-primary);}',
     '[class*="_card_"]:has(.ah-hover-content) [class*="_hoverPath"],',
     '[class*="_card_"]:has(.ah-hover-content) [class*="_hoverTime"],',
@@ -1319,7 +1334,10 @@ function build(require) {
     '.ah-shell{background-color:var(--dsw-alias-bg-base,#fff);}',
 
     /* ---------- 卡片：轻玻璃（着色 + 单层投影 + 发丝描边），去掉七层折射与跑马灯 ---------- */
-    '.ah-card{',
+    '.ah-card,.ah-card--glass-light,.ah-card--glass-dark{',
+    '--ah-ink:var(--dsw-alias-label-primary,#16181d)!important;',
+    '--ah-ink-soft:var(--dsw-alias-label-secondary,#545557)!important;',
+    '--ah-ink-faint:var(--dsw-alias-label-tertiary,#6b7079)!important;',
     'border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 92%,transparent)!important;',
     'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 88%,transparent)!important;',
     'background-image:none!important;',
@@ -1328,22 +1346,29 @@ function build(require) {
     'border-radius:12px!important;',
     'transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 220ms cubic-bezier(.2,.8,.2,1),border-color 180ms cubic-bezier(.2,.8,.2,1)!important;',
     '}',
-    'body[data-ds-dark-theme] .ah-card{',
+    'body[data-ds-dark-theme] .ah-card,body[data-ds-dark-theme] .ah-card--glass-light,body[data-ds-dark-theme] .ah-card--glass-dark{',
+    '--ah-ink:var(--dsw-alias-label-primary,#f5f5f7)!important;',
+    '--ah-ink-soft:var(--dsw-alias-label-secondary,#c7c9cf)!important;',
+    '--ah-ink-faint:var(--dsw-alias-label-tertiary,#9a9da6)!important;',
     'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#1c1c1e) 90%,transparent)!important;',
     'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#33333a) 92%,transparent)!important;',
     'box-shadow:0 8px 22px -14px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)!important;',
     '}',
+    '.ah-card-title,.ah-card-sub,.ah-card-meta,.ah-card-time{mix-blend-mode:normal!important;}',
     '.ah-card::before{display:none!important;}',
     '@media (hover:hover){',
     '.ah-card:hover{transform:translateY(-1px)!important;',
     'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 30%,var(--dsw-alias-border-l1,#e2e5ea))!important;',
     'box-shadow:0 14px 30px -16px rgba(15,23,42,.28),0 3px 8px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.5)!important;',
     'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}',
+    'body[data-ds-dark-theme] .ah-card:hover{',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 38%,var(--dsw-alias-border-l1,#33333a))!important;',
+    'box-shadow:0 14px 30px -16px rgba(0,0,0,.7),0 3px 8px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)!important;}',
     '}',
     '.ah-card:active{transform:translateY(0) scale(.997)!important;}',
 
     /* 运行中卡片：去掉三色跑马灯与厚重外框，改一条克制的蓝色描边 + 极淡光晕 */
-    '.ah-card--running{border:none!important;background-color:transparent!important;box-shadow:none!important;}',
+    '.ah-card--running,body[data-ds-dark-theme] .ah-card--running{border:none!important;background-color:transparent!important;box-shadow:none!important;}',
     '.ah-card--running::before{display:none!important;}',
 
     /* 标题：字重 500（用户要求减轻），等宽数字交给 meta */
@@ -1356,8 +1381,9 @@ function build(require) {
     '.ah-meter-fill{opacity:1!important;filter:none!important;}',
     '.ah-water-head::after{display:none!important;}', /* 去掉末端散开的圈圈 */
 
-    /* ---------- 状态点/标签：颜色走状态令牌即可，去掉自绘鲸尾残留 ---------- */
+    /* ---------- 状态点/标签：颜色走状态令牌即可，进行中用紧凑缺口圆弧转圈 ---------- */
     '.ah-status-tag{font-weight:600!important;}',
+    '.ah-status-dot[data-state="ongoing"]{border-top-color:transparent!important;animation:ah-orbit .85s linear infinite;}',
 
     /* ---------- 顶部工具栏：一套玻璃控件表面，选中只叠蓝 ---------- */
     '.ah-seg,.ah-count,.ah-tab{',
@@ -1382,7 +1408,7 @@ function build(require) {
 
     /* ---------- 减少动态 ---------- */
     '@media (prefers-reduced-motion: reduce){',
-    '.ah-card,.ah-card:hover,.ah-meter-fill,.ah-meter-fill::before,.ah-water-head{animation:none!important;transition:none!important;transform:none!important;}',
+    '.ah-card,.ah-card:hover,.ah-meter-fill,.ah-meter-fill::before,.ah-water-head,.ah-status-dot[data-state="ongoing"]{animation:none!important;transition:none!important;transform:none!important;}',
     '}',
   ].join('');
 
@@ -1662,8 +1688,11 @@ function build(require) {
     } catch (ignored) { /* 单卡失败不影响其它卡 */ }
   }
 
-  /** 遍历一个子树里的所有卡片并套玻璃；首次调用时启动主题监听。 */
+  /** 遍历一个子树里的所有卡片并套玻璃；首次调用时启动主题监听。
+   * 设计系统 V2（轻玻璃）由 CSS 主题令牌直接驱动明暗，不再逐卡采样 elementsFromPoint 与生成位移贴图。
+   */
   function enhanceGlassCards(root) {
+    if (AH_CSS_V2) return;
     try {
       if (!root || !root.querySelectorAll) return;
       glassStartThemeWatch();
@@ -3422,7 +3451,7 @@ function build(require) {
   function StatusDot(props) {
     var state = (props && props.state) || 'idle';
     var size = props && props.size;
-    var d = size || (state === 'ongoing' ? 14 : 10);
+    var d = size || (state === 'ongoing' ? 10 : 8);
     var color = state === 'warning'
       ? 'var(--dsw-alias-state-warn-primary, #f59e0b)'
       : state === 'done'
@@ -3437,7 +3466,8 @@ function build(require) {
       style: {
         display: 'inline-flex', width: d, height: d, flex: 'none', borderRadius: 999,
         background: state === 'ongoing' ? 'transparent' : color,
-        border: state === 'ongoing' ? '2px solid ' + color : 'none',
+        border: state === 'ongoing' ? '1.6px solid ' + color : 'none',
+        borderTopColor: state === 'ongoing' ? 'transparent' : undefined,
         boxSizing: 'border-box',
       },
     });
@@ -5596,7 +5626,7 @@ function build(require) {
     // 会话是否有可见状态（归档/空闲不显示）
     var hasStatus = session.archived !== true && session.primaryState !== 'idle';
 
-    // 状态栈：主状态（原生六态）+ 可叠加的「N 子智能体」；两处复用同一份
+    // 状态栈：主状态（原生六态）+ 可叠加的「N 子智能体」；两处复用同一份（V2 改为单行水平紧凑排布）
     var statusStack = function (mt) {
       if (!hasStatus) return null;
       return React.createElement('span', {
@@ -5604,10 +5634,10 @@ function build(require) {
         style: { display: 'flex', flexDirection: 'column', gap: 2, marginTop: mt, alignItems: 'center', maxWidth: '100%', minWidth: 0 },
       },
         session.statusItems[0].key.indexOf('status.subagentsRunning') === 0
-          ? React.createElement(SubagentTag, { count: session.runningSubagentCount, compact: true, stacked: true })
-          : React.createElement(StatusTag, { items: session.statusItems, stacked: true }),
+          ? React.createElement(SubagentTag, { count: session.runningSubagentCount, compact: true, stacked: false })
+          : React.createElement(StatusTag, { items: session.statusItems, stacked: false }),
         session.statusItems.length > 1
-          ? React.createElement(SubagentTag, { count: session.runningSubagentCount, compact: true, stacked: true })
+          ? React.createElement(SubagentTag, { count: session.runningSubagentCount, compact: true, stacked: false })
           : null);
     };
 
@@ -5742,7 +5772,7 @@ function build(require) {
       alignItems: 'stretch',
       gap: 12,
       width: '100%',
-      padding: activeRunning ? '13px 14px 18px 0' : '10px 14px 10px 0',
+      padding: '12px 14px 12px 0',
       // 运行中时由外层容器控制间距和边框，按钮自身不再留 margin
       margin: activeRunning ? 0 : '0 0 var(--ah-card-gap, 12px)',
       borderRadius: 'var(--ah-card-radius, 12px)',
@@ -5863,11 +5893,7 @@ function build(require) {
         durationText(group.wallMs),
       ));
     }
-    groupC.push(React.createElement('span', {
-      key: 'at',
-      style: { whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' },
-    }, relativeOf(group.at, now)));
-    groups.push(groupC);
+    if (groupC.length) groups.push(groupC);
 
     var metaRow = renderMetaGroups(groups);
 
@@ -5899,7 +5925,7 @@ function build(require) {
           alignItems: 'center',
           gap: 14,
           width: '100%',
-          padding: running ? '14px 16px 20px' : '12px 16px',
+          padding: '12px 16px',
           // 运行中时由外层容器控制间距和边框，按钮自身不再留 margin
           margin: running ? 0 : '0 0 var(--ah-card-gap, 12px)',
           borderRadius: 'var(--ah-card-radius, 12px)',
@@ -5916,7 +5942,7 @@ function build(require) {
       },
       React.createElement(
         'span',
-        { key: 'body', style: { display: 'flex', flexDirection: 'column', gap: 2, flex: '1 1 auto', minWidth: 0 } },
+        { key: 'body', style: { display: 'flex', flexDirection: 'column', gap: 3, flex: '1 1 auto', minWidth: 0 } },
         React.createElement('span', {
           style: { display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 },
         },
@@ -5958,24 +5984,50 @@ function build(require) {
       ),
       React.createElement(
         'span',
-        { key: 'right', style: { flex: 'none', display: 'flex', alignItems: 'center', gap: 10 } },
-        React.createElement(HeatMeter, { level: group.level, ratio: group.ratio, showLabel: true, width: 100, height: 12 }),
-        React.createElement('span', {
+        {
+          key: 'right',
           style: {
             flex: 'none',
-            minWidth: 26,
-            padding: '1px 6px',
-            borderRadius: 6,
-            fontSize: '0.74em',
-            lineHeight: '20px',
-            textAlign: 'center',
-            color: UI.textSecondary,
-            background: 'color-mix(in srgb, var(--dsw-specific-menu, rgba(127,127,127,0.08)) 62%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--dsw-alias-border-l1, rgba(127,127,127,0.18)) 68%, transparent)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.10)',
-            opacity: rank <= 3 ? 1 : 0.6,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+            gap: 4,
           },
-        }, '#' + rank),
+        },
+        React.createElement('span', {
+          style: { display: 'flex', alignItems: 'center', gap: 8 },
+        },
+          React.createElement(HeatMeter, { level: group.level, ratio: group.ratio, showLabel: true, width: 96, height: 12 }),
+          React.createElement('span', {
+            style: {
+              flex: 'none',
+              minWidth: 26,
+              padding: '1px 6px',
+              borderRadius: 6,
+              fontSize: '0.74em',
+              lineHeight: '20px',
+              textAlign: 'center',
+              color: UI.textSecondary,
+              background: 'color-mix(in srgb, var(--dsw-specific-menu, rgba(127,127,127,0.08)) 62%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--dsw-alias-border-l1, rgba(127,127,127,0.18)) 68%, transparent)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.10)',
+              opacity: rank <= 3 ? 1 : 0.6,
+            },
+          }, '#' + rank),
+        ),
+        React.createElement('span', {
+          className: 'ah-card-time',
+          style: {
+            width: '100%',
+            textAlign: 'right',
+            fontSize: '0.8em',
+            lineHeight: '18px',
+            color: 'var(--ah-ink-faint, ' + UI.textTertiary + ')',
+            fontVariantNumeric: 'tabular-nums',
+            whiteSpace: 'nowrap',
+          },
+        }, relativeOf(group.at, now)),
       ),
     );
 
@@ -6235,11 +6287,11 @@ function build(require) {
     var toastState = React.useState(null);
     var toast = toastState[0];
     var setToast = toastState[1];
-    // 背景 / 中间层 / UI 配置（持久化到 localStorage）；open 控制配置中心弹窗
+    // 背景 / 中间层 / UI 配置（持久化到 localStorage）；open 控制配置中心弹窗（设计系统 V2 默认纯色底 bgEnabled: false）
     var cfgState = React.useState(function () {
       return {
         open: false,
-        bgEnabled: prefOf('bgEnabled', true),
+        bgEnabled: prefOf('bgEnabled', false),
         bgEmbed: prefOf('bgEmbed', DEFAULT_BG_EMBED),
         scrimColor: prefOf('scrimColor', '#ffffff'),
         scrimOpacity: prefOf('scrimOpacity', 0.45),
@@ -6253,7 +6305,7 @@ function build(require) {
     var setCfg = cfgState[1];
     var readCfgPrefs = function () {
       return {
-        bgEnabled: prefOf('bgEnabled', true),
+        bgEnabled: prefOf('bgEnabled', false),
         bgEmbed: prefOf('bgEmbed', DEFAULT_BG_EMBED),
         scrimColor: prefOf('scrimColor', '#ffffff'),
         scrimOpacity: prefOf('scrimOpacity', 0.45),
@@ -6273,7 +6325,7 @@ function build(require) {
       setCfg(Object.assign({}, cfg, { open: false }));
     };
     var resetSettings = function () {
-      setCfg({ open: true, bgEnabled: true, bgEmbed: DEFAULT_BG_EMBED, scrimColor: '#ffffff', scrimOpacity: 0.45, scrimBlur: 10, cardGap: 12, cardRadius: 12, bgOpacity: 1 });
+      setCfg({ open: true, bgEnabled: false, bgEmbed: DEFAULT_BG_EMBED, scrimColor: '#ffffff', scrimOpacity: 0.45, scrimBlur: 10, cardGap: 12, cardRadius: 12, bgOpacity: 1 });
     };
     var importSettings = function (obj) {
       if (!obj || typeof obj !== 'object') return;

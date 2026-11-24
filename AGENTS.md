@@ -64,6 +64,8 @@ test/               五项免依赖自检
 6. **右键菜单/对话框必须 portal 到 `document.body`**：列表是 `overflow:auto` 容器，原地渲染会被裁剪。写操作逐项做能力检测（`uiWorkspace.pin/archive/fork`、`sessions.using`），缺方法只禁用对应项，不要让整份菜单消失或抛错。
 7. **改 UI/UX 前先读 [DESIGN.md](DESIGN.md)**：颜色、动效、布局的红线（§2）不得违反；必须破例时先改纲领并写清理由。任何新偏差补进 [VETO-LIST.md](VETO-LIST.md)，否则同类问题会再次出现。
 8. **严格按 DSH 官方插件规范**（随包手册 `@deepseek-ai/dsh-agent-preset/skills/cordis-plugin-development/`）：bundle 用 `dsh.bundle.patch`、UI 插件声明 `dsh.client` + `./client`。但本 DSH 版本有两条实测约束：**不要声明插件级 `inject:['slots']`**（profile 静态 entry 会 pending、冷启动不 apply，改用 `ctx.get('slots')` 轮询）；**整个 `client.js` 必须用 IIFE 包裹**——宿主把多个插件的 client.js 拼进同一脚本作用域，顶层函数名（如 `build`）会互相覆盖（envhub 的 `build` 曾覆盖我们的，导致本插件永不 apply）。**禁止 require Harness Client 包**，不要抢宿主 single 席位。详见 [PITFALLS.md](PITFALLS.md) §一.6/§一.7。
+9. **视觉改动优先落在 `AH_CSS_V2` 覆写段**（`AH_CSS` 之后注入，同名选择器 + `!important`）。0.17.x 起当前生效的视觉全在 V2；`AH_CSS` 里的七层液态玻璃、鲸鱼、三色跑马灯仅作历史保留，整段删 V2 即可回退。**卡内文字颜色只走 `--dsw-alias-label-*`，禁止再用 `mix-blend-mode`（multiply/plus-lighter）做文字着色**——它会与主题底色打架，深色主题直接把标题压暗（VETO D-008 / PITFALLS §14）。
+10. **外部 `pro-threads` 背景默认关闭**（`bgEnabled: false`）。要改默认值先看 VETO D-009；`cfgState` / `readCfgPrefs` / `resetSettings` 三处默认值必须同步。
 
 ## 验证规则（验收分级，本项目具体化）
 

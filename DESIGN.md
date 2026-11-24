@@ -23,8 +23,8 @@
 
 1. **装饰性色相禁用。** 紫、青、粉、橙不得出现在面板背景、卡片、边框、按钮、徽章、状态标签上。允许的色相只有：蓝（热度/运行/主操作）、绿（已完成）、红（危险操作）、琥珀（等待审批/计划待审/等待回答、上下文压力）、中性灰（空闲）。多色只允许出现在耗时卡的图表里（见 §7 例外）。
 2. **热度必须整条可见。** 禁止把竖条渐变到纯白或透明，禁止再乘档位 `opacity`。低档也要能看出完整长度；靠"下半截刷白"做质感会让条直接消失。
-3. **不做抢注意力的动效。** 无扫光、无循环闪烁（运行中光带、底部鲸鱼与热度条水流是例外）、常规过渡 ≤ 320ms。同一屏不要出现第二个持续动画。
-4. **面板不自绘背景。** 无渐变、无光斑、无纹理，面板用纯色底（`--dsw-alias-bg-base`，浅色=白），玻璃直接叠底色。要在卡片上做磨砂，背后必须有可模糊的内容，否则别假装有。**卡片液态玻璃的 `backdrop-filter`/边缘折射只在背后有可模糊内容时才有视觉；面板背后是纯色时，呈现的是着色 + 边缘光 + 投影，不伪造折射。** **例外（用户要求，实验）：面板可嵌入外部 `pro-threads` 场景（`.ah-threads-bg` → `<pro-threads scene="mobius" palette="paper">`，iframe 内绘制、`z-index:-1`、`pointer-events:none`，失败/离线退回纯色底）；这是外部资源嵌入，不是本插件自绘 CSS 渐变/纹理。**
+3. **不做抢注意力的动效。** 无扫光、无循环闪烁（运行中光带与热度条水流是例外）、常规过渡 ≤ 320ms。同一屏不要出现第二个持续动画。**（0.17.0 起底部鲸鱼群已按用户要求移除，不再是例外。）**
+4. **面板不自绘背景。** 无渐变、无光斑、无纹理，面板用纯色底（`--dsw-alias-bg-base`，浅色=白），玻璃直接叠底色。要在卡片上做磨砂，背后必须有可模糊的内容，否则别假装有。**0.17.x 的轻玻璃不做 `backdrop-filter` 与边缘折射**（见 §5）。**例外（用户要求，实验）：面板可嵌入外部 `pro-threads` 场景（`.ah-threads-bg` → `<pro-threads scene="mobius" palette="paper">`，iframe 内绘制、`z-index:-1`、`pointer-events:none`，失败/离线退回纯色底）；这是外部资源嵌入，不是本插件自绘 CSS 渐变/纹理。该能力 0.17.1 起默认关闭（`bgEnabled: false`），需在配置中心勾选才启用。**
 
 ## 3. 色板与令牌
 
@@ -74,16 +74,32 @@ linear-gradient(180deg,
 
 | 层级 | 背景 | 描边 | 光影 | 用在哪 |
 |---|---|---|---|---|
-| 面板 | 纯色底 + pro-threads 背景层（外部嵌入，实验） | 无 | 无 | `.ah-shell` / `.ah-threads-bg` |
+| 面板 | 纯色底（外部 `pro-threads` 背景层默认关闭） | 无 | 无 | `.ah-shell` / `.ah-threads-bg` |
 | 背景中间层 scrim | 用户配置颜色 + 不透明度（默认白 45%） | 无 | `backdrop-filter: blur(用户配置，默认 10px)` | `.ah-scrim`（背景与列表之间） |
-| 卡片 | 液态玻璃（见下方「卡片液态玻璃」） | border-l1 **92%** | 体积投影 + 三重边缘光 + backdrop 模糊提亮 | 会话/工作区卡片 |
+| 卡片 | **轻玻璃**（见下方「V2 轻玻璃」） | 1px `border-l1` **92%** | 单层体积投影 + 顶部 1px 受光 | 会话/工作区卡片 |
 | 浮层 | specific-menu **88%** | 0.5px / 80% | `--dsw-shadow-lv3` + inset 高光 | 悬浮卡（tokens/耗时） |
 | 菜单 / 对话框 / toast | specific-menu **92%** | 0.5px / 80% | `--dsw-shadow-lv3` | 操作层 |
 | 芯片 / 徽章 / 数量 | 透明或 8~16% 蓝 | 透明或 16% 蓝 | 无 | 小面积强调 |
 | 顶部工具栏（主行 + 筛选行） | 无（透明，叠面板底） | 底边 1px 发丝（仅在筛选行下） | 无 | `.ah-primary-row` / `.ah-secondary-row` |
-| 侧栏行悬停卡（宿主） | 覆盖 `--dsw-hovercard-bg` → `bg-base` | 无（宿主） | `--dsw-shadow-lv3`（宿主） | `sidebar.session.row.hover` |
+| 侧栏行悬停卡（宿主） | 覆盖 `--dsw-alias-hovercard-bg` → `bg-base`（旧宿主兼容 `--dsw-hovercard-bg`） | 无（宿主） | `--dsw-shadow-lv3`（宿主） | `sidebar.session.row.hover` |
 
-**卡片液态玻璃（`.ah-card`）——一套材质，七层**
+**V2 轻玻璃（`.ah-card`，0.17.0 起当前生效）**
+
+```css
+border:        1px solid color-mix(border-l1 92%, transparent)
+background:    color-mix(bg-base 88%, transparent)      /* 深色主题 90% */
+box-shadow:    0 8px 22px -14px rgba(15,23,42,.22), 0 2px 6px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.5)
+backdrop-filter: none                                    /* 不做模糊、不做折射 */
+border-radius: 12px
+```
+
+1. **明暗只由 CSS 主题令牌决定**：墨色 = `--ah-ink / --ah-ink-soft / --ah-ink-faint` ← `--dsw-alias-label-primary/secondary/tertiary`，深浅主题各自取对应令牌。**不再由 JS 采样背景亮度反推墨色**（VETO D-008）。
+2. **文字禁止混合模式**：`.ah-card-title/-sub/-meta/-time` 的 `mix-blend-mode` 强制 `normal`。`multiply` 叠深色卡底会让标题发暗不可读（这正是 0.17.1 修掉的 bug）。
+3. **悬停**：`translateY(-1px)` + 投影加深 + 描边转蓝（浅色 30% / 深色 38%）；按下 `translateY(0) scale(.997)`。
+4. **运行中**：卡片本身透明（由 `RunningFrame` 提供外框），外框 = `1.5px solid blue-500 55%` + `0 0 8px blue-500 22%` 光晕；光带用 `mask` 镂空成 1px 边框环，`conic-gradient` 单色蓝（仅从 250° 到 320° 有颜色），`ah-orbit 3.4s linear infinite`。**没有鲸鱼、没有三色跑马灯、不呼吸。**
+5. `glassDecorate` / `glassSampleBackdrop` / `glassBuildMap` / SVG `feDisplacementMap` 定义保留（测试静态断言仍引用），但 `enhanceGlassCards` 在 V2 生效时首行短路，浏览器里不会再执行采样与贴图生成。
+
+**历史：七层液态玻璃（0.10.0–0.16.x，已被 V2 覆盖，仅作回退参考）**
 
 1. **投影**：多层体积投影撑起厚度（外阴影 `0 10px 26px -12px` / `0 2px 6px` + 顶部受光）。
 2. **模糊与提亮**：`backdrop-filter: blur(2px) saturate(180%) brightness(1.06)`（浅色玻璃）/ `saturate(160%) brightness(.8)`（深色玻璃）。**性能：静态卡片不挂 `backdrop-filter`（只靠着色+边缘光+投影，面板为纯色底，视觉仍是玻璃）；仅悬停的单张卡启用模糊+折射。**
@@ -114,8 +130,7 @@ linear-gradient(180deg,
 
 > **禁止**：对象用"实心白块"、范围用"裸文字"、筛选用"实蓝胶囊"——三种材质混在一行就是这次被指出的问题。也禁止用 `border-radius:0` 的无底文字 tab，那属于上一版已废弃的下划线方案。
 
-宿主 HoverCard 原本硬编码 `--dsw-hovercard-bg:#2C2C2E` 且标题/时间写死 `#fff`/`#cfd3d6`。本插件用
-`[class*="_card_"]:has(.ah-hover-content)` 精确定位"装了本插件内容的卡"，把底色和那几行宿主文字一起改回主题色，所以浅色主题下是白卡。**不要**在只改背景不文字，会出现白底白字。
+> 宿主 HoverCard **是设计上恒深色的浮层**：0.16.2 起背景走 `--dsw-alias-hovercard-bg`（主题里两个主题块都写死 `#2C2C2E`），卡内文字走 `--dsw-alias-hovercard-label-primary/secondary/tertiary`（写死浅色）；旧宿主是 `--dsw-hovercard-bg:#2C2C2E` + `_hoverTitle/_hoverPath/_hoverTime/_hoverStatus` 独立文字类。本插件用 `[class*="_card_"]:has(.ah-hover-content)` 精确定位"装了本插件内容的卡"，**两代变量名一起覆盖**（新令牌 → `bg-base` / `label-primary/secondary/tertiary`，旧名保留兼容），使浅色主题下是白卡深字、深色主题下随主题变深底浅字。**不要**只改背景不改文字，会出现白底白字。宿主升级若改了令牌名或类名后缀，卡会重新变深（见 PITFALLS §13）。
 
 悬停：卡片 `translateY(-1px)` + 外发光 + 磨砂层 `opacity 0→1`；按下 `translateY(0) scale(.995)`。**没有扫光。**
 
@@ -128,12 +143,14 @@ linear-gradient(180deg,
 | 等待审批 | warning 橙点 +「等待审批」 | `pendingInteraction.kind === 'approval'` |
 | 计划待审 | warning 橙点 +「计划待审」 | `pendingInteraction.kind === 'plan-review'` |
 | 等待回答 | warning 橙点 +「等待回答」 | `pendingInteraction.kind === 'question'` |
-| 进行中 | ongoing 蓝色转圈 +「进行中」 | `running === true` |
+| 进行中 | ongoing 蓝色缺口圆弧转圈（10px）+「进行中」 | `running === true` |
 | 子智能体运行中 | ongoing +「{n} 个子智能体运行中」 | `runningSubagentCount > 0`（可叠加） |
 | 已完成 | done 绿点 +「已完成」 | `completionUnread === true` |
 | 空闲 | idle 灰点；行内不显示点 | 其它 |
 
 - 视觉用**本地 `StatusDot`**（转圈/点/对勾与颜色语义对齐宿主），颜色一律走 `--dsw-alias-state-*` / `--color-blue-500` 令牌。**不要再 require 宿主 `@deepseek-ai/dsh-client-ui-primitives`**：官方规范禁止加载 Harness Client 包，且其抛错会把整个 slot 条目打空。
+- **进行中圆环规格（0.17.1）**：直径 **10px**（子代理 10 / 普通态 8），`1.6px solid blue-500` + `border-top-color: transparent`（缺口圆弧，非闭合圆环），`animation: ah-orbit .85s linear infinite`。与设计系统 `dsah-status--running` 完全一致；`prefers-reduced-motion` 下停转。
+- **状态标签默认单行水平排布**（`stacked: false`）：点 + 文字 `inline-flex` `gap: 5px`；仅在 rail 内且需要纵向堆叠主状态与子代理时才允许 `flex-direction: column`。
 - 数据源以宿主 `useSessionStatus` 为准：`running` / `pendingInteraction` / `completionUnread`。仅当该会话快照缺失时，才退回 `summary.running`、`userQuestions.active`、本地查看水位。
 - 互斥优先级：**等待审批/计划待审/等待回答 > 进行中 > 子智能体 > 已完成 > 空闲**；“子智能体运行中”可与前一状态并列（可叠加），不替代主状态。
 - 等待用户处理 / 已完成卡片**不套运行中外框/跑马灯**；只有“进行中”套。
@@ -153,9 +170,9 @@ linear-gradient(180deg,
 | 卡片悬停 | 上浮 + 外发光 + 磨砂淡入 | 180~240ms |
 | 浮层 | 上浮淡入 / 反向退场 | 170 / 130ms |
 | 菜单 / 对话框 / toast | 淡入 + 3~6px 位移 | 120 / 140 / 160ms |
-| 运行中 | 光带旋转（边框常亮高亮、不呼吸也不闪） | 2.2s |
-| 运行中底部鲸鱼 | DeepSeek 鲸鱼 GIF（41 帧无缝循环，自带上下浮动/扭动）**沿底边左右往复**：到端点淡出→不可见时转身→反向游回、头始终朝当前方向；数量按本次运行时长计（`now − session.at`，+1/分钟，最多 5，切视图/重进面板不重置；新增那只用正延迟先隐藏，再从画面外滑入，不做透明度渐变） | GIF 1.7s 循环 / 横跨时长按卡片宽度自适应（约 75px/s 恒定速度） |
-| 进行中状态点 | 宿主 `StateDot` 转圈动画 | 宿主决定 |
+| 运行中 | 光带绕 1px 边框环旋转（边框常亮高亮、不呼吸也不闪） | 3.4s |
+| ~~运行中底部鲸鱼~~ | **0.17.0 起已移除**（V2 + VETO「去鲸鱼」），不再渲染 `whaleNodes` | — |
+| 进行中状态点 | 本地 `StatusDot` 缺口圆弧转圈（10px，`ah-orbit`） | 850ms |
 | 热度条水流 | 焦散前移 + 液面晃荡 + 水面微光 + 末端水涌 | 1.6s / 2.6s / 2.2s / 1.2s |
 
 - `prefers-reduced-motion: reduce` 下以上全部停止，静态玻璃保留。
@@ -168,6 +185,8 @@ linear-gradient(180deg,
 - 工作区视图卡片（GroupCard）标题放不下时**最多两行换行**（`-webkit-line-clamp:2`），卡片本身占满整行宽度、尽量完整展示工作区名。
 - 列表 `padding: 12px 18px`、`maxHeight: calc(100vh - 236px)`、`display: block`（禁止 flex 压扁卡片）；卡片间距 `margin-bottom: 12px`。
 - 卡片必须 `position: relative; z-index: 1; overflow: hidden`（否则跑马灯会盖住内容）。
+- **运行中卡片与非运行中卡片上下内边距必须对称**（会话卡与工作区卡统一 `12px`）：`padding: '12px 14px 12px 0'`（会话卡，左侧由 rail 承担）/ `'12px 16px'`（工作区卡）。0.17.0 删鲸鱼后仍留了 `18px/20px` 的底部空白，0.17.1 已修（VETO 附录 A）。
+- **工作区卡（`GroupCard`）右侧列与会话卡同一栅格**：纵向两行——第 1 行 `HeatMeter`（96px）+ 档位标签 + `#排名` 徽章；第 2 行相对时间。**禁止**把相对时间塞回左侧 `renderMetaGroups` 指标流。
 - 浮层、菜单、对话框、toast 一律 portal 到 `document.body`。
 - 悬停只允许 1px 位移，不得改变卡片高度或其它元素位置。
 - 不改行首格、不改宿主行的类名依赖（`[data-row-key]`、`[class*="_title"]`、`[class*="_selected"]`）。
@@ -189,8 +208,8 @@ linear-gradient(180deg,
 
 ## 11. 验收清单
 
-- [ ] 明暗主题下文字都可读，没有刺眼白块。
-- [ ] 面板为纯色底（`--dsw-alias-bg-base`，浅色=白），无任何自绘渐变 / 光斑 / 纹理；可选的 `pro-threads` 外部背景层（`.ah-threads-bg`，iframe、z-index:-2、pointer-events:none）可**在配置中心开关**（`bgEnabled`），关闭/失败/离线时退回纯色底且不加载脚本。
+- [ ] 明暗主题下文字都可读，没有刺眼白块；**深色主题下卡片标题/副标题不发暗**（墨色走 `--dsw-alias-label-*`，无文字混合模式）。
+- [ ] 面板为纯色底（`--dsw-alias-bg-base`，浅色=白），无任何自绘渐变 / 光斑 / 纹理；可选的 `pro-threads` 外部背景层（`.ah-threads-bg`，iframe、z-index:-1、pointer-events:none）**默认关闭**（`bgEnabled: false`），可在配置中心勾选开启，关闭/失败/离线时退回纯色底且不加载脚本。
 - [ ] 背景与列表之间有中间层 `.ah-scrim`（颜色 / 不透明度 / 模糊度来自配置中心），默认白 45% / 10px。
 - [ ] 顶部右侧有「背景与外观设置」入口：可粘贴背景 embed 代码切换场景、开关外部背景、调中间层、卡片间距/圆角/背景不透明度；脚本按 src 只加载一次（缓存）。
 - [ ] 配置中心显示背景原地址链接，并支持 **JSON 导入 / 导出**（导出含 `bgEnabled/bgEmbed/scrimColor/scrimOpacity/scrimBlur/cardGap/cardRadius/bgOpacity`）。
@@ -198,17 +217,17 @@ linear-gradient(180deg,
 - [ ] 竖条整条可见，最低档也不是空白；没有"渐变到白"。
 - [ ] 热度条没有分段刻度，连续填充；做成管道水流 + 末端挡板水涌，所有热度条位置一致。
 - [ ] 卡片最左侧是工作区书签 rail（整卡等高、无独立底色、发丝分隔线、名字单行省略 `.82em`、图标与名对齐、内容水平居中）；**状态按宽度响应式：≥960px 在右侧状态列、<960px 在名字下方**；无温度计；工作区卡标题即名、不重复。
-- [ ] 除运行中光带、底部鲸鱼与热度条水流外，没有额外循环动画。
-- [ ] 运行中卡片底部有 DeepSeek 鲸鱼群沿底边游动（出界淡出、另一侧淡入，头朝游动方向、身体轻摆，每分钟多一只，最多 5 只）；`prefers-reduced-motion` 下停止。
+- [ ] 除运行中光带与热度条水流外，没有额外循环动画；**没有鲸鱼群**。
+- [ ] 运行中卡片：`1.5px` 单色蓝描边 + 极淡光晕 + 1px 边框环旋转光带（3.4s）；**上下内边距对称 12px**，没有为鲸鱼预留的底部空白；`prefers-reduced-motion` 下停转。
 - [ ] `prefers-reduced-motion` 下动效全停。
-- [ ] 右侧列 110 / 列表 padding / 卡片高度都没变；不再有独立状态列（状态在工作区名下方）。
+- [ ] 会话卡右侧列 110px（热度计 + 时间）；**工作区卡右侧列同样是纵向两行（热度条 + `#排名` 在上、相对时间在下）**，时间不混进左侧指标流。
 - [ ] 「等待审批 / 计划待审 / 等待回答 / 进行中 / 已完成 / 空闲」互斥且优先级正确；“N 个子智能体运行中”可叠加。
-- [ ] 状态视觉为本地 `StatusDot`（蓝转圈 / 橙点 / 绿点 / 灰点，令牌取色），语义对齐宿主，无鲸尾状态标。
+- [ ] 状态视觉为本地 `StatusDot`（**进行中 = 10px 缺口圆弧转圈 `ah-orbit .85s`** / 橙点 / 绿点 / 灰点，令牌取色），单行水平排布，语义对齐宿主，无鲸尾状态标。
 - [ ] 顶部工具栏分两行：主行（对象 + 范围 + 数量）、筛选行（热度 chip）；**所有控件共用同一套玻璃表面**，层级只靠蓝色强调强度区分，不出现实心白块 / 裸文字 / 实蓝胶囊混排。
 - [ ] 浮层、菜单、对话框不被列表裁剪。
-- [ ] 卡片为液态玻璃：体积投影 + 模糊提亮（深色 brightness .8）+ 着色遮罩 + 三重边缘光 + 文字着色；明暗随背景亮度切换；运行中卡片同样为玻璃（光带限制在边框环）。
-- [ ] 文字着色：浅玻璃 `multiply` / 深玻璃 `plus-lighter`，墨色走 `--ah-ink`；亮/暗底标题均 ≥4.5:1。
-- [ ] 边缘折射：`rim=min(44,短边/3.5)`、偏移 `(1-d/rim)^2.6`、色散 ±15%；仅 Chromium 生效并降级。
+- [ ] 卡片为 **V2 轻玻璃**：`bg-base 88%`（深色 90%）着色 + 单层体积投影 + 1px `border-l1 92%` + 顶部 1px 受光；`backdrop-filter: none`；明暗由主题令牌决定，不做 JS 背景亮度采样。
+- [ ] 文字着色：**一律 `mix-blend-mode: normal`**，墨色走 `--ah-ink`（← `--dsw-alias-label-*`）；亮/暗底标题均 ≥4.5:1。**禁止 `multiply` / `plus-lighter` / `screen` 做文字着色**（VETO D-008）。
+- [ ] 边缘折射 / 位移贴图在 V2 下**不执行**（`enhanceGlassCards` 首行短路）；`glassDecorate` 等定义仅为测试静态断言与回退保留。
 - [ ] `@property` / `prefers-reduced-transparency` / `forced-colors` / `corner-shape: superellipse` 渐进增强到位。
-- [ ] 性能：静态卡片不挂 `backdrop-filter`（仅悬停单卡启用模糊/折射）；面板背景为纯 `transform` 动画、无大面积 blur；长列表滚动顺滑。
-- [ ] `npm test` 五项全绿。
+- [ ] 性能：静态与悬停卡片都不挂 `backdrop-filter`；不执行逐卡 `elementsFromPoint` 采样与 canvas 位移贴图生成；长列表滚动顺滑。
+- [ ] `pnpm test` 五项全绿。

@@ -16,6 +16,10 @@ DSH（DeepSeek Harness）Web 插件「会话热度」：按「距最后一次活
 
 ## 当前现状与限制
 
+- 版本 **0.17.1**（2026-11-24，分支 `feat/ui-redesign-design-system`），`pnpm test` 五项全绿；设计系统 `artifact.mjs check` 0 problems。
+- **0.17.1**：按设计系统 V2 实测走查修复（DR-20261124-16，VETO D-008/D-009）——① 深色主题卡片文字发暗（旧 `glassDecorate` 采样给卡加 `.ah-card--glass-light` 深墨 + `multiply`，与 V2 深色卡底冲突）→ V2 重置 `--ah-ink*` 与 `mix-blend-mode:normal`，并短路 `enhanceGlassCards`；② 侧栏悬停卡深色主题变亮白底 → 补 `--dsw-alias-hovercard-*` 令牌覆盖（PITFALLS §13）；③ 运行中卡片为鲸鱼预留的底部内边距移除，统一下上 12px；④ `StatusDot` 进行中改 10px 缺口圆弧 + 单行排布；⑤ 工作区卡相对时间归位右侧列；⑥ `bgEnabled` 默认 `false`（纯色底开箱默认，配置中心仍可开启外部背景）。
+- **0.17.0**（分支 `feat/ui-redesign-design-system`）：新增 `AH_CSS_V2` 覆写样式表（注入在 `AH_CSS` 之后），把视觉从「七层液态玻璃 + 鲸鱼 + 三色跑马灯」收敛为**安静中性底 + 一条蓝色热度 + 轻玻璃卡片 + 等宽数字右对齐 + 解释状态的小动效**；卡片去七层折射、运行中去鲸鱼与三色跑马灯改单色蓝环、热度条去末端涟漪、工具栏统一一套玻璃控件表面（DR-20261124-15）。
+- **设计系统产物** `designs/dsh-activity-heat/`：10 个组件（`SessionCard` / `WorkspaceCard` / `HeatMeter` / `StatusDot` 等）已与插件实际渲染对齐（提示词预览、迷你进度条指标流、右侧列热度条+相对时间、运行中蓝环、紧凑状态点），编辑器地址 `http://127.0.0.1:4730/design-system/IXCcr7u62_X1evJM9oUqKI/`。
 - 版本 **0.16.3**（2026-11-09），`pnpm test` 五项全绿（panel 305 条）。
 - **0.16.3**：UI/UX 走查修复——① 三个 portal 对话框键盘行为统一（`Escape` 关闭、`Tab` 焦点循环、初焦点，抽出 `useDialogKeys`/`trapFocus`/`useDialogFocusTrap`；`SettingsDialog` 多行 textarea 内 `Enter` 不整体提交）；② 设置入口 `⚙` emoji 改为内联 SVG 齿轮（VETO D-007）；③ 配置中心全面 i18n（`settings.*` 19 键，zh/en/内联字典三处一致）。未做：对话框关闭时焦点归还触发按钮（需改 ActivityPanel 调用侧，列为 backlog）。
 - **0.16.2**：侧栏原生会话右键菜单从旧 `sidebar.workspaces.session.menu.item` 自绘项迁移到宿主 `contextMenus` 数据动作（UI 与原生同源），「在其他应用中打开…」用 `children` 成为原生二级级联（hover 展开、不再二次点击）；老宿主无该服务时回退旧自绘项（见 DR-20261106-14）。
@@ -164,6 +168,23 @@ DSH（DeepSeek Harness）Web 插件「会话热度」：按「距最后一次活
 - **原因**：宿主 `contextMenus` 是官方推荐的结构化菜单贡献方式，UI 与内置项同源，且天然支持 `children` 级联；旧插槽是组件贡献，只能自绘、无法原生级联。
 - **影响**：打开动作仍走自研 Host 路由并按真实返回码提示（VETO D-002）；`test/panel.cjs` / `test/menu.cjs` 改为断言 `contextMenus.register` 与 `resolve` 输出（含 `children` 子菜单）及动作执行；旧自绘浮层代码仅为老宿主兜底保留。需完全重启 DSH 后真实点击验收。
 - **日期**：2026-11-06
+
+### DR-20261124-15：UI 走设计系统重构分支（`feat/ui-redesign-design-system`）
+
+- **背景**：用户要求把面板 UI 按 `designs/dsh-activity-heat/` 这套新设计系统（轻玻璃 / 单色蓝 / 无鲸鱼 / 解释状态的小动效）整体重构，功能、数据口径不变。
+- **决策**：不重写 `AH_CSS`，而是在其后追加 `AH_CSS_V2` 覆写段（同名选择器 + `!important` 覆盖旧视觉），`AH_CSS + AH_CSS_V2` 一起注入同一个 style 标签。这样随时可整段删除回退到 0.16.x 视觉，且不动任何 `test/panel.cjs` 的源码契约断言。
+- **原因**：旧视觉由 CSS + 大量 JS（`glassDecorate` / 位移贴图 / 鲸鱼 GIF）共同构成，逐处删改风险高且不可回退；覆写层是单点可逆的最小改动面。
+- **影响**：V2 段内的选择器一律带 `!important`；新增视觉规则先看能否落在 V2，不要散落回 `AH_CSS`。鲸鱼 GIF 常量与 `glassDecorate` 定义保留（无调用/已短路），后续若彻底清理需同时删测试断言。
+- **日期**：2026-11-24
+
+### DR-20261124-16：V2 轻玻璃改为纯 CSS 主题驱动，停用逐卡背景采样
+
+- **背景**：V2 上线后实测发现深色主题下卡片标题/副标题发暗、侧栏悬停卡在深色主题变成亮白底浅灰字。
+- **根因**：① `glassDecorate` 仍按「背景亮度 ≥0.5 切浅色玻璃」给卡加 `.ah-card--glass-light`（墨色 `--ah-ink` 写死深色 + `mix-blend-mode: multiply`），而 V2 已把深色主题卡底定为 `bg-base`（#1c1c1e）→ 深底深墨 + 正片叠底 = 不可读；② 宿主 0.16.2 把 HoverCard 取色换成 `--dsw-alias-hovercard-bg` + `--dsw-alias-hovercard-label-*`，插件仍只覆盖旧变量名，深色主题下背景被改成 `bg-base`（暗）而卡片标签令牌仍是写死浅色，出现亮白底。
+- **决策**：V2 显式重置 `--ah-ink / --ah-ink-soft / --ah-ink-faint` 为 `--dsw-alias-label-*`，并把 `.ah-card-title/.ah-card-sub/.ah-card-meta/.ah-card-time` 的 `mix-blend-mode` 强制 `normal`；`enhanceGlassCards` 首行若 V2 生效则直接 return（不再采样亮度、不再生成位移贴图）；HoverCard 令牌两代变量名一起覆盖。
+- **原因**：轻玻璃的明暗由 CSS 主题令牌直接决定，不要再让 JS 按背景亮度反推墨色——两套判定同时存在必然打架。顺带省掉每卡 `elementsFromPoint` 采样与 canvas 贴图开销。
+- **影响**：**今后任何「卡内文字颜色」只走 `--dsw-alias-label-*`，禁止再用 `mix-blend-mode` 做文字着色**（VETO D-007）。`glassDecorate` / `glassSampleBackdrop` / `glassBuildMap` 定义保留但不再被调用，测试的静态断言仍成立。
+- **日期**：2026-11-24
 
 <!-- fresh-meta
 last-updated: 2026-11-06

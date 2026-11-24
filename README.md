@@ -61,7 +61,9 @@ The menu is portaled to `document.body` so the scrolling list cannot clip it; ar
 
 Status model, labels and colours all follow the host's `sessionStatuses()`; the plugin no longer draws its own whale-tail status marks:
 
-- **Running**: `running === true`, blue `StateDot` spinner + "Running"; the card gets the orbiting band and breathing glow, and DeepSeek whales swim back and forth along the bottom edge (one more every minute, up to 5).
+- **Running**: `running === true`, 10px blue open-arc spinner + "Running"; the card gets a restrained **single-colour blue
+  border + faint glow**, with a light band rotating only along the 1px border ring (3.4s) — no breathing, no flashing,
+  and **no whales**.
 - **Waiting for approval / Plan awaiting review / Waiting for answer**: `pendingInteraction.kind` is approval / plan-review / question, amber warning dot; highest priority.
 - **Completed**: `completionUnread === true` (a non-main session finished but unread), green dot + "Completed"; clears when opened.
 - **Idle**: anything else; no dot in the row, grey dot in detail views.
