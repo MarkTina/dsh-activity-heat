@@ -179,6 +179,27 @@
     "saving": "保存中…",
     "emptyTitle": "标题不能为空"
   },
+  "settings": {
+    "title": "背景与外观设置",
+    "appearanceBtn": "背景与外观设置",
+    "enableBg": "启用外部背景（关闭则使用纯色底、不加载背景脚本）",
+    "bgEmbedLabel": "背景嵌入代码（script + 自定义标签，留空则无背景）",
+    "bgEmbedPlaceholder": "粘贴形如 <script type=\"module\" src=\"https://.../embed.js\"></script> 与 <pro-threads ...></pro-threads>",
+    "bgOrigin": "背景原地址：",
+    "midLayer": "中间层（位于背景与列表之间）",
+    "color": "颜色",
+    "opacity": "不透明度",
+    "blur": "模糊度",
+    "cardsList": "卡片与列表",
+    "cardGap": "卡片间距",
+    "cardRadius": "卡片圆角",
+    "bgOpacity": "背景不透明度",
+    "jsonTitle": "导入 / 导出（JSON）",
+    "jsonPlaceholder": "「导出 JSON」生成当前配置；粘贴 JSON 后点「导入」应用（再点保存持久化）",
+    "exportJson": "导出 JSON",
+    "importJson": "导入 JSON",
+    "restoreDefault": "恢复默认"
+  },
   "error": {
     "copy": "复制失败",
     "pin": "置顶失败",

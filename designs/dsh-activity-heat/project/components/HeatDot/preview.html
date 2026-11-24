@@ -1,0 +1,21 @@
+<!-- @dsCard group="Data" height=80 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:16px;background:var(--dsah-bg)}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.cell{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dsah-ink-2)}
+</style>
+</head><body class="dsah-scope">
+<div class="grid" id="root"></div>
+<script>
+  var H = window.DSHActivityHeat, A = H.components;
+  var names = ['冷却','陈旧','近期','活跃','温热','炽热'];
+  var html = names.map(function(n,i){
+    return '<span class="cell">'+A.HeatDot({level:i})+'<span>'+n+'</span></span>';
+  }).join('');
+  html += '<span class="cell">'+A.HeatDot({level:5,pulse:true})+'<span>炽热 · 脉冲</span></span>';
+  document.getElementById('root').innerHTML = html;
+</script>
+</body></html>

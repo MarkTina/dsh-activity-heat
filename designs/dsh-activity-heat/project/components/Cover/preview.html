@@ -1,0 +1,55 @@
+<!-- @dsCard group="Cover" height=360 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.dsah-root{--dsah-bg:#ffffff;--dsah-surface-1:#f7f8fa;--dsah-surface-2:#eef1f6;--dsah-ink:#16181d;--dsah-ink-2:#545557;--dsah-ink-3:#6b7079;--dsah-border:#e2e5ea;--dsah-brand:#3b82f6;--dsah-brand-tint:#eaf2ff;--dsah-heat-cold:#aeb3bc;--dsah-heat-stale:#9aa0aa;--dsah-heat-recent:#868c96;--dsah-heat-active:#545557;--dsah-heat-warm:#3b82f6;--dsah-heat-hot:#2563eb;--dsah-success:#16a34a;--dsah-warn:#d97706;--dsah-error:#dc2626;--dsah-shadow-card:0 10px 26px -12px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.06);--dsah-shadow-hover:0 16px 34px -14px rgba(15,23,42,.30),0 3px 8px rgba(15,23,42,.08);--dsah-shadow-pop:0 12px 32px rgba(15,23,42,.16);--dsah-ease-out:cubic-bezier(.2,.8,.2,1);--dsah-ease-inout:cubic-bezier(.4,0,.2,1);--dsah-r-md:12px;--dsah-r-lg:16px;color:var(--dsah-ink)}
+@media (prefers-color-scheme: dark){.dsah-root{--dsah-bg:#1c1c1e;--dsah-surface-1:#222226;--dsah-surface-2:#2a2a30;--dsah-ink:#f5f5f7;--dsah-ink-2:#c7c9cf;--dsah-ink-3:#9a9da6;--dsah-border:#33333a;--dsah-brand:#4b8ef8;--dsah-brand-tint:#1e2a3f;--dsah-heat-cold:#5d6067;--dsah-heat-stale:#6b6e76;--dsah-heat-recent:#797d86;--dsah-heat-active:#b7bac1;--dsah-heat-warm:#4b8ef8;--dsah-heat-hot:#60a5fa;--dsah-success:#22c55e;--dsah-warn:#f59e0b;--dsah-error:#ef4444}}
+.cover{box-sizing:border-box;padding:32px;height:360px;background:var(--dsah-bg);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 8px 20px -8px rgba(15,23,42,.25)}
+.brand h1{font-size:24px;line-height:30px;margin:0;letter-spacing:-.02em;font-weight:700}
+.brand p{margin:2px 0 0;color:var(--dsah-ink-2);font-size:13px}
+.swatch{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:var(--dsah-ink-3)}
+.sw i{width:38px;height:38px;border-radius:10px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.demo{display:flex;gap:12px;align-items:center;margin-top:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dsah-ink-2);border:1px solid var(--dsah-border);border-radius:999px;padding:3px 10px}
+.foot{color:var(--dsah-ink-3);font-size:11.5px;display:flex;justify-content:space-between}
+</style>
+</head><body>
+<div class="dsah-root dsah-scope" style="background:var(--dsah-bg)">
+<div class="cover">
+  <div>
+    <div class="brand">
+      <img src="../../assets/Logos/icon.svg" alt="DSH 最近活跃会话管理器">
+      <div>
+        <h1>DSH 最近活跃会话管理器</h1>
+        <p>安静的中性底 · 一条蓝色热度 · 克制的玻璃 · 解释状态的小动效</p>
+      </div>
+    </div>
+    <div class="demo" id="demo"></div>
+  </div>
+  <div>
+    <div class="swatch" id="sw"></div>
+    <div class="foot" style="margin-top:18px">
+      <span>Design System v1.0 · 6 档热度色阶 · 10 个组件</span>
+      <span>品牌色 #3b82f6</span>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  document.getElementById('demo').innerHTML =
+    A.StatusDot({status:'running'}) + A.StatusDot({status:'approval'}) + A.StatusDot({status:'done'})
+    + '<span style="width:160px;display:inline-block">'+A.HeatMeter({level:5})+'</span>';
+  var cols = [
+    ['品牌蓝','#3b82f6'],['冷却','#aeb3bc'],['陈旧','#9aa0aa'],['近期','#868c96'],
+    ['活跃','#545557'],['温热','#3b82f6'],['炽热','#2563eb'],['已完成','#16a34a'],['等待','#d97706'],['危险','#dc2626']
+  ];
+  document.getElementById('sw').innerHTML = cols.map(function(c){
+    return '<span class="sw"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>';
+  }).join('');
+</script>
+</body></html>

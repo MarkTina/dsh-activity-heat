@@ -16,7 +16,8 @@ DSH（DeepSeek Harness）Web 插件「会话热度」：按「距最后一次活
 
 ## 当前现状与限制
 
-- 版本 **0.16.2**（2026-11-06），`pnpm test` 五项全绿。
+- 版本 **0.16.3**（2026-11-09），`pnpm test` 五项全绿（panel 305 条）。
+- **0.16.3**：UI/UX 走查修复——① 三个 portal 对话框键盘行为统一（`Escape` 关闭、`Tab` 焦点循环、初焦点，抽出 `useDialogKeys`/`trapFocus`/`useDialogFocusTrap`；`SettingsDialog` 多行 textarea 内 `Enter` 不整体提交）；② 设置入口 `⚙` emoji 改为内联 SVG 齿轮（VETO D-007）；③ 配置中心全面 i18n（`settings.*` 19 键，zh/en/内联字典三处一致）。未做：对话框关闭时焦点归还触发按钮（需改 ActivityPanel 调用侧，列为 backlog）。
 - **0.16.2**：侧栏原生会话右键菜单从旧 `sidebar.workspaces.session.menu.item` 自绘项迁移到宿主 `contextMenus` 数据动作（UI 与原生同源），「在其他应用中打开…」用 `children` 成为原生二级级联（hover 展开、不再二次点击）；老宿主无该服务时回退旧自绘项（见 DR-20261106-14）。
 - **0.16.1**：「在其他应用中打开」修复 Electron 类应用（VS Code 等）永远打不开的假成功——根因是宿主 `dsh-desktop-host` 进程自带 `ELECTRON_RUN_AS_NODE=1`，spawn 外部应用时被继承，目标应用以 Node 模式秒退、不开窗；`trySpawn` 现用 `launcherEnv()` 删除该变量（见 DR-20261106-13）。
 - **0.16.0**：外部背景支持开关「启用外部背景」（`bgEnabled`，默认开）；关闭则不渲染背景、不加载脚本、回纯色底，并纳入 JSON 导入导出。

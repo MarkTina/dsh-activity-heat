@@ -1,0 +1,21 @@
+<!-- @dsCard group="Data" height=70 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:18px;background:var(--dsah-bg)}
+.row{display:flex;gap:14px;align-items:center}
+.ring{position:relative;width:24px;height:24px;border-radius:8px;background:var(--dsah-surface-2);display:inline-flex;align-items:center;justify-content:center}
+.ring .dsah-badge{position:absolute;top:-6px;right:-8px}
+</style>
+</head><body class="dsah-scope">
+<div class="row" id="root"></div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  document.getElementById('root').innerHTML =
+    A.Badge({text:'当前'})
+    + A.Badge({text:'4 会话', tone:'neutral'})
+    + '<span class="ring">'+A.Badge({text:'3', tone:'count'})+'</span>'
+    + '<span class="ring">'+A.Badge({text:'99+', tone:'count'})+'</span>';
+</script>
+</body></html>

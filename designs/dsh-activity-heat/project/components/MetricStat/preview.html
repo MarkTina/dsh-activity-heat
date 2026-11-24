@@ -1,0 +1,25 @@
+<!-- @dsCard group="Data" height=90 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:18px;background:var(--dsah-bg)}
+.row{display:flex;align-items:flex-end;gap:32px}
+.grid{display:grid;grid-template-columns:auto auto;gap:14px 32px;margin-top:16px;width:max-content}
+</style>
+</head><body class="dsah-scope">
+<div class="row" id="big"></div>
+<div class="grid" id="grid"></div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  document.getElementById('big').innerHTML =
+    A.MetricStat({value:'1,204', unit:'tokens', label:'累计用量'})
+    + A.MetricStat({value:'62', unit:'%', label:'上下文', tone:'warn'})
+    + A.MetricStat({value:'88', unit:'%', label:'上下文', tone:'error'});
+  document.getElementById('grid').innerHTML =
+    A.MetricStat({value:'128', label:'轮次', small:true})
+    + A.MetricStat({value:'12,048', unit:'tk', label:'tokens', small:true})
+    + A.MetricStat({value:'34', label:'步数', small:true})
+    + A.MetricStat({value:'5.2', unit:'s', label:'平均耗时', small:true});
+</script>
+</body></html>

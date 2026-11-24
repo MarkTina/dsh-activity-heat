@@ -1,0 +1,260 @@
+/*! DSH Activity Heat — bundle.css. 变量走 var(--dsah-*, 兜底)；兜底值即 light 主题默认。 */
+html, body { margin: 0; }
+.dsah-root, .dsah-scope {
+  --dsah-bg: #ffffff;
+  --dsah-surface-1: #f7f8fa;
+  --dsah-surface-2: #eef1f6;
+  --dsah-ink: #16181d;
+  --dsah-ink-2: #545557;
+  --dsah-ink-3: #6b7079;
+  --dsah-border: #e2e5ea;
+  --dsah-brand: #3b82f6;
+  --dsah-brand-600: #2563eb;
+  --dsah-brand-tint: #eaf2ff;
+  --dsah-heat-cold: #aeb3bc;
+  --dsah-heat-stale: #9aa0aa;
+  --dsah-heat-recent: #868c96;
+  --dsah-heat-active: #545557;
+  --dsah-heat-warm: #3b82f6;
+  --dsah-heat-hot: #2563eb;
+  --dsah-success: #16a34a;
+  --dsah-warn: #d97706;
+  --dsah-error: #dc2626;
+  --dsah-shadow-card: 0 10px 26px -12px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.06);
+  --dsah-shadow-hover: 0 16px 34px -14px rgba(15,23,42,.30), 0 3px 8px rgba(15,23,42,.08);
+  --dsah-shadow-pop: 0 12px 32px rgba(15,23,42,.16);
+  --dsah-ease-out: cubic-bezier(.2,.8,.2,1);
+  --dsah-ease-in: cubic-bezier(.4,0,1,1);
+  --dsah-ease-inout: cubic-bezier(.4,0,.2,1);
+  --dsah-ease-over: cubic-bezier(.34,1.56,.64,1);
+  --dsah-r-sm: 8px; --dsah-r-md: 12px; --dsah-r-lg: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--dsah-ink);
+  font-size: 13px;
+  line-height: 19px;
+}
+@media (prefers-color-scheme: dark) {
+  .dsah-root, .dsah-scope {
+    --dsah-bg: #1c1c1e; --dsah-surface-1: #222226; --dsah-surface-2: #2a2a30;
+    --dsah-ink: #f5f5f7; --dsah-ink-2: #c7c9cf; --dsah-ink-3: #9a9da6; --dsah-border: #33333a;
+    --dsah-brand: #4b8ef8; --dsah-brand-600: #3b82f6; --dsah-brand-tint: #1e2a3f;
+    --dsah-heat-cold: #5d6067; --dsah-heat-stale: #6b6e76; --dsah-heat-recent: #797d86;
+    --dsah-heat-active: #b7bac1; --dsah-heat-warm: #4b8ef8; --dsah-heat-hot: #60a5fa;
+    --dsah-success: #22c55e; --dsah-warn: #f59e0b; --dsah-error: #ef4444;
+    --dsah-shadow-card: 0 10px 26px -12px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3);
+    --dsah-shadow-hover: 0 16px 34px -14px rgba(0,0,0,.66), 0 3px 8px rgba(0,0,0,.34);
+    --dsah-shadow-pop: 0 16px 40px rgba(0,0,0,.55);
+  }
+}
+body.dsah-dark, .dsah-scope.dsah-dark {
+  --dsah-bg: #1c1c1e; --dsah-surface-1: #222226; --dsah-surface-2: #2a2a30;
+  --dsah-ink: #f5f5f7; --dsah-ink-2: #c7c9cf; --dsah-ink-3: #9a9da6; --dsah-border: #33333a;
+  --dsah-brand: #4b8ef8; --dsah-brand-600: #3b82f6; --dsah-brand-tint: #1e2a3f;
+  --dsah-heat-cold: #5d6067; --dsah-heat-stale: #6b6e76; --dsah-heat-recent: #797d86;
+  --dsah-heat-active: #b7bac1; --dsah-heat-warm: #4b8ef8; --dsah-heat-hot: #60a5fa;
+  --dsah-success: #22c55e; --dsah-warn: #f59e0b; --dsah-error: #ef4444;
+}
+
+/* 热度色：.dsah-tone-<name> 设 currentColor；组件内部一律用 currentColor 上色 */
+.dsah-tone-cold{ color: var(--dsah-heat-cold); }
+.dsah-tone-stale{ color: var(--dsah-heat-stale); }
+.dsah-tone-recent{ color: var(--dsah-heat-recent); }
+.dsah-tone-active{ color: var(--dsah-heat-active); }
+.dsah-tone-warm{ color: var(--dsah-heat-warm); }
+.dsah-tone-hot{ color: var(--dsah-heat-hot); }
+
+/* ---------- HeatDot ---------- */
+.dsah-dot{ display:inline-block; flex:none; width:8px; height:8px; border-radius:50%; vertical-align:middle; }
+.dsah-dot--solid{ background: currentColor; box-shadow:0 0 0 0 transparent; }
+.dsah-dot--hollow{ border:1.5px solid currentColor; background:transparent; box-sizing:border-box; }
+.dsah-dot--pulse{ animation: dsah-dot-pulse 1.8s ease-in-out infinite; }
+@keyframes dsah-dot-pulse{
+  0%,100%{ box-shadow:0 0 0 0 color-mix(in srgb, currentColor 0%, transparent); }
+  50%{ box-shadow:0 0 0 4px color-mix(in srgb, currentColor 26%, transparent); }
+}
+
+/* ---------- StatusDot ---------- */
+.dsah-status{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; line-height:16px; white-space:nowrap; }
+.dsah-status-dot{ width:8px; height:8px; border-radius:50%; flex:none; box-sizing:border-box; }
+.dsah-status-sub{ font-weight:500; color:var(--dsah-ink-3); font-size:11.5px; }
+.dsah-status--idle{ color:var(--dsah-ink-3); }
+.dsah-status--idle .dsah-status-dot{ background:var(--dsah-ink-3); }
+.dsah-status--done{ color:var(--dsah-success); }
+.dsah-status--done .dsah-status-dot{ background:var(--dsah-success); }
+.dsah-status--waiting{ color:var(--dsah-warn); }
+.dsah-status--waiting .dsah-status-dot{ background:var(--dsah-warn); }
+.dsah-status--running{ color:var(--dsah-brand); }
+.dsah-status--running .dsah-status-dot{
+  background:transparent; border:1.6px solid var(--dsah-brand); border-top-color:transparent;
+  animation: dsah-orbit .8s linear infinite;
+}
+.dsah-status--running .dsah-status-text{ color:var(--dsah-brand); }
+.dsah-status--running .dsah-status-dot{ margin-right:0; }
+@keyframes dsah-orbit{ to{ transform:rotate(360deg); } }
+
+/* ---------- HeatMeter ---------- */
+.dsah-meter{ position:relative; display:block; height:8px; width:100%; border-radius:999px; overflow:hidden; flex:none;
+  background:linear-gradient(180deg, rgba(0,0,0,.10), rgba(255,255,255,.10) 30%, rgba(255,255,255,.06) 55%, rgba(0,0,0,.13)),
+    color-mix(in srgb, var(--dsah-border) 56%, transparent);
+  box-shadow: inset 0 1.5px 3px rgba(0,0,0,.14), inset 0 -1.5px 3px rgba(0,0,0,.10), inset 0 0 0 .5px rgba(255,255,255,.22);
+}
+.dsah-meter--v{ width:8px; height:100%; }
+.dsah-meter-fill{ position:absolute; left:0; top:0; bottom:0; border-radius:999px; overflow:hidden;
+  background-image:linear-gradient(180deg,
+    color-mix(in srgb, currentColor 76%, #000) 0%,
+    color-mix(in srgb, currentColor 70%, #fff) 34%,
+    color-mix(in srgb, currentColor 92%, #fff) 50%,
+    color-mix(in srgb, currentColor 70%, #fff) 66%,
+    color-mix(in srgb, currentColor 80%, #000) 100%);
+  background-size:100% 220%; background-position:0 0;
+  animation: dsah-water-slosh 2.6s ease-in-out infinite;
+  transition: width 260ms var(--dsah-ease-inout), height 380ms var(--dsah-ease-out), color 260ms var(--dsah-ease-inout);
+}
+.dsah-meter--v .dsah-meter-fill{ left:0; right:0; top:auto; bottom:0; width:auto; }
+.dsah-meter-fill::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background-image:
+    radial-gradient(34% 55% at 26% 50%, rgba(255,255,255,.42), transparent 64%),
+    radial-gradient(30% 48% at 58% 48%, rgba(255,255,255,.28), transparent 62%),
+    radial-gradient(26% 42% at 84% 52%, rgba(255,255,255,.20), transparent 62%);
+  background-size:240% 100%; animation: dsah-water-flow 1.6s linear infinite;
+}
+.dsah-meter--hot .dsah-meter-fill{ box-shadow:0 0 10px color-mix(in srgb, currentColor 55%, transparent), inset 0 1px 0 rgba(255,255,255,.22); }
+.dsah-water-head{ position:absolute; top:2px; bottom:2px; right:0; width:min(26%,18px); pointer-events:none; z-index:2;
+  border-radius:0 999px 999px 0; transform-origin:right center;
+  background-image:linear-gradient(90deg, transparent 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,.42) 64%, rgba(255,255,255,.85) 100%);
+  box-shadow: inset -2px 0 0 rgba(255,255,255,.8), 0 0 8px color-mix(in srgb, currentColor 55%, transparent);
+  animation: dsah-water-surge 1.4s ease-in-out infinite;
+}
+@keyframes dsah-water-slosh{ 0%,100%{ background-position:0 0%; } 50%{ background-position:0 35%; } }
+@keyframes dsah-water-flow{ from{ background-position:0% 0; } to{ background-position:-140% 0; } }
+@keyframes dsah-water-surge{ 0%,100%{ transform:scaleX(.90) scaleY(.85); opacity:.55; } 50%{ transform:scaleX(1.04) scaleY(1.03); opacity:1; } }
+
+/* ---------- MetricStat ---------- */
+.dsah-stat{ display:inline-flex; flex-direction:column; align-items:flex-end; gap:1px; }
+.dsah-stat-value{ font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-variant-numeric: tabular-nums; font-size:20px; line-height:24px; font-weight:600; color:var(--dsah-ink); }
+.dsah-stat--sm .dsah-stat-value{ font-size:13px; line-height:16px; }
+.dsah-stat-unit{ font-size:.7em; font-weight:500; color:var(--dsah-ink-3); margin-left:2px; }
+.dsah-stat-label{ font-size:11px; line-height:14px; color:var(--dsah-ink-3); font-weight:500; }
+.dsah-stat--warn .dsah-stat-value{ color:var(--dsah-warn); }
+.dsah-stat--error .dsah-stat-value{ color:var(--dsah-error); }
+
+/* ---------- Badge ---------- */
+.dsah-badge{ display:inline-flex; align-items:center; gap:4px; padding:1px 7px; border-radius:999px;
+  font-size:11px; line-height:16px; font-weight:600; white-space:nowrap; }
+.dsah-badge--brand{ color:var(--dsah-brand); background:color-mix(in srgb, var(--dsah-brand) 10%, transparent);
+  border:1px solid color-mix(in srgb, var(--dsah-brand) 40%, transparent); }
+.dsah-badge--count{ min-width:16px; justify-content:center; padding:0 5px; color:#fff; background:var(--dsah-brand); border:1px solid transparent; }
+.dsah-badge--neutral{ color:var(--dsah-ink-2); background:var(--dsah-surface-2); border:1px solid var(--dsah-border); }
+
+/* ---------- SegmentedControl ---------- */
+.dsah-seg-group{ display:inline-flex; align-items:center; gap:4px; }
+.dsah-seg{ position:relative; border:1px solid color-mix(in srgb, var(--dsah-border) 80%, transparent); border-radius:var(--dsah-r-sm);
+  background-color:color-mix(in srgb, var(--dsah-surface-1) 70%, var(--dsah-bg));
+  background-image:linear-gradient(135deg, rgba(255,255,255,.14), transparent 62%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+  font:inherit; font-size:12px; font-weight:500; color:var(--dsah-ink-2); cursor:pointer; white-space:nowrap;
+  padding:4px 12px; line-height:18px;
+  transition: background-color 170ms var(--dsah-ease-inout), color 170ms var(--dsah-ease-inout), border-color 170ms var(--dsah-ease-inout);
+}
+.dsah-seg[data-active="true"]{ color:var(--dsah-brand); font-weight:600;
+  background-color:color-mix(in srgb, var(--dsah-brand) 12%, transparent);
+  border-color:color-mix(in srgb, var(--dsah-brand) 42%, transparent); }
+.dsah-seg[data-active="false"]:hover{ color:var(--dsah-ink); border-color:color-mix(in srgb, var(--dsah-brand) 26%, transparent);
+  background-color:color-mix(in srgb, var(--dsah-brand) 7%, transparent); }
+.dsah-seg:active{ transform:translateY(1px); }
+
+/* ---------- FilterChip ---------- */
+.dsah-tab{ display:inline-flex; align-items:center; gap:6px; flex:none; border-radius:999px;
+  border:1px solid color-mix(in srgb, var(--dsah-border) 80%, transparent);
+  background-color:color-mix(in srgb, var(--dsah-surface-1) 70%, var(--dsah-bg));
+  background-image:linear-gradient(135deg, rgba(255,255,255,.14), transparent 62%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+  font:inherit; font-size:12px; font-weight:500; color:var(--dsah-ink-2); cursor:pointer; white-space:nowrap;
+  padding:3px 10px; line-height:18px;
+  transition: background-color 170ms var(--dsah-ease-inout), color 170ms var(--dsah-ease-inout), border-color 170ms var(--dsah-ease-inout);
+}
+.dsah-tab--on{ color:var(--dsah-brand); font-weight:600;
+  background-color:color-mix(in srgb, var(--dsah-brand) 12%, transparent);
+  border-color:color-mix(in srgb, var(--dsah-brand) 40%, transparent); }
+.dsah-tab:hover{ border-color:color-mix(in srgb, var(--dsah-brand) 26%, transparent); }
+.dsah-tab-dot{ width:6px; height:6px; border-radius:50%; background:currentColor; }
+.dsah-tab[class*="dsah-tone-"] .dsah-tab-dot{ background:currentColor; }
+.dsah-chip-count{ font-size:.85em; font-weight:500; opacity:.72; font-variant-numeric:tabular-nums; }
+.dsah-tab--on .dsah-chip-count{ opacity:.9; }
+.dsah-tab:active{ transform:translateY(1px); }
+
+/* ---------- Tooltip / Popover ---------- */
+.dsah-popover{ display:inline-block; max-width:260px; padding:9px 11px; border-radius:var(--dsah-r-md);
+  border:.5px solid color-mix(in srgb, var(--dsah-border) 80%, transparent);
+  background-color:color-mix(in srgb, var(--dsah-bg) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--dsah-shadow-pop), inset 0 1px 0 rgba(255,255,255,.18);
+  color:var(--dsah-ink); font-size:12px;
+  animation: dsah-pop-in 170ms var(--dsah-ease-out) both;
+}
+@keyframes dsah-pop-in{ from{ opacity:0; transform:translateY(4px) scale(.985); } to{ opacity:1; transform:none; } }
+
+/* ---------- Cards ---------- */
+.dsah-card{ position:relative; display:flex; align-items:stretch; box-sizing:border-box;
+  min-height:76px;
+  border-radius:var(--dsah-r-md);
+  border:1px solid color-mix(in srgb, var(--dsah-border) 92%, transparent);
+  background-color:color-mix(in srgb, var(--dsah-bg) 86%, transparent);
+  box-shadow: var(--dsah-shadow-card), inset 1px 1px 0 rgba(255,255,255,.5), inset -1px -1px 0 rgba(0,0,0,.05);
+  transition: transform 180ms var(--dsah-ease-out), box-shadow 220ms var(--dsah-ease-out), border-color 200ms var(--dsah-ease-out);
+  animation: dsah-card-in 240ms var(--dsah-ease-out) both;
+}
+@keyframes dsah-card-in{ from{ opacity:0; } to{ opacity:1; } }
+.dsah-card:hover{ transform:translateY(-1px); box-shadow: var(--dsah-shadow-hover), inset 1px 1px 0 rgba(255,255,255,.5);
+  border-color:color-mix(in srgb, var(--dsah-brand) 26%, var(--dsah-border)); }
+.dsah-card:active{ transform:translateY(0) scale(.997); }
+/* 三段式：rail | main | side */
+.dsah-ws-rail{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  width:clamp(96px, 16%, 168px); flex:none; padding:14px 8px; box-sizing:border-box;
+  border-right:1px solid color-mix(in srgb, var(--dsah-border) 60%, transparent); }
+.dsah-ws-icon{ display:inline-flex; color:var(--dsah-ink-3); }
+.dsah-ws-name{ font-size:.82em; font-weight:500; color:var(--dsah-ink-2); max-width:100%;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+/* main 纵向弹性：标题贴顶、状态贴底，宽屏下把高度撑满而不是两行挤在中间 */
+.dsah-card-main{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:14px 16px; }
+.dsah-card-head{ display:flex; align-items:center; gap:8px; min-width:0; }
+.dsah-card-title{ font-size:15px; line-height:22px; font-weight:500; color:var(--dsah-ink);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.dsah-card-title--ws{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.dsah-card-status{ display:flex; align-items:center; gap:8px; }
+/* 下行：状态居左、轻量指标居右（宽屏增密；窄屏隐藏指标） */
+.dsah-card-lower{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; min-width:0; }
+.dsah-card-metrics{ display:flex; align-items:flex-end; gap:22px; flex:none; }
+.dsah-card-metrics .dsah-stat{ text-align:right; }
+@media (max-width: 720px){
+  .dsah-card-metrics{ display:none; }
+}
+/* side：宽屏时不固定死 110，给热度条更舒服的读数宽度；热度条与时间上下排布 */
+.dsah-card-side{ flex:none; display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:9px;
+  width:clamp(120px, 20%, 220px); padding:14px 16px 14px 0; box-sizing:border-box; }
+.dsah-card-side .dsah-meter{ width:100%; }
+.dsah-card-time{ font-size:11.5px; color:var(--dsah-ink-3); font-variant-numeric:tabular-nums; }
+.dsah-card--ws{ flex-direction:column; }
+.dsah-card--ws .dsah-card-main,.dsah-card--ws{ padding:0; }
+.dsah-card--ws{ padding:16px 18px; gap:12px; min-height:0; }
+.dsah-ws-metrics{ display:flex; align-items:flex-end; gap:24px; }
+.dsah-card-side--row{ width:100%; padding:0; align-items:stretch; }
+.dsah-card--ws .dsah-card-side--row .dsah-meter{ width:100%; }
+
+/* 明暗：浅卡深墨、深卡浅墨（用 tokens 已自动切换的 --dsah-ink） */
+
+@media (max-width: 520px){
+  .dsah-ws-rail{ width:72px; }
+  .dsah-card-side{ width:96px; }
+}
+
+/* ---------- 减少动态 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .dsah-card,.dsah-card:hover,.dsah-popover,.dsah-dot--pulse,
+  .dsah-meter-fill,.dsah-meter-fill::before,.dsah-water-head,.dsah-water-head::after,
+  .dsah-status--running .dsah-status-dot{
+    animation:none !important; transition:none !important;
+  }
+  .dsah-dot--pulse{ box-shadow:none; }
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.3 — 2026-11-09
+
+UI/UX 走查修复（不改变信息架构与热度算法，仅补一致性与可访问性缺口）：
+
+- **三个 portal 对话框键盘行为统一**：抽出共用 `useDialogKeys` / `trapFocus` / `useDialogFocusTrap`。`SettingsDialog` 与 `ConfirmArchive` 此前只有 `RenameDialog` 才有的键盘能力，现在三者一致：`Escape` 关闭、`Tab`/`Shift+Tab` 焦点在对话框内循环、打开即聚焦（确认/保存按钮 `autoFocus`）；`ConfirmArchive` 非 pending 时 `Enter` 触发确认。`SettingsDialog` 内含多行 textarea，`Enter` 不整体提交，避免误保存。
+- **设置入口图标由 emoji 改为内联 SVG**：顶部右侧齿轮原来是字符 `⚙`（浏览器以彩色 emoji 渲染，与全站单色线性图标体系断裂），改为 13×13、`stroke=currentColor`、1.3 描边的内联 SVG 齿轮（与 `MetricIcon`/`SidebarActionIcon` 同规格）；`.ah-settings-btn` 移除 `font-size:14px` 依赖。
+- **配置中心全面国际化**：`SettingsDialog` 约 20 条界面文案此前硬编码中文、绕过 `tt()`，现全部改走字典；`locale/zh.json` / `locale/en.json` / `client.js` 内联字典新增 `settings.*` 分组（19 键，键集与占位符完全一致）；齿轮与对话框的 `aria-label` 也接入 `tt()`。
+- 新增 29 条回归断言（`test/panel.cjs` 第 23 节）：对话框 `Esc`/`Enter` 行为、`autoFocus` 属性、齿轮为 `<svg>` 且无 `⚙`、设置文案中英渲染。`panel` 断言 276 → 305 条；`pnpm test` 五项全绿。
+
 ## 0.16.2 — 2026-11-06
 
 - **侧栏原生会话右键菜单改为走宿主 `contextMenus` 菜单服务**：原来通过旧 `sidebar.workspaces.session.menu.item` 插槽自绘 `<button>`（`ah-side-action`），图标/字号/高度/间距/hover 与宿主原生菜单项不一致。现改为 `ctx.contextMenus.register({ target: 'session', order: 510, resolve })`，由宿主同一套 Menu 渲染 → 与内置项（置顶/重命名/分叉/复制 ID/在文件夹显示/归档）完全同源；动作顺序落在「在文件夹显示」之后、「归档」之前。

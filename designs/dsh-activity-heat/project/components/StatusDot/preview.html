@@ -1,0 +1,21 @@
+<!-- @dsCard group="Data" height=80 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:16px;background:var(--dsah-bg)}
+.grid{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+</style>
+</head><body class="dsah-scope">
+<div class="grid" id="root"></div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  document.getElementById('root').innerHTML =
+    A.StatusDot({status:'running'})
+    + A.StatusDot({status:'running', sub:'1 个子智能体运行中'})
+    + A.StatusDot({status:'approval'})
+    + A.StatusDot({status:'question'})
+    + A.StatusDot({status:'done'})
+    + A.StatusDot({status:'idle'});
+</script>
+</body></html>

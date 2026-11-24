@@ -1,0 +1,20 @@
+<!-- @dsCard group="Controls" height=90 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:16px;background:var(--dsah-bg)}
+.stack{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.lbl{font-size:11px;color:var(--dsah-ink-3)}
+</style>
+</head><body class="dsah-scope">
+<div class="stack">
+  <div class="lbl">对象层</div><div id="s1"></div>
+  <div class="lbl">数量层</div><div id="s2"></div>
+</div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  document.getElementById('s1').innerHTML = A.SegmentedControl({items:['会话','工作区'], value:'会话'});
+  document.getElementById('s2').innerHTML = A.SegmentedControl({items:['10','20','30','50'], value:'20'});
+</script>
+</body></html>

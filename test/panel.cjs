@@ -258,7 +258,7 @@ function walk(node, out, depth) {
   // 原生元素（div/span/button...）与组件都要收进 nodes，便于做结构断言
   out.nodes.push(node);
   if (typeof node.type === 'function') {
-    out.components.push({ name: node.type.name, props: node.props });
+    out.components.push({ name: node.type.name, props: node.props, type: node.type });
     walk(node.type(node.props), out, (depth || 0) + 1);
     return out;
   }
@@ -1226,6 +1226,160 @@ function collect(tree) {
     ])),
   });
   check(collect(cleanTree).texts.join('').indexOf('2') === -1, 'F4 无未读时不显示角标');
+}
+
+/* ================= 23. portal 对话框 Esc / Enter 键盘 + 齿轮入口 + 设置字典（回归） ================= */
+{
+  const b = boot(false);
+  const reg = b.regs.find((r) => r.o.name === 'main');
+  const injected = typeof reg.o.inject === 'function' ? reg.o.inject() : {};
+
+  /* 用 spies 直接驱动组件函数：onKeyDown 在组件内闭包捕获传入的 props，
+     因此把 onCancel / onConfirm / onSave 换成计数 spy 后再取根节点 onKeyDown 最干净。 */
+  function renderDialog(compProps, spies) {
+    const node = collect(compProps.type(Object.assign({}, compProps.props, spies)));
+    const root = node.nodes.find((n) => n.props && n.props.role === 'dialog');
+    return { node, root };
+  }
+  function keyOf(key, extra) {
+    let prevented = false;
+    const ev = Object.assign({ key: key, preventDefault: function () { prevented = true; } }, extra || {});
+    return { ev: ev, prevented: function () { return prevented; } };
+  }
+
+  /* ---- 23.1 SettingsDialog：根节点含 onKeyDown；Esc → onCancel；Enter 不整体提交 ---- */
+  {
+    let cancels = 0;
+    let saves = 0;
+    const sdComp = { type: null, props: null };
+    // 从面板实际渲染里拿到 SettingsDialog 组件类型与默认 props
+    const panel = collect(reg.C({ ...injected, ...panelProps }));
+    const sd = panel.components.find((x) => x.name === 'SettingsDialog');
+    check(Boolean(sd), '23.1 面板渲染出 SettingsDialog 组件');
+    if (sd) {
+      const openProps = Object.assign({}, sd.props, { open: true });
+      const cmp = { type: sd.type, props: openProps };
+      const spies = { onCancel: function () { cancels += 1; }, onSave: function () { saves += 1; } };
+      const { root } = renderDialog(cmp, spies);
+      check(Boolean(root), '23.1 SettingsDialog(open) 渲染出根节点');
+      check(root && typeof root.props.onKeyDown === 'function', '23.1 SettingsDialog 根节点含 onKeyDown 函数');
+      if (root && typeof root.props.onKeyDown === 'function') {
+        const esc = keyOf('Escape');
+        root.props.onKeyDown(esc.ev);
+        check(cancels === 1, '23.1 SettingsDialog 按 Escape 调用 onCancel', cancels);
+        check(esc.prevented(), '23.1 SettingsDialog Esc 调用 preventDefault');
+        // 内部全是多行 textarea，Enter 不整体提交（canConfirm=false）
+        const enter = keyOf('Enter');
+        root.props.onKeyDown(enter.ev);
+        check(saves === 0, '23.1 SettingsDialog 按 Enter 不整体提交（不调用 onSave）', saves);
+        check(enter.prevented() === false, '23.1 SettingsDialog Enter 不拦截默认（不 preventDefault）');
+      }
+      // 静态属性断言：替身不支持 autoFocus 聚焦行为，只验 autoFocus 属性存在
+      const saveBtn = renderDialog(cmp, spies).node.buttons.find((btn) => btn.props && btn.props['data-primary'] === 'true');
+      check(Boolean(saveBtn) && saveBtn.props.autoFocus === true, '23.1 SettingsDialog 保存按钮带 autoFocus 属性（静态断言）');
+    }
+  }
+
+  /* ---- 23.2 ConfirmArchive：Esc → onCancel；Enter(!pending) → onConfirm；pending 时不触发 ---- */
+  {
+    const ca = { type: null, props: null };
+    const panel = collect(reg.C({ ...injected, ...panelProps }));
+    const comp = panel.components.find((x) => x.name === 'ConfirmArchive');
+    check(Boolean(comp), '23.2 面板渲染出 ConfirmArchive 组件');
+    const baseProps = { open: true, stop: false, session: { id: 'x', title: '示例' }, activity: [] };
+    if (comp) {
+      /* 非 pending：Esc → onCancel，Enter → onConfirm */
+      let cancels = 0;
+      let confirms = 0;
+      const cmp = {
+        type: comp.type,
+        props: Object.assign(baseProps, { pending: false, onCancel: function () { cancels += 1; }, onConfirm: function () { confirms += 1; } }),
+      };
+      const { root } = renderDialog(cmp, {});
+      check(Boolean(root), '23.2 ConfirmArchive(open) 渲染出根节点');
+      check(root && typeof root.props.onKeyDown === 'function', '23.2 ConfirmArchive 根节点含 onKeyDown 函数');
+      if (root && typeof root.props.onKeyDown === 'function') {
+        const esc = keyOf('Escape');
+        root.props.onKeyDown(esc.ev);
+        check(cancels === 1, '23.2 ConfirmArchive 按 Escape 调用 onCancel', cancels);
+        check(esc.prevented(), '23.2 ConfirmArchive Esc 调用 preventDefault');
+        const enter = keyOf('Enter');
+        root.props.onKeyDown(enter.ev);
+        check(confirms === 1, '23.2 ConfirmArchive 非 pending 按 Enter 调用 onConfirm', confirms);
+        check(enter.prevented(), '23.2 ConfirmArchive 非 pending Enter 调用 preventDefault');
+      }
+      const confirmBtn = renderDialog(cmp, {}).node.buttons.find((btn) => btn.props && btn.props['data-primary'] === 'true');
+      check(Boolean(confirmBtn) && confirmBtn.props.autoFocus === true, '23.2 ConfirmArchive 确认按钮带 autoFocus 属性（静态断言）');
+
+      /* pending 时：Enter 不触发 onConfirm */
+      let confirms2 = 0;
+      const cmpP = {
+        type: comp.type,
+        props: Object.assign({}, baseProps, { pending: true, onCancel: function () {}, onConfirm: function () { confirms2 += 1; } }),
+      };
+      const rootP = renderDialog(cmpP, {}).root;
+      check(Boolean(rootP) && typeof rootP.props.onKeyDown === 'function', '23.2 ConfirmArchive(pending) 根节点含 onKeyDown');
+      if (rootP) rootP.props.onKeyDown(keyOf('Enter').ev);
+      check(confirms2 === 0, '23.2 ConfirmArchive pending 时 Enter 不调用 onConfirm', confirms2);
+      // pending 时确认按钮 disabled
+      const pendBtn = renderDialog(cmpP, {}).node.buttons.find((btn) => btn.props && btn.props['data-primary'] === 'true');
+      check(Boolean(pendBtn) && pendBtn.props.disabled === true, '23.2 ConfirmArchive pending 时确认按钮 disabled');
+    }
+  }
+
+  /* ---- 23.3 设置入口：不再含 '⚙' 字符，渲染为内联 <svg> ---- */
+  {
+    const panel = collect(reg.C({ ...injected, ...panelProps }));
+    check(panel.texts.join('').indexOf('⚙') === -1, "23.3 设置入口渲染文本不再含 '⚙' 字符");
+    const gearBtn = panel.buttons.find((btn) => btn.props && btn.props['aria-label'] === '背景与外观设置');
+    check(Boolean(gearBtn), '23.3 找到设置入口按钮（aria-label=背景与外观设置）');
+    const gearChildren = gearBtn && Array.isArray(gearBtn.children) ? gearBtn.children : [];
+    check(gearChildren.some((child) => child && child.type === 'svg'), '23.3 设置入口渲染为内联 <svg> 齿轮');
+    check(
+      gearBtn && String(gearBtn.props.className || '').indexOf('ah-settings-btn') !== -1,
+      '23.3 设置入口按钮带 ah-settings-btn 类',
+    );
+  }
+
+  /* ---- 23.4 SettingsDialog 渲染文本来自字典：中文抽查（无 locale 服务→退回内置中文） ---- */
+  {
+    const panel = collect(reg.C({ ...injected, ...panelProps }));
+    const sd = panel.components.find((x) => x.name === 'SettingsDialog');
+    if (sd) {
+      const node = collect(sd.type(Object.assign({}, sd.props, { open: true })));
+      const text = node.texts.join(' | ');
+      check(text.indexOf('背景与外观设置') !== -1, '23.4 zh：settings.title 渲染为「背景与外观设置」');
+      check(text.indexOf('卡片间距') !== -1 && text.indexOf('卡片圆角') !== -1, '23.4 zh：settings.cardGap/cardRadius 渲染为中文');
+      check(text.indexOf('恢复默认') !== -1, '23.4 zh：settings.restoreDefault 渲染为「恢复默认」');
+    } else check(false, '23.4 zh：未找到 SettingsDialog');
+  }
+
+  /* ---- 23.5 SettingsDialog 渲染文本来自字典：英文抽查（绑定 en 的 locale 服务） ---- */
+  {
+    const registered = {};
+    const localeService = {
+      register(ns, dict) { registered[ns] = dict; return () => {}; },
+      bind(ns) {
+        return (key, params) => {
+          const table = (registered[ns] && registered[ns].en) || {};
+          const text = table[key] !== undefined ? table[key] : key;
+          return params ? text.replace(/\{(\w+)\}/g, (m, n) => (n in params ? String(params[n]) : m)) : text;
+        };
+      },
+    };
+    const eb = boot(false, { locale: localeService });
+    const ereg = eb.regs.find((r) => r.o.name === 'main');
+    const einj = typeof ereg.o.inject === 'function' ? ereg.o.inject() : {};
+    const epanel = collect(ereg.C({ ...einj, ...panelProps }));
+    const esd = epanel.components.find((x) => x.name === 'SettingsDialog');
+    if (esd) {
+      const node = collect(esd.type(Object.assign({}, esd.props, { open: true })));
+      const text = node.texts.join(' | ');
+      check(text.indexOf('Background & Appearance') !== -1, '23.5 en：settings.title 渲染为英文');
+      check(text.indexOf('Card gap') !== -1 && text.indexOf('Card radius') !== -1, '23.5 en：settings.cardGap/cardRadius 渲染为英文');
+      check(text.indexOf('Restore defaults') !== -1, '23.5 en：settings.restoreDefault 渲染为英文');
+    } else check(false, '23.5 en：未找到 SettingsDialog');
+  }
 }
 
 console.log(failed === 0 ? '\nHARNESS PASSED' : '\nHARNESS FAILED (' + failed + ')');

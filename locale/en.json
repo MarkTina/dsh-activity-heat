@@ -179,6 +179,27 @@
     "saving": "Saving…",
     "emptyTitle": "Title cannot be empty"
   },
+  "settings": {
+    "title": "Background & Appearance",
+    "appearanceBtn": "Background & appearance settings",
+    "enableBg": "Enable external background (turn off to use a solid color and skip the background script)",
+    "bgEmbedLabel": "Background embed code (script + custom tags; leave empty for no background)",
+    "bgEmbedPlaceholder": "Paste something like <script type=\"module\" src=\"https://.../embed.js\"></script> and <pro-threads ...></pro-threads>",
+    "bgOrigin": "Background source: ",
+    "midLayer": "Middle layer (between background and list)",
+    "color": "Color",
+    "opacity": "Opacity",
+    "blur": "Blur",
+    "cardsList": "Cards & list",
+    "cardGap": "Card gap",
+    "cardRadius": "Card radius",
+    "bgOpacity": "Background opacity",
+    "jsonTitle": "Import / Export (JSON)",
+    "jsonPlaceholder": "“Export JSON” generates the current config; paste JSON and click “Import” to apply (then Save to persist)",
+    "exportJson": "Export JSON",
+    "importJson": "Import JSON",
+    "restoreDefault": "Restore defaults"
+  },
   "error": {
     "copy": "Copy failed",
     "pin": "Pin failed",

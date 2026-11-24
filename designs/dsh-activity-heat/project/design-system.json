@@ -1,0 +1,33 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": { "v": 1, "at": "2026-11-24T10:40:00Z" },
+  "title": "DSH 最近活跃会话管理器",
+  "namespace": "DSHActivityHeat",
+  "libraries": [],
+  "sections": {},
+  "groups": ["Logos"],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "m",
+      "order": ["icon.svg"],
+      "files": {
+        "icon.svg": {
+          "name": "icon.svg",
+          "blob": "0f7e6a0e67d2e994dad1c3a708672c77",
+          "size": 1594,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": { "readme": "project/README.md", "sections": [] },
+  "lastChange": {
+    "by": "lead",
+    "at": "2026-11-24T11:26:00Z",
+    "via": "DeepSeek Harness",
+    "note": "热度条去掉末端散开圈圈；item title 字重 650→500；SessionCard 加宽屏增密指标 + 响应式（保留）。鲸鱼点缀已按用户要求移除。"
+  }
+}

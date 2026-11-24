@@ -14,6 +14,7 @@
 | D-004 | 2026-11-05 | 面板背景 | 渐变流动背景（`.ah-shell::before` 光斑）与 DSH 底色之间边界感重、不够自然 | 「这个渐变色背景拿掉把；换回纯白」 | 面板恢复**纯色底**（`--dsw-alias-bg-base`，浅色=白），**禁止任何自绘渐变 / 光斑 / 纹理**；背景层与 `ah-bg-drift` 一并移除 | `.ah-shell` / `DESIGN.md` §2 红线4 | — |
 | D-005 | 2026-11-05 | 面板背景 | 纯色底（用户要求改回后又要嵌入外部场景） | 「把这个嵌入到背景中；我看下效果」 | 允许面板嵌入**外部** `pro-threads` 场景（`.ah-threads-bg`，`scene=mobius`/`palette=paper`，iframe 绘制、`z-index:-1`、`pointer-events:none`），失败/离线/被 CSP 拦截时退回纯色底；属外部资源嵌入，非自绘 CSS 纹理 | `.ah-threads-bg` / `DESIGN.md` §2 例外 | — |
 | D-006 | 2026-11-06 | 侧栏会话右键菜单 | 用旧 `sidebar.workspaces.session.menu.item` 自绘 `<button>`（`ah-side-action`）+ 点击后关菜单再弹自绘浮层的二级项 | 「注册的操作项 ui 和原生菜单 item 不一致，你需要靠齐」「二级菜单…不要做二次点击」 | 侧栏会话菜单必须走宿主 `contextMenus` 数据动作，由宿主同一套 Menu 渲染（UI 与原生同源）；二级菜单用 `children` 交给宿主原生级联，**禁止二次点击弹层**；仅在老宿主无 `contextMenus` 服务时可回退旧自绘项 | `client.js` 的 `installSessionMenu` / `resolveSessionMenuActions` | — |
+| D-007 | 2026-11-09 | 图标 | 设置入口用字符 `⚙`（浏览器以彩色 emoji 渲染）。走查发现与全站单色线性 SVG 图标体系断裂 | （走查结论，非用户原话）「图标体系应统一」 | 界面图标一律用内联 SVG（13px、1.3 描边、`currentColor`），**禁止用 emoji / 彩色字符当图标**（复用 PITFALLS §四.5）；新增入口图标照 `MetricIcon`/`SidebarActionIcon` 规格写 | 设置齿轮（已修）/ 其它入口按钮 / 菜单图标 | — |
 
 ## 已失效（保留可追溯，不再对照）
 

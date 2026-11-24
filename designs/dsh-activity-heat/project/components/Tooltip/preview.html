@@ -1,0 +1,31 @@
+<!-- @dsCard group="Overlays" height=180 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:20px;background:var(--dsah-bg)}
+.dsah-popover{width:240px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hd .t{font-size:13px;font-weight:500}
+.sep{height:1px;background:var(--dsah-border);margin:9px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.ws{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dsah-ink-2)}
+</style>
+</head><body class="dsah-scope">
+<div id="root"></div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  var inner = '<div class="hd"><span class="t">重构活动热度的热度条动效</span>'+A.Badge({text:'当前'})+'</div>'
+    + A.HeatMeter({level:5})
+    + '<div class="sep"></div>'
+    + '<div class="grid">'
+      + A.MetricStat({value:'128', label:'轮次', small:true})
+      + A.MetricStat({value:'12,048', unit:'tk', label:'tokens', small:true})
+      + A.MetricStat({value:'34', label:'步数', small:true})
+      + A.MetricStat({value:'62', unit:'%', label:'上下文', small:true, tone:'warn'})
+    + '</div>'
+    + '<div class="sep"></div>'
+    + '<div class="ws">'+A.HeatDot({level:5})+'dsh-activity-heat</div>';
+  document.getElementById('root').innerHTML = A.Tooltip({html:inner});
+</script>
+</body></html>

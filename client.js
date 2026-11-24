@@ -201,6 +201,27 @@ var AH_I18N = /* AH_I18N_START */ {
       saving: '保存中…',
       emptyTitle: '标题不能为空',
     },
+    settings: {
+      title: '背景与外观设置',
+      appearanceBtn: '背景与外观设置',
+      enableBg: '启用外部背景（关闭则使用纯色底、不加载背景脚本）',
+      bgEmbedLabel: '背景嵌入代码（script + 自定义标签，留空则无背景）',
+      bgEmbedPlaceholder: '粘贴形如 <script type="module" src="https://.../embed.js"></script> 与 <pro-threads ...></pro-threads>',
+      bgOrigin: '背景原地址：',
+      midLayer: '中间层（位于背景与列表之间）',
+      color: '颜色',
+      opacity: '不透明度',
+      blur: '模糊度',
+      cardsList: '卡片与列表',
+      cardGap: '卡片间距',
+      cardRadius: '卡片圆角',
+      bgOpacity: '背景不透明度',
+      jsonTitle: '导入 / 导出（JSON）',
+      jsonPlaceholder: '「导出 JSON」生成当前配置；粘贴 JSON 后点「导入」应用（再点保存持久化）',
+      exportJson: '导出 JSON',
+      importJson: '导入 JSON',
+      restoreDefault: '恢复默认',
+    },
     error: {
       copy: '复制失败',
       pin: '置顶失败',
@@ -433,6 +454,27 @@ var AH_I18N = /* AH_I18N_START */ {
       cancel: 'Cancel',
       saving: 'Saving…',
       emptyTitle: 'Title cannot be empty',
+    },
+    settings: {
+      title: 'Background & Appearance',
+      appearanceBtn: 'Background & appearance settings',
+      enableBg: 'Enable external background (turn off to use a solid color and skip the background script)',
+      bgEmbedLabel: 'Background embed code (script + custom tags; leave empty for no background)',
+      bgEmbedPlaceholder: 'Paste something like <script type="module" src="https://.../embed.js"></script> and <pro-threads ...></pro-threads>',
+      bgOrigin: 'Background source: ',
+      midLayer: 'Middle layer (between background and list)',
+      color: 'Color',
+      opacity: 'Opacity',
+      blur: 'Blur',
+      cardsList: 'Cards & list',
+      cardGap: 'Card gap',
+      cardRadius: 'Card radius',
+      bgOpacity: 'Background opacity',
+      jsonTitle: 'Import / Export (JSON)',
+      jsonPlaceholder: '“Export JSON” generates the current config; paste JSON and click “Import” to apply (then Save to persist)',
+      exportJson: 'Export JSON',
+      importJson: 'Import JSON',
+      restoreDefault: 'Restore defaults',
     },
     error: {
       copy: 'Copy failed',
@@ -1085,7 +1127,7 @@ function build(require) {
     '.ah-tab[data-empty="true"]{opacity:.55;}',
     '.ah-count-label{font-size:0.76em;color:var(--dsw-alias-label-tertiary);flex:none;}',
     /* 配置中心入口（顶部右侧齿轮） */
-    '.ah-settings-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-left:4px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;font-size:14px;line-height:1;}',
+    '.ah-settings-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-left:4px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;line-height:1;}',
     '@media (hover:hover){.ah-settings-btn:hover{background-color:color-mix(in srgb, var(--color-blue-500, #3b82f6) 8%, transparent);border-color:color-mix(in srgb, var(--color-blue-500, #3b82f6) 16%, transparent);color:var(--dsw-alias-label-primary);}}',
     '.ah-count-group,.ah-seg-group{display:inline-flex;align-items:center;gap:4px;flex:none;}',
 
@@ -5040,10 +5082,107 @@ function build(require) {
     return React.createElement(React.Fragment, null, layer, subLayer);
   }
 
+  /**
+   * 轻量原生焦点陷阱：Tab / Shift+Tab 在容器内首个 / 末个可聚焦元素间循环。
+   * container 可以是 DOM 元素，也可以是 React ref（取 .current）。无 document、
+   * 无容器或容器内没有可聚焦元素时安全跳过，绝不抛错。返回解绑函数。
+   */
+  function trapFocus(container) {
+    try {
+      if (typeof document === 'undefined') return function () {};
+      var root = container && container.current !== undefined ? container.current : container;
+      if (!root || typeof root.querySelectorAll !== 'function') return function () {};
+      var selector = 'a[href],area[href],button:not([disabled]),input:not([disabled]),'
+        + 'select:not([disabled]),textarea:not([disabled]),iframe,object,embed,'
+        + '[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';
+      function focusables() {
+        var nodes = root.querySelectorAll(selector);
+        var out = [];
+        for (var i = 0; i < nodes.length; i += 1) {
+          var el = nodes[i];
+          if (el && el.offsetParent !== null && !el.disabled) out.push(el);
+        }
+        // offsetParent 对 position:fixed 元素为 null，兜底用可见性判断
+        if (out.length === 0) {
+          for (var j = 0; j < nodes.length; j += 1) {
+            if (nodes[j] && !nodes[j].disabled) out.push(nodes[j]);
+          }
+        }
+        return out;
+      }
+      function onKeyDown(event) {
+        try {
+          if (!event || event.key !== 'Tab') return;
+          var list = focusables();
+          if (!list.length) return;
+          var first = list[0];
+          var last = list[list.length - 1];
+          var active = document.activeElement;
+          if (event.shiftKey) {
+            if (active === first || !root.contains(active)) {
+              event.preventDefault();
+              last.focus();
+            }
+          } else if (active === last || !root.contains(active)) {
+            event.preventDefault();
+            first.focus();
+          }
+        } catch (ignored) { /* 焦点陷阱失败时让原生 Tab 生效 */ }
+      }
+      root.addEventListener('keydown', onKeyDown);
+      return function () {
+        try { root.removeEventListener('keydown', onKeyDown); } catch (ignored) { /* ignore */ }
+      };
+    } catch (ignored) {
+      return function () {};
+    }
+  }
+
+  /**
+   * 共用键盘钩子（普通工具函数，非 React Hook）：Escape → onCancel；
+   * Enter → canConfirm 时调 onConfirm || onSave，且目标为多行 textarea 时不触发
+   * （避免在设置/导入 JSON 的文本框里按回车误保存）。逻辑与旧 RenameDialog 一致。
+   */
+  function useDialogKeys(props, canConfirm) {
+    var p = props || {};
+    return function (event) {
+      try {
+        if (!event) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          if (p.onCancel) p.onCancel();
+          return;
+        }
+        if (event.key === 'Enter' && canConfirm) {
+          var target = event.target || null;
+          var tag = target && target.tagName ? String(target.tagName).toUpperCase() : '';
+          if (tag === 'TEXTAREA') return; // 多行输入内回车交给输入本身
+          event.preventDefault();
+          if (p.onConfirm) p.onConfirm();
+          else if (p.onSave) p.onSave();
+        }
+      } catch (ignored) { /* 键盘处理失败不抛错 */ }
+    };
+  }
+
+  /** 挂载后对对话框根元素启用焦点陷阱；卸载时解绑。无 React.useEffect 时跳过。 */
+  function useDialogFocusTrap() {
+    var ref = React.useRef ? React.useRef(null) : { current: null };
+    if (React.useEffect) {
+      React.useEffect(function () {
+        var detach = trapFocus(ref);
+        return function () { try { detach(); } catch (ignored) { /* ignore */ } };
+      }, []);
+    }
+    return ref;
+  }
+
   function ConfirmArchive(props) {
+    var rootRef = useDialogFocusTrap();
     if (!props || !props.open) return null;
     var pending = props.pending === true;
     var stop = props.stop === true;
+    var onKeyDown = useDialogKeys(props, !pending);
     var activity = Array.isArray(props.activity) ? props.activity : [];
     var session = props.session || {};
     var title = session.title || session.id || '';
@@ -5052,6 +5191,8 @@ function build(require) {
       'aria-modal': 'true',
       'aria-label': tt(stop ? 'dialog.stopArchiveTitle' : 'dialog.archiveTitle'),
       className: AH.dialog,
+      ref: rootRef,
+      onKeyDown: onKeyDown,
     }, [
       React.createElement('div', { key: 'title', className: AH.dialogTitle },
         tt(stop ? 'dialog.stopArchiveTitle' : 'dialog.archiveTitle')),
@@ -5081,6 +5222,7 @@ function build(require) {
           className: AH.dialogButton,
           'data-primary': 'true',
           'data-danger': 'true',
+          autoFocus: true,
           disabled: pending,
           onClick: props.onConfirm,
         }, pending
@@ -5091,29 +5233,22 @@ function build(require) {
   }
 
   function RenameDialog(props) {
+    var rootRef = useDialogFocusTrap();
     if (!props || !props.open) return null;
     var pending = props.pending === true;
     var value = typeof props.value === 'string' ? props.value : '';
     var canSave = value.trim() !== '' && !pending;
 
-    function onKeyDown(event) {
-      if (!event) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        if (props.onCancel) props.onCancel();
-        return;
-      }
-      if (event.key === 'Enter' && canSave && props.onSave) {
-        event.preventDefault();
-        props.onSave();
-      }
-    }
+    // 共用键盘钩子：Escape→onCancel；Enter 仅 canSave 时 onSave（沿用旧行为）
+    var onKeyDown = useDialogKeys(props, canSave);
 
     return portalLayer(React.createElement('div', {
       role: 'dialog',
       'aria-modal': 'true',
       'aria-label': tt('dialog.renameTitle'),
       className: AH.dialog,
+      ref: rootRef,
+      onKeyDown: onKeyDown,
     }, [
       React.createElement('div', { key: 'title', className: AH.dialogTitle }, tt('dialog.renameTitle')),
       React.createElement('input', {
@@ -5126,7 +5261,6 @@ function build(require) {
         onChange: function (event) {
           if (props.onChange) props.onChange(event && event.target ? event.target.value : '');
         },
-        onKeyDown: onKeyDown,
       }),
       props.error ? React.createElement('div', { key: 'error', className: AH.dialogError }, props.error) : null,
       React.createElement('div', { key: 'actions', className: AH.dialogActions }, [
@@ -5154,8 +5288,11 @@ function build(require) {
     var jsonState = React.useState('');
     var jsonText = jsonState[0];
     var setJson = jsonState[1];
+    var rootRef = useDialogFocusTrap();
     if (!props || !props.open) return null;
     var v = props.value || {};
+    // 设置面板内含多行 textarea，Enter 不整体提交（避免误保存）：canConfirm 传 false，仅 Esc 关闭。
+    var onKeyDown = useDialogKeys(props, false);
     var alpha = v.scrimOpacity == null ? 0.45 : Number(v.scrimOpacity);
     var blur = v.scrimBlur == null ? 10 : Number(v.scrimBlur);
     var gap = v.cardGap == null ? 12 : Number(v.cardGap);
@@ -5190,80 +5327,82 @@ function build(require) {
     return portalLayer(React.createElement('div', {
       role: 'dialog',
       'aria-modal': 'true',
-      'aria-label': '背景与外观设置',
+      'aria-label': tt('settings.appearanceBtn'),
       className: AH.dialog,
+      ref: rootRef,
+      onKeyDown: onKeyDown,
       style: { width: 'min(480px, calc(100vw - 32px))', maxHeight: 'min(84vh, 720px)', overflowY: 'auto' },
     }, [
-      React.createElement('div', { key: 'title', className: AH.dialogTitle }, '背景与外观设置'),
+      React.createElement('div', { key: 'title', className: AH.dialogTitle }, tt('settings.title')),
       React.createElement('label', { key: 'enable-row', style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: '0.8em', cursor: 'pointer', color: 'var(--dsw-alias-label-secondary)' } }, [
         React.createElement('input', { key: 'cb', type: 'checkbox', checked: v.bgEnabled !== false, onChange: function (e) { set({ bgEnabled: !!(e && e.target && e.target.checked) }); } }),
-        React.createElement('span', { key: 't' }, '启用外部背景（关闭则使用纯色底、不加载背景脚本）'),
+        React.createElement('span', { key: 't' }, tt('settings.enableBg')),
       ]),
-      React.createElement('div', { key: 'bg-label', className: AH.dialogText, style: { marginTop: 10 } }, '背景嵌入代码（script + 自定义标签，留空则无背景）'),
+      React.createElement('div', { key: 'bg-label', className: AH.dialogText, style: { marginTop: 10 } }, tt('settings.bgEmbedLabel')),
       React.createElement('textarea', {
         key: 'bg',
         className: AH.dialogInput,
         value: v.bgEmbed || '',
         spellCheck: false,
         disabled: v.bgEnabled === false,
-        placeholder: '粘贴形如 <script type="module" src="https://.../embed.js"></script> 与 <pro-threads ...></pro-threads>',
+        placeholder: tt('settings.bgEmbedPlaceholder'),
         style: { minHeight: 96, fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '0.72em', lineHeight: '1.5', whiteSpace: 'pre', resize: 'vertical', opacity: v.bgEnabled === false ? 0.5 : 1 },
         onChange: function (e) { set({ bgEmbed: e && e.target ? e.target.value : '' }); },
       }),
       React.createElement('div', { key: 'origin', className: AH.dialogText, style: { marginTop: 6, fontSize: '0.74em' } }, [
-        '背景原地址：',
+        tt('settings.bgOrigin'),
         React.createElement('a', {
           key: 'a', href: 'https://www.kubai.design/pro-threads/', target: '_blank', rel: 'noreferrer',
           style: { color: 'var(--color-blue-500, #3b82f6)', textDecoration: 'underline' },
         }, 'https://www.kubai.design/pro-threads/'),
       ]),
-      React.createElement('div', { key: 'mid-label', className: AH.dialogText, style: { marginTop: 12 } }, '中间层（位于背景与列表之间）'),
+      React.createElement('div', { key: 'mid-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.midLayer')),
       React.createElement('div', { key: 'color-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, '颜色'),
+        React.createElement('span', { key: 'lab' }, tt('settings.color')),
         React.createElement('input', { key: 'color', type: 'color', value: v.scrimColor || '#ffffff', onChange: function (e) { set({ scrimColor: e && e.target ? e.target.value : '#ffffff' }); }, style: { width: 40, height: 26, border: 'none', background: 'transparent', cursor: 'pointer' } }),
-        React.createElement('span', { key: 'alpha-lab', style: { marginLeft: 8 } }, '不透明度'),
+        React.createElement('span', { key: 'alpha-lab', style: { marginLeft: 8 } }, tt('settings.opacity')),
         React.createElement('input', { key: 'alpha', type: 'range', min: 0, max: 100, value: Math.round(alpha * 100), onChange: function (e) { set({ scrimOpacity: (Number(e && e.target ? e.target.value : 45)) / 100 }); }, style: { flex: '1 1 auto' } }),
         React.createElement('span', { key: 'alpha-val', style: valStyle }, Math.round(alpha * 100) + '%'),
       ]),
       React.createElement('div', { key: 'blur-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, '模糊度'),
+        React.createElement('span', { key: 'lab' }, tt('settings.blur')),
         React.createElement('input', { key: 'blur', type: 'range', min: 0, max: 40, value: blur, onChange: function (e) { set({ scrimBlur: Number(e && e.target ? e.target.value : 10) }); }, style: { flex: '1 1 auto' } }),
         React.createElement('span', { key: 'blur-val', style: valStyle }, blur + 'px'),
       ]),
-      React.createElement('div', { key: 'ui-label', className: AH.dialogText, style: { marginTop: 12 } }, '卡片与列表'),
+      React.createElement('div', { key: 'ui-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.cardsList')),
       React.createElement('div', { key: 'gap-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, '卡片间距'),
+        React.createElement('span', { key: 'lab' }, tt('settings.cardGap')),
         React.createElement('input', { key: 'gap', type: 'range', min: 0, max: 32, value: gap, onChange: function (e) { set({ cardGap: Number(e && e.target ? e.target.value : 12) }); }, style: { flex: '1 1 auto' } }),
         React.createElement('span', { key: 'gap-val', style: valStyle }, gap + 'px'),
       ]),
       React.createElement('div', { key: 'radius-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, '卡片圆角'),
+        React.createElement('span', { key: 'lab' }, tt('settings.cardRadius')),
         React.createElement('input', { key: 'radius', type: 'range', min: 0, max: 24, value: radius, onChange: function (e) { set({ cardRadius: Number(e && e.target ? e.target.value : 12) }); }, style: { flex: '1 1 auto' } }),
         React.createElement('span', { key: 'radius-val', style: valStyle }, radius + 'px'),
       ]),
       React.createElement('div', { key: 'bgop-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, '背景不透明度'),
+        React.createElement('span', { key: 'lab' }, tt('settings.bgOpacity')),
         React.createElement('input', { key: 'bgop', type: 'range', min: 0, max: 100, value: Math.round(bgOpacity * 100), onChange: function (e) { set({ bgOpacity: (Number(e && e.target ? e.target.value : 100)) / 100 }); }, style: { flex: '1 1 auto' } }),
         React.createElement('span', { key: 'bgop-val', style: valStyle }, Math.round(bgOpacity * 100) + '%'),
       ]),
-      React.createElement('div', { key: 'json-label', className: AH.dialogText, style: { marginTop: 12 } }, '导入 / 导出（JSON）'),
+      React.createElement('div', { key: 'json-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.jsonTitle')),
       React.createElement('textarea', {
         key: 'json',
         className: AH.dialogInput,
         value: jsonText,
         spellCheck: false,
-        placeholder: '「导出 JSON」生成当前配置；粘贴 JSON 后点「导入」应用（再点保存持久化）',
+        placeholder: tt('settings.jsonPlaceholder'),
         style: { minHeight: 72, fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '0.7em', lineHeight: '1.45', whiteSpace: 'pre', resize: 'vertical' },
         onChange: function (e) { setJson(e && e.target ? e.target.value : ''); },
       }),
       React.createElement('div', { key: 'json-actions', style: { display: 'flex', gap: 8, marginTop: 8 } }, [
-        React.createElement('button', { key: 'exp', type: 'button', className: AH.dialogButton, onClick: doExport }, '导出 JSON'),
-        React.createElement('button', { key: 'imp', type: 'button', className: AH.dialogButton, onClick: doImport }, '导入 JSON'),
+        React.createElement('button', { key: 'exp', type: 'button', className: AH.dialogButton, onClick: doExport }, tt('settings.exportJson')),
+        React.createElement('button', { key: 'imp', type: 'button', className: AH.dialogButton, onClick: doImport }, tt('settings.importJson')),
       ]),
       React.createElement('div', { key: 'actions', className: AH.dialogActions, style: { marginTop: 16 } }, [
-        React.createElement('button', { key: 'reset', type: 'button', className: AH.dialogButton, onClick: function () { if (props.onReset) props.onReset(); } }, '恢复默认'),
-        React.createElement('button', { key: 'cancel', type: 'button', className: AH.dialogButton, onClick: props.onCancel }, '取消'),
-        React.createElement('button', { key: 'save', type: 'button', className: AH.dialogButton, 'data-primary': 'true', onClick: function () { if (props.onSave) props.onSave(); } }, '保存'),
+        React.createElement('button', { key: 'reset', type: 'button', className: AH.dialogButton, onClick: function () { if (props.onReset) props.onReset(); } }, tt('settings.restoreDefault')),
+        React.createElement('button', { key: 'cancel', type: 'button', className: AH.dialogButton, onClick: props.onCancel }, tt('dialog.cancel')),
+        React.createElement('button', { key: 'save', type: 'button', className: AH.dialogButton, 'data-primary': 'true', autoFocus: true, onClick: function () { if (props.onSave) props.onSave(); } }, tt('dialog.save')),
       ]),
     ]));
   }
@@ -6871,9 +7010,16 @@ function build(require) {
         key: 'settings',
         type: 'button',
         className: 'ah-settings-btn',
-        'aria-label': '背景与外观设置',
+        'aria-label': tt('settings.appearanceBtn'),
         onClick: openSettings,
-      }, '⚙'),
+      }, React.createElement('svg', {
+        width: 13, height: 13, viewBox: '0 0 16 16', fill: 'none',
+        stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round',
+        'aria-hidden': 'true', style: { display: 'block', flex: 'none' },
+      },
+        React.createElement('circle', { cx: 8, cy: 8, r: 2.4 }),
+        React.createElement('path', { d: 'M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3' }),
+      )),
     );
 
     /* ---------- 热度筛选 ---------- */

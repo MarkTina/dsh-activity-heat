@@ -1,0 +1,21 @@
+<!-- @dsCard group="Controls" height=80 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:16px;background:var(--dsah-bg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head><body class="dsah-scope">
+<div class="row" id="root"></div>
+<script>
+  var A = window.DSHActivityHeat.components;
+  document.getElementById('root').innerHTML =
+    A.FilterChip({label:'全部', active:true, count:12})
+    + A.FilterChip({label:'炽热', count:2, dot:true, tone:'hot'})
+    + A.FilterChip({label:'温热', count:3, dot:true, tone:'warm'})
+    + A.FilterChip({label:'活跃', count:1, dot:true, tone:'active'})
+    + A.FilterChip({label:'近期', count:4, dot:true, tone:'recent'})
+    + A.FilterChip({label:'陈旧', count:2, dot:true, tone:'stale'});
+</script>
+</body></html>

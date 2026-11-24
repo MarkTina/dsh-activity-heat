@@ -1,0 +1,27 @@
+<!-- @dsCard group="Data" height=180 -->
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;padding:14px;background:var(--dsah-bg)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--dsah-ink-2)}
+.row .lvl{width:64px;flex:none;color:var(--dsah-ink-3)}
+.row .dsah-meter{flex:1 1 auto}
+.vert{display:flex;gap:14px;align-items:flex-end;height:80px;margin-top:6px}
+</style>
+</head><body class="dsah-scope">
+<div class="rows" id="rows"></div>
+<div class="vert" id="vert"></div>
+<script>
+  var H = window.DSHActivityHeat;
+  var A = H.components;
+  var names = ['冷却','陈旧','近期','活跃','温热','炽热'];
+  document.getElementById('rows').innerHTML = names.map(function(n,i){
+    return '<div class="row"><span class="lvl">'+n+'</span>'+A.HeatMeter({level:i})+'</div>';
+  }).join('');
+  document.getElementById('vert').innerHTML = [0,2,3,5].map(function(i){
+    return A.HeatMeter({level:i, vertical:true});
+  }).join('');
+</script>
+</body></html>
