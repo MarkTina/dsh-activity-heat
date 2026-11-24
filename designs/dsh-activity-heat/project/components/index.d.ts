@@ -13,10 +13,13 @@ export interface FilterChipProps { label: string; active?: boolean; count?: numb
 export interface TooltipProps { html?: string; text?: string; }
 export interface SessionCardProps {
   title: string; workspace?: string; status?: SessionStatus; level?: number;
-  time?: string; badge?: string; subagent?: string;
+  time?: string; badge?: string; subagent?: string; prompt?: string;
+  cache?: number; context?: number; rounds?: number; steps?: number; tokens?: number | string; duration?: string;
 }
 export interface WorkspaceCardProps {
-  title: string; level?: number; count?: number; rounds?: number; tokens?: number; context?: number;
+  title: string; level?: number; count?: number; rounds?: number; steps?: number;
+  tokens?: number | string; cache?: number; context?: number; duration?: string;
+  time?: string; rank?: number; running?: boolean; status?: SessionStatus;
 }
 
 export interface DSHActivityHeat {

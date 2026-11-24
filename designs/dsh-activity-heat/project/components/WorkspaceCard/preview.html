@@ -1,14 +1,39 @@
-<!-- @dsCard group="Cards" height=110 -->
+<!-- @dsCard group="Cards" height=160 -->
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../components/bundle.css">
 <link rel="stylesheet" href="../tokens.css">
-<style>body{margin:0;padding:12px;background:var(--dsah-bg)}.wrap{display:flex;flex-direction:column;gap:10px}</style>
+<style>body{margin:0;padding:12px;background:var(--dsah-bg)}.wrap{display:flex;flex-direction:column;gap:12px}</style>
 </head><body class="dsah-scope">
 <div class="wrap" id="root"></div>
 <script>
   var A = window.DSHActivityHeat.components;
   document.getElementById('root').innerHTML =
-    A.WorkspaceCard({ title: 'dsh-activity-heat', level: 5, count: 4, rounds: 128, tokens: 12048, context: 62 })
-    + A.WorkspaceCard({ title: 'design-system · 设计系统令牌与组件库', level: 2, count: 2, rounds: 34, tokens: 4021, context: 88 });
+    A.WorkspaceCard({
+      title: 'dsh-activity-heat',
+      running: true,
+      level: 5,
+      rank: 1,
+      time: '2 分钟前',
+      cache: 77,
+      context: 88,
+      count: 3,
+      rounds: 58,
+      steps: 161,
+      tokens: 1400000,
+      duration: '53m50s'
+    })
+    + A.WorkspaceCard({
+      title: 'design-system · 设计系统令牌与组件库',
+      level: 3,
+      rank: 2,
+      time: '18 分钟前',
+      cache: 80,
+      context: 34,
+      count: 1,
+      rounds: 8,
+      steps: 19,
+      tokens: 232000,
+      duration: '7m'
+    });
 </script>
 </body></html>

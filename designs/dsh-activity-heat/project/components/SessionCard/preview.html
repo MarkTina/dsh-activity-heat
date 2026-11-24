@@ -1,15 +1,56 @@
-<!-- @dsCard group="Cards" height=92 -->
+<!-- @dsCard group="Cards" height=270 -->
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../components/bundle.css">
 <link rel="stylesheet" href="../tokens.css">
-<style>body{margin:0;padding:12px;background:var(--dsah-bg)}.wrap{display:flex;flex-direction:column;gap:10px}</style>
+<style>body{margin:0;padding:12px;background:var(--dsah-bg)}.wrap{display:flex;flex-direction:column;gap:12px}</style>
 </head><body class="dsah-scope">
 <div class="wrap" id="root"></div>
 <script>
   var A = window.DSHActivityHeat.components;
   document.getElementById('root').innerHTML =
-    A.SessionCard({ title: '重构活动热度的热度条动效', workspace: 'dsh-activity-heat', status: 'running', level: 5, time: '刚刚', rounds: 128, tokens: 12048, context: 62 })
-    + A.SessionCard({ title: '修复侧栏会话右键菜单级联', workspace: 'dsh-activity-heat', status: 'approval', level: 4, time: '3 分钟前', subagent: '1 个子智能体运行中', rounds: 34, tokens: 4021, context: 88 })
-    + A.SessionCard({ title: '设计系统令牌梳理', workspace: 'design-system', status: 'done', level: 2, time: '2 小时前', badge: '当前', rounds: 12, tokens: 860, context: 41 });
+    A.SessionCard({
+      title: '重构活动热度的视觉体系与设计令牌',
+      prompt: '开始改动，应用到设计系统内',
+      workspace: 'dsh-activity-heat',
+      status: 'running',
+      level: 5,
+      time: '刚刚',
+      badge: '当前',
+      cache: 80,
+      context: 62,
+      rounds: 24,
+      steps: 68,
+      tokens: 618000,
+      duration: '23m40s'
+    })
+    + A.SessionCard({
+      title: '修复侧栏会话右键菜单二级级联与焦点陷阱',
+      prompt: '把侧栏右键菜单迁移到宿主 contextMenus 服务并支持悬停二级级联',
+      workspace: 'dsh-activity-heat',
+      status: 'approval',
+      subagent: '2 个子代理',
+      level: 4,
+      time: '4 分钟前',
+      cache: 78,
+      context: 88,
+      rounds: 15,
+      steps: 42,
+      tokens: 412000,
+      duration: '14m20s'
+    })
+    + A.SessionCard({
+      title: '设计系统 tokens 与组件库验收自检',
+      prompt: '按设计规范梳理 10 个核心组件与 6 档热度色阶',
+      workspace: 'design-system',
+      status: 'done',
+      level: 2,
+      time: '2 小时前',
+      cache: 80,
+      context: 34,
+      rounds: 8,
+      steps: 19,
+      tokens: 232000,
+      duration: '7m'
+    });
 </script>
 </body></html>

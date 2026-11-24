@@ -26,8 +26,8 @@
   "docs": { "readme": "project/README.md", "sections": [] },
   "lastChange": {
     "by": "lead",
-    "at": "2026-11-24T11:26:00Z",
+    "at": "2026-11-24T16:15:00Z",
     "via": "DeepSeek Harness",
-    "note": "热度条去掉末端散开圈圈；item title 字重 650→500；SessionCard 加宽屏增密指标 + 响应式（保留）。鲸鱼点缀已按用户要求移除。"
+    "note": "对齐插件 V2 视觉：SessionCard 与 WorkspaceCard 统一三段式（含提示词预览、紧凑单行迷你进度条指标流、右侧热度条+相对时间、运行中单色蓝环与紧凑缺口转圈状态、子代理标签在 rail 内上下居中堆叠、上下 12px 对称内边距，修复深色模式墨色对比）。"
   }
 }
