@@ -1307,6 +1307,85 @@ function build(require) {
     '}',
   ].join('');
 
+  /**
+   * ===== 设计系统 V2 视觉覆写（2026-11 重构版）=====
+   * 目标：把 UI 从「七层液态玻璃 + 鲸鱼 + 三色跑马灯」收敛为新设计系统：
+   *   安静中性底 + 一条蓝色热度 + 轻玻璃卡片 + 等宽数字右对齐 + 解释状态的小动效。
+   * 做法：在 AH_CSS 之后追加，同名选择器优先级更高 → 覆盖旧视觉；功能/结构/数据不动，随时可删本段回退。
+   * 令牌来源：designs/dsh-activity-heat/project/tokens.json。
+   */
+  var AH_CSS_V2 = [
+    /* 面板：纯色底，去掉旧自绘背景依赖（背景层仍由 JS 控制，这里只保证底色干净） */
+    '.ah-shell{background-color:var(--dsw-alias-bg-base,#fff);}',
+
+    /* ---------- 卡片：轻玻璃（着色 + 单层投影 + 发丝描边），去掉七层折射与跑马灯 ---------- */
+    '.ah-card{',
+    'border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 92%,transparent)!important;',
+    'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 88%,transparent)!important;',
+    'background-image:none!important;',
+    'box-shadow:0 8px 22px -14px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.5)!important;',
+    'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;',
+    'border-radius:12px!important;',
+    'transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 220ms cubic-bezier(.2,.8,.2,1),border-color 180ms cubic-bezier(.2,.8,.2,1)!important;',
+    '}',
+    'body[data-ds-dark-theme] .ah-card{',
+    'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#1c1c1e) 90%,transparent)!important;',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#33333a) 92%,transparent)!important;',
+    'box-shadow:0 8px 22px -14px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)!important;',
+    '}',
+    '.ah-card::before{display:none!important;}',
+    '@media (hover:hover){',
+    '.ah-card:hover{transform:translateY(-1px)!important;',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 30%,var(--dsw-alias-border-l1,#e2e5ea))!important;',
+    'box-shadow:0 14px 30px -16px rgba(15,23,42,.28),0 3px 8px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.5)!important;',
+    'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}',
+    '}',
+    '.ah-card:active{transform:translateY(0) scale(.997)!important;}',
+
+    /* 运行中卡片：去掉三色跑马灯与厚重外框，改一条克制的蓝色描边 + 极淡光晕 */
+    '.ah-card--running{border:none!important;background-color:transparent!important;box-shadow:none!important;}',
+    '.ah-card--running::before{display:none!important;}',
+
+    /* 标题：字重 500（用户要求减轻），等宽数字交给 meta */
+    '.ah-card-title{font-weight:500!important;}',
+
+    /* 工作区书签 rail：去掉淡底与左色条，保留发丝分隔 */
+    '.ah-ws-tag{background:transparent!important;border-left:none!important;}',
+
+    /* ---------- 热度条：连续管道水流，去掉任何档位透明度削减；整条可见 ---------- */
+    '.ah-meter-fill{opacity:1!important;filter:none!important;}',
+    '.ah-water-head::after{display:none!important;}', /* 去掉末端散开的圈圈 */
+
+    /* ---------- 状态点/标签：颜色走状态令牌即可，去掉自绘鲸尾残留 ---------- */
+    '.ah-status-tag{font-weight:600!important;}',
+
+    /* ---------- 顶部工具栏：一套玻璃控件表面，选中只叠蓝 ---------- */
+    '.ah-seg,.ah-count,.ah-tab{',
+    'background-color:color-mix(in srgb,var(--dsw-specific-menu,rgba(127,127,127,.10)) 60%,var(--dsw-alias-bg-base,#fff))!important;',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 78%,transparent)!important;',
+    'border-radius:8px!important;',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,.22)!important;',
+    '}',
+    '.ah-tab{border-radius:999px!important;}',
+    '.ah-seg[data-active="true"],.ah-count[data-active="true"],.ah-tab[data-active="true"]{',
+    'color:var(--color-blue-500,#3b82f6)!important;font-weight:600!important;',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 12%,transparent)!important;',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 42%,transparent)!important;',
+    '}',
+
+    /* ---------- 浮层 / 菜单 / 对话框 / toast：轻玻璃 ---------- */
+    '.ah-popover,.ah-menu,.ah-dialog,.ah-toast{',
+    'background-color:color-mix(in srgb,var(--dsw-specific-menu,rgba(127,127,127,.12)) 88%,var(--dsw-alias-bg-base,#fff))!important;',
+    'border:.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 80%,transparent)!important;',
+    'box-shadow:0 12px 32px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.20)!important;',
+    '}',
+
+    /* ---------- 减少动态 ---------- */
+    '@media (prefers-reduced-motion: reduce){',
+    '.ah-card,.ah-card:hover,.ah-meter-fill,.ah-meter-fill::before,.ah-water-head{animation:none!important;transition:none!important;transform:none!important;}',
+    '}',
+  ].join('');
+
   var FILTERS = [
     { id: 'all', labelKey: 'filter.all', level: null },
     { id: 'hot', labelKey: 'level.hot', level: 5 },
@@ -3784,30 +3863,8 @@ function build(require) {
       } catch (e) { return undefined; }
     }, []);
 
-    // 底部鲸鱼群：数量按「本次运行已持续时长」计算（props.elapsedMs，来自会话 last-activity），
-    // 这样切视图/重进面板都不会重置；每分钟 +1，最多 5。
-    var elapsedMs = (props && typeof props.elapsedMs === 'number' && isFinite(props.elapsedMs)) ? Math.max(0, props.elapsedMs) : 0;
-    var whaleCount = Math.max(1, Math.min(5, 1 + Math.floor(elapsedMs / 60000)));
-    // 固定像素速度：一个来回 ≈ 2×(卡片宽+46)；75px/s，越慢动作链越清楚
-    var tripPx = 2 * (Math.max(200, frameW) + 46);
-    var durSec = Math.max(6, Math.min(60, tripPx / 75));
+    // 设计系统 V2：鲸鱼点缀已移除（用户要求），运行中的「活着」感交给状态转圈与热度条水流。
     var whaleNodes = [];
-    for (var wi = 0; wi < whaleCount; wi += 1) {
-      whaleNodes.push(React.createElement('span', {
-        key: 'whale' + wi,
-        className: AH.whale,
-        'aria-hidden': 'true',
-        style: {
-          animationName: 'ah-whale-pingpong',
-          animationDuration: durSec.toFixed(2) + 's',
-          // 正延迟：新鲸鱼先隐藏，轮到它时从边缘淡入游进来（不会中途凭空出现）；各只错峰
-          animationDelay: (wi * 1.8).toFixed(2) + 's',
-        },
-      }, React.createElement('img', {
-        src: WHALE_GIF, alt: '', draggable: false, 'aria-hidden': 'true',
-        style: { width: '100%', height: '100%', display: 'block', objectFit: 'contain' },
-      })));
-    }
     return React.createElement(
       'div',
       {
@@ -3815,24 +3872,23 @@ function build(require) {
         style: {
           position: 'relative',
           margin: '0 0 var(--ah-card-gap, 12px)',
-          padding: 1.5,
+          padding: 1,
           borderRadius: 'var(--ah-card-radius, 12px)',
           overflow: 'hidden',
-          // 常亮高亮蓝边框（一直高亮，配合下方闪烁辉光）
-          border: '1.5px solid color-mix(in srgb, var(--color-blue-500, #3b82f6) 62%, transparent)',
+          // 设计系统 V2：克制的单色蓝描边 + 极淡光晕（不再三色跑马灯、不呼吸闪烁）
+          border: '1.5px solid color-mix(in srgb, var(--color-blue-500, #3b82f6) 55%, transparent)',
           boxSizing: 'border-box',
           background: 'transparent',
-          boxShadow: '0 0 10px 1px color-mix(in srgb, var(--color-blue-500, #3b82f6) 42%, transparent), inset 0 1px 0 rgba(255,255,255,0.12)',
+          boxShadow: '0 0 8px 0 color-mix(in srgb, var(--color-blue-500, #3b82f6) 22%, transparent)',
           isolation: 'isolate',
         },
       },
-      // 跑马灯光带：用 mask 镂空成「只描边框的环」，绕中心旋转只在 1.5px 边框露出，
-      // 这样卡片内部可以是玻璃、不会被光带透进来。
+      // 单色蓝光带：只在 1px 边框环上缓慢旋转，低对比、不抢注意力。
       React.createElement('span', {
         key: 'ring',
         'aria-hidden': 'true',
         style: {
-          position: 'absolute', inset: 0, borderRadius: 'inherit', padding: 1.5, boxSizing: 'border-box',
+          position: 'absolute', inset: 0, borderRadius: 'inherit', padding: 1, boxSizing: 'border-box',
           WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
           WebkitMaskComposite: 'xor',
           mask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
@@ -3851,18 +3907,15 @@ function build(require) {
             marginTop: '-110%',
             background:
               'conic-gradient(from 0deg,' +
-              ' transparent 0deg, transparent 238deg,' +
-              ' color-mix(in srgb, var(--color-cyan-400, #22d3ee) 48%, transparent) 282deg,' +
-              ' color-mix(in srgb, var(--color-blue-500, #3b82f6) 86%, transparent) 312deg,' +
-              ' color-mix(in srgb, var(--color-violet-500, #8b5cf6) 24%, transparent) 340deg,' +
+              ' transparent 0deg, transparent 250deg,' +
+              ' color-mix(in srgb, var(--color-blue-500, #3b82f6) 60%, transparent) 320deg,' +
               ' transparent 360deg)',
-            filter: 'blur(2px)',
-            animation: 'ah-orbit 2.2s linear infinite',
+            filter: 'blur(1.5px)',
+            animation: 'ah-orbit 3.4s linear infinite',
           },
         }),
       ),
       props.children,
-      // 底部游动的 DeepSeek 鲸鱼群（仅运行中卡片；每分钟多一只，最多 5 只）
       whaleNodes,
     );
   }
@@ -7717,7 +7770,7 @@ function build(require) {
       if (document.getElementById('activity-heat-style')) return undefined;
       var style = document.createElement('style');
       style.id = 'activity-heat-style';
-      style.textContent = AH_CSS;
+      style.textContent = AH_CSS + AH_CSS_V2;
       document.head.appendChild(style);
       return function disposeStyles() {
         try {
