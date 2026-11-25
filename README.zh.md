@@ -219,7 +219,8 @@ dsh-activity-heat/
 ├── locale/
 │   ├── zh.json         插件元数据 + UI 字典（中文）
 │   └── en.json         插件元数据 + UI 字典（英文）
-├── icon.svg            插件图标（以 ./icon 导出）
+├── icon.png            插件图标（位图，以 ./icon 导出；浅底圆角卡上的时钟+对话+清单插画）
+├── icon.svg            旧版矢量图标（保留，不再导出）
 ├── test/               免依赖自检，用 node 直接运行
 ├── package.json        清单——dsh.bundle.patch、dsh.client、exports、files
 ├── README.md           英文 README

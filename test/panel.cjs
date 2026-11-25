@@ -397,11 +397,36 @@ function collect(tree) {
   const oldStatusCol = c.nodes.find(
     (n) => n.props && n.props.key === 'status' && n.props.style && n.props.style.width === 66,
   );
-  check(!oldStatusCol, '状态不再占独立的右侧 66px 列（已移到工作区段）');
+  check(!oldStatusCol, '状态不再占独立的右侧 66px 列（0.17.3：改到标题行胶囊）');
   const wsRail = c.nodes.find(
     (n) => String(n.props.className || '').indexOf('ah-ws-tag') !== -1,
   );
-  check(Boolean(wsRail), '工作区段 rail 承载状态');
+  check(Boolean(wsRail), '工作区段 rail 仍存在（只放工作区名，不承载状态）');
+  check(!wsRail || wsRail.children.length === 0 || wsRail.children.every(
+    (ch) => !ch || !ch.props || String(ch.props.className || '').indexOf('ah-status-pill') === -1,
+  ), 'rail 内不再渲染状态胶囊');
+
+  /* 0.17.3 方案 A：状态改「标题行语义色胶囊」，宽屏长卡片扫视即得 */
+  const statusPills = c.nodes.filter(
+    (n) => String(n.props.className || '').indexOf('ah-status-pill') !== -1,
+  );
+  check(statusPills.length >= 1, '状态渲染为标题行胶囊（ah-status-pill）', statusPills.length);
+  check(
+    statusPills.every((n) => n.props.style && n.props.style.borderRadius === 999),
+    '状态胶囊为圆角胶囊（999）',
+  );
+  check(
+    statusPills.every((n) => String((n.props.style && n.props.style.background) || '').indexOf('color-mix') !== -1),
+    '状态胶囊用语义色淡底（color-mix）',
+  );
+  check(
+    statusPills.some((n) => String(n.props.style.color || '').indexOf('blue-500') !== -1),
+    '进行中胶囊文字取品牌蓝',
+  );
+  check(
+    statusPills.every((n) => String(n.props.style.fontWeight || '') === '600'),
+    '状态胶囊文字加粗（600）',
+  );
   check(
     c.components.some((x) => x.name === 'StatusTag' && x.props.items && x.props.items[0].state === 'ongoing'),
     '进行中用 StatusTag(ongoing)',

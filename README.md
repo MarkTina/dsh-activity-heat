@@ -221,7 +221,8 @@ dsh-activity-heat/
 ├── locale/
 │   ├── zh.json         Plugin metadata + UI dictionary (Chinese)
 │   └── en.json         Plugin metadata + UI dictionary (English)
-├── icon.svg            Plugin icon (exported as ./icon)
+├── icon.png            Plugin icon (raster, exported as ./icon; clock + chat + checklist art on a light rounded tile)
+├── icon.svg            Legacy vector icon (kept, no longer exported)
 ├── test/               Dependency-free self-checks, run with node
 ├── package.json        Manifest — dsh.bundle.patch, dsh.client, exports, files
 ├── README.md           This file

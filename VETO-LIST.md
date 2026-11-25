@@ -17,6 +17,7 @@
 | D-007 | 2026-11-09 | 图标 | 设置入口用字符 `⚙`（浏览器以彩色 emoji 渲染）。走查发现与全站单色线性 SVG 图标体系断裂 | （走查结论，非用户原话）「图标体系应统一」 | 界面图标一律用内联 SVG（13px、1.3 描边、`currentColor`），**禁止用 emoji / 彩色字符当图标**（复用 PITFALLS §四.5）；新增入口图标照 `MetricIcon`/`SidebarActionIcon` 规格写 | 设置齿轮（已修）/ 其它入口按钮 / 菜单图标 | — |
 | D-008 | 2026-11-24 | 轻玻璃卡片文字 | V2 轻玻璃仍让旧 `glassDecorate` 按背景亮度采样给卡加 `.ah-card--glass-light`（写死深墨 `--ah-ink` + `mix-blend-mode: multiply`） | （实测结论，非用户原话）「深色主题文字发暗、看不清」 | **卡内文字颜色只走 `--dsw-alias-label-*` 主题令牌，禁止再用 `mix-blend-mode`（multiply / plus-lighter / screen）做文字着色**；明暗由 CSS 主题决定，不再由 JS 采样背景亮度反推墨色；`glassDecorate` 在 V2 下短路不执行 | `AH_CSS_V2` / `enhanceGlassCards` / `StatusTag` 文案 | — |
 | D-009 | 2026-11-24 | 面板背景 | 外部 `pro-threads` 3D 背景默认开启（`bgEnabled: true`），黑白莫比乌斯条纹斜穿列表，压制轻玻璃与单色蓝的安静感 | （实测结论，非用户原话）「开箱应是纯色底」 | 外部背景**默认关闭**（`bgEnabled` 默认 `false`），保留配置中心开关与 embedding 能力；默认渲染必须回到 `--dsw-alias-bg-base` 纯色底（与 D-004 一致） | `client.js` 的 `cfgState` / `readCfgPrefs` / `resetSettings` / `DESIGN.md` §2 例外 | — |
+| D-010 | 2026-11-25 | 会话卡状态位置 | 状态按卡片宽度在「rail 内小字」与「右侧 66px 列」之间搬家（`showStatusRight = cardW >= 960`），字号 `0.76em ≈ 10px`、无底色 | 「宽屏的情况下，item 拉长以后，无法直观的看到当前会话是在工作状态还是什么状态」 | **会话卡状态固定为标题行语义色胶囊**（`ah-status-pill`），任何宽度都不搬家；**禁止**再把它放回 rail、右侧固定列或任何随宽度左右移动的位置；禁止用 10px 浅色小字承载状态这种扫视第一信息 | `client.js` 的 `StatusTag pill` / `SessionCard.statusStack` / `DESIGN.md` §6 | — |
 
 ## 已失效（保留可追溯，不再对照）
 
@@ -81,3 +82,4 @@
 | 工作区卡把相对时间塞进左侧指标流（`renderMetaGroups` 的 `groupC`） | 卡片被拆成 4 行碎片，右侧只有一个热度条与 `#排名` 悬空，与会话卡「上热度条 + 下时间」的视觉锚点不一致 | 相对时间移到右侧列第二行，右侧列改纵向两行（热度条 + `#排名` 在上、时间在下）；左侧指标流只管用量类数据 |
 | 进行中状态点用 14px 闭合圆环 + 文字竖排堆叠 | 在 rail 窄列里像未选中的单选按钮，圆圈与文字留白松散 | 改 10px 缺口圆弧（`border-top-color: transparent` + `ah-orbit .85s`）+ 单行水平排布，与设计系统 `dsah-status--running` 一致 |
 | 外部 `pro-threads` 背景默认开启 | 黑白莫比乌斯条纹斜穿整个列表，轻玻璃与单色蓝失去安静感，且与 DESIGN §2「纯色底」冲突 | `bgEnabled` 默认改 `false`，配置中心保留开关。见 VETO D-009 |
+| 宽屏卡片把状态放到右侧 66px 列（小字 + 紧挨亮蓝热度条） | 卡片拉长到 1500px 后，标题在左、状态在右、中间 900px 空白；状态是 10px 浅色小字，扫视时被热度条抢走，读不出「在跑 / 等待 / 已完成」 | 状态改**标题行语义色胶囊**（`0.88em·600` + 12% 淡底 + 40% 描边），固定贴标题；删掉 `cardW`/`showStatusRight` 宽度切换。见 VETO D-010 |

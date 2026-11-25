@@ -16,7 +16,9 @@ DSH（DeepSeek Harness）Web 插件「会话热度」：按「距最后一次活
 
 ## 当前现状与限制
 
-- 版本 **0.17.1**（2026-11-24，分支 `feat/ui-redesign-design-system`），`pnpm test` 五项全绿；设计系统 `artifact.mjs check` 0 problems。
+- 版本 **0.17.3**（2026-11-25，分支 `feat/ui-redesign-design-system`），`pnpm test` 五项全绿；设计系统 `artifact.mjs check` 0 problems。
+- **0.17.3**：会话状态从「按宽度在 rail / 右侧 66px 列搬家」改为**固定标题行语义色胶囊**（`ah-status-pill`，`0.88em·600` + 语义色 12% 底 / 40% 边），修宽屏长卡片下读不到状态的问题（DR-20261125-17，VETO D-010）。删掉 `SessionCard` 的 `cardW`/`showStatusRight` 宽度状态机与对应 ResizeObserver 订阅；rail 与右侧列都不再承载状态。`test/panel.cjs` 同步新增 6 条胶囊断言。
+- **0.17.2**（2026-11-25）：插件图标改 `icon.png` 位图插画；侧栏入口 / 右栏标签 / 更多菜单改用用户提供的线性 SVG（`HeatIcon`），未读角标抽为 `useUnreadBadge`。
 - **0.17.1**：按设计系统 V2 实测走查修复（DR-20261124-16，VETO D-008/D-009）——① 深色主题卡片文字发暗（旧 `glassDecorate` 采样给卡加 `.ah-card--glass-light` 深墨 + `multiply`，与 V2 深色卡底冲突）→ V2 重置 `--ah-ink*` 与 `mix-blend-mode:normal`，并短路 `enhanceGlassCards`；② 侧栏悬停卡深色主题变亮白底 → 补 `--dsw-alias-hovercard-*` 令牌覆盖（PITFALLS §13）；③ 运行中卡片为鲸鱼预留的底部内边距移除，统一下上 12px；④ `StatusDot` 进行中改 10px 缺口圆弧 + 单行排布；⑤ 工作区卡相对时间归位右侧列；⑥ `bgEnabled` 默认 `false`（纯色底开箱默认，配置中心仍可开启外部背景）。
 - **0.17.0**（分支 `feat/ui-redesign-design-system`）：新增 `AH_CSS_V2` 覆写样式表（注入在 `AH_CSS` 之后），把视觉从「七层液态玻璃 + 鲸鱼 + 三色跑马灯」收敛为**安静中性底 + 一条蓝色热度 + 轻玻璃卡片 + 等宽数字右对齐 + 解释状态的小动效**；卡片去七层折射、运行中去鲸鱼与三色跑马灯改单色蓝环、热度条去末端涟漪、工具栏统一一套玻璃控件表面（DR-20261124-15）。
 - **设计系统产物** `designs/dsh-activity-heat/`：10 个组件（`SessionCard` / `WorkspaceCard` / `HeatMeter` / `StatusDot` 等）已与插件实际渲染对齐（提示词预览、迷你进度条指标流、右侧列热度条+相对时间、运行中蓝环、紧凑状态点），编辑器地址 `http://127.0.0.1:4730/design-system/IXCcr7u62_X1evJM9oUqKI/`。
@@ -185,6 +187,15 @@ DSH（DeepSeek Harness）Web 插件「会话热度」：按「距最后一次活
 - **原因**：轻玻璃的明暗由 CSS 主题令牌直接决定，不要再让 JS 按背景亮度反推墨色——两套判定同时存在必然打架。顺带省掉每卡 `elementsFromPoint` 采样与 canvas 贴图开销。
 - **影响**：**今后任何「卡内文字颜色」只走 `--dsw-alias-label-*`，禁止再用 `mix-blend-mode` 做文字着色**（VETO D-007）。`glassDecorate` / `glassSampleBackdrop` / `glassBuildMap` 定义保留但不再被调用，测试的静态断言仍成立。
 - **日期**：2026-11-24
+
+### DR-20261125-17：会话卡状态改「标题行胶囊」，放弃按宽度搬家
+
+- **背景**：宽屏（1500px 卡片）实测下用户反馈「item 拉长以后，无法直观看到当前会话是在工作状态还是什么状态」。
+- **根因**：状态原先按 `cardW >= 960` 在「rail 内小字」与「右侧 66px 列」之间切换。两种落点都在卡片**两端**——标题在最左、状态在最右、中间约 900px 空白；且状态字号只有 `0.76em ≈ 10px`、无底色、浅蓝，紧挨着更醒目的亮蓝热度条，扫视时先看到条、看不到字。
+- **决策**：状态固定渲染为**标题行语义色胶囊**（`StatusTag({ pill: true })` / `ah-status-pill`）：`padding 1px 7px` / `radius 999` / `0.88em·600`，语义色 `12%` 淡底 + `40%` 描边 + 同色文字；颜色只走语义令牌（蓝/琥珀/绿），空闲不显示。删除 `SessionCard` 的 `cardW`/`showStatusRight` 状态机与对应 `ResizeObserver` 订阅。
+- **原因**：状态是「扫视第一信息」，必须与标题同处一条视线；胶囊的形态（短、实、有底色）与热度条（长、渐变）天然区分，不再互相抢注意力。
+- **影响**：`StatusTag` 新增 `pill` 参数（其余调用点不变，仍用紧凑版）；`test/panel.cjs` 的状态断言改为胶囊规格并新增 6 条；`DESIGN.md` §6 补「状态胶囊」规格与禁用条款。**今后不要再让状态随卡片宽度搬家**（VETO D-010）。
+- **日期**：2026-11-25
 
 <!-- fresh-meta
 last-updated: 2026-11-06
