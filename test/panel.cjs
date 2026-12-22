@@ -307,6 +307,7 @@ function collect(tree) {
   check(sessionCards.length === 6, '默认会话视图展示全部 6 个（默认上限 10）', sessionCards.length);
 
   const chips = c.buttons.filter((x) => {
+    if (String(x.props.className || '').indexOf('ah-tab') === -1) return false;
     if (x.props['aria-label']) return false;
     const label = (x.children && x.children[0]) || '';
     return ['全部', '炽热', '温热', '活跃', '近期', '陈旧'].indexOf(String(label)) !== -1;
@@ -314,7 +315,7 @@ function collect(tree) {
   check(chips.length === 6, '热度筛选 6 档', chips.length);
 
   const segLabels = c.buttons.map((x) => String((x.children && x.children[0]) || ''));
-  check(c.buttons.some((b) => b.props && b.props['aria-label'] === '背景与外观设置'), '顶部有背景与外观配置入口');
+  check(c.buttons.some((b) => b.props && b.props['aria-label'] === '主题与设置'), '顶部有主题与设置入口');
   check(['10', '20', '30', '50'].every((v) => segLabels.indexOf(v) !== -1), '会话数量选项 10/20/30/50');
 
   /* 顶部三级排布：数量为淡文字、筛选为下划线 tab */
@@ -376,11 +377,13 @@ function collect(tree) {
   const frames = c.nodes.filter(
     (x) => x.props && typeof x.props.style === 'object' && x.props.style.isolation === 'isolate',
   );
-  const orbits = c.nodes.filter(
-    (x) => x.props && typeof x.props.style === 'object' && String(x.props.style.animation || '').indexOf('ah-orbit') !== -1,
+  const pxTicks = c.nodes.filter(
+    (x) => x.props && String(x.props.className || '').indexOf('ah-run-px ') === 0,
   );
-  check(frames.length === 1, '运行中卡片有常亮高亮外框', frames.length);
-  check(orbits.length === 1, '运行中卡片有跑马灯光带', orbits.length);
+  const whaleBgs = c.components.filter((x) => x.name === 'WhaleBgLayer');
+  check(frames.length === 1, '运行中卡片有像素活跃外框', frames.length);
+  check(pxTicks.length === 4, '运行中外框含 4 颗像素角点（取代模糊旋转大层）', pxTicks.length);
+  check(whaleBgs.length === 1, '运行中卡片内嵌 DeepSeek 小鲸鱼背景层', whaleBgs.length);
   check(
     frames[0] && String(frames[0].props.style.border || '').indexOf('color-mix') !== -1
       && String(frames[0].props.style.border).indexOf('--color-blue-500') !== -1,
@@ -541,17 +544,14 @@ function collect(tree) {
   check(raw.indexOf('function inSafeZone') !== -1, '级联菜单含安全三角区');
   check(raw.indexOf('function pointInTriangle') !== -1, '级联菜单三角命中测试');
   check(raw.indexOf('safeTick') !== -1, '级联菜单 80ms 安全窗口复查');
-  check(raw.indexOf('pro-threads') !== -1, '面板背景嵌入 pro-threads 场景');
-  check(raw.indexOf('cdn.jsdelivr.net/gh/kubai087/pro-threads') !== -1, '背景脚本走 kubai pro-threads CDN');
-  check(css.indexOf('.ah-scrim') !== -1, '背景与列表之间有中间层 .ah-scrim');
-  check(raw.indexOf('parseEmbedConfig') !== -1, '背景嵌入代码可解析/切换');
-  check(raw.indexOf('ensureEmbedScript') !== -1, '背景脚本走缓存加载（只注入一次）');
-  check(raw.indexOf('DEFAULT_BG_EMBED') !== -1, '内置默认背景配置');
-  check(raw.indexOf('kubai.design/pro-threads') !== -1, '设置页含背景原地址');
+  check(raw.indexOf('THEME_PRESETS') !== -1 && raw.indexOf('resolveThemeVars') !== -1, '主题 Token 系统与预设列表存在');
+  check(raw.indexOf('cardGap') !== -1 && raw.indexOf('cardRadius') !== -1, '主题 Token 含间距与圆角参数');
+  check(css.indexOf('ah-theme-swatch') !== -1 && css.indexOf('data-ah-theme-custom') !== -1, 'CSS 含预设主题与自定义 Token 规则');
+  check(css.indexOf('outline-offset:-3px') !== -1, '键盘焦点框采用内缩轮廓（不被 RunningFrame 裁剪）');
   check(raw.indexOf('导入 / 导出（JSON）') !== -1, '配置支持 JSON 导入导出');
-  check(raw.indexOf('cardGap') !== -1 && raw.indexOf('cardRadius') !== -1 && raw.indexOf('bgOpacity') !== -1, '配置含卡片间距/圆角/背景不透明度');
-  check(raw.indexOf('bgEnabled') !== -1 && raw.indexOf('启用外部背景') !== -1, '外部背景可开关（关闭用纯色底）');
-  check(css.indexOf('.ah-threads-bg') !== -1, '背景层 .ah-threads-bg 样式存在');
+  check(raw.indexOf("addEventListener('keydown', onKeyDown, true)") !== -1, '键盘监听走 capture 阶段（避免宿主/子按钮吞键）');
+  check(raw.indexOf("key === 'Tab' && k.view === 'sessions'") !== -1, 'Tab 键切换列表与看板');
+  check(raw.indexOf('scrollIntoView') !== -1, '键盘移动焦点自动滚入可视区');
   check(css.indexOf('--color-violet') === -1 && css.indexOf('--color-teal') === -1, 'CSS 里没有紫 / 青杂色');
   check(css.indexOf('backdrop-filter') !== -1, '含背景磨砂');
   check(css.indexOf('--dsw-menu-backdrop-filter') !== -1, '磨砂优先用宿主令牌');
@@ -576,7 +576,7 @@ function collect(tree) {
   check(css.indexOf('inset 1px 1px 0') !== -1 && css.indexOf('inset -1px -1px 0') !== -1, '边缘光：左上 + 右下两道');
   check(css.indexOf('inset 0 0 0 1px') !== -1, '边缘光：内侧再缩进一道');
   check(/\.ah-card--running\{[^}]*background-color:var\(--ah-tint/.test(css), '运行中卡片也走玻璃着色');
-  check(raw.indexOf('maskComposite') !== -1 || raw.indexOf('WebkitMaskComposite') !== -1, '跑马灯光带用环形遮罩限制在边框');
+  check(css.indexOf('.ah-run-px') !== -1 && css.indexOf('ah-pixel-blink') !== -1, '运行中改为像素角点闪动（无模糊大遮罩旋转层）');
   check(css.indexOf('@property --ah-tint') !== -1, '用 @property 注册着色令牌（状态平滑过渡）');
   check(css.indexOf('prefers-reduced-transparency') !== -1, '尊重「减少透明」（退化为实底）');
   check(css.indexOf('forced-colors: active') !== -1, '尊重强制颜色模式（退化为实底）');
@@ -715,8 +715,11 @@ function collect(tree) {
     (x) => x.props && typeof x.props.style === 'object'
       && String(x.props.style.animation || '').indexOf('ah-orbit') !== -1,
   );
+  const pxTicks = c.nodes.filter(
+    (x) => x.props && String(x.props.className || '').indexOf('ah-run-px ') === 0,
+  );
   check(frames.length === 1, '只有含运行会话的工作区有常亮高亮外框', frames.length);
-  check(orbits.length === 1, '只有含运行会话的工作区有跑马灯', orbits.length);
+  check(pxTicks.length === 4, '只有含运行会话的工作区有 4 颗像素角点', pxTicks.length);
   const aboveOrbit = c.nodes.filter(
     (x) => x.type === 'button' && x.props && x.props.style && x.props.style.zIndex === 1
       && x.props.style.position === 'relative',
@@ -824,6 +827,28 @@ function collect(tree) {
   check(
     groupCards.every((x) => x.props['data-openable'] === 'true' || x.props['data-openable'] === 'false'),
     '工作区卡片用 data-openable 表达可点击',
+  );
+  check(
+    groupCards.every((x) => /^[0-5]$/.test(String(x.props['data-heat-level']))),
+    '工作区卡片带 data-heat-level（0–5 档位钩子）',
+  );
+  const heatSessionCards = sessionsView.buttons.filter(
+    (x) => String(x.props.className || '').indexOf('ah-card') !== -1 && String(x.props.className || '').indexOf('ah-card--group') === -1,
+  );
+  check(
+    heatSessionCards.length === 6 && heatSessionCards.every((x) => /^[0-5]$/.test(String(x.props['data-heat-level']))),
+    '会话卡片全部带 data-heat-level（0–5 档位钩子）',
+    heatSessionCards.map((x) => x.props['data-heat-level']).join(','),
+  );
+  const injectedCss = (b.env.styles[0] && b.env.styles[0].textContent) || '';
+  check(
+    injectedCss.indexOf('[data-heat-level="4"]') !== -1
+      && injectedCss.indexOf('[data-heat-level="2"]') !== -1
+      && injectedCss.indexOf('[data-heat-level="1"]') !== -1
+      && injectedCss.indexOf('border:2px dashed') !== -1
+      && injectedCss.indexOf('.ah-card[data-heat-level]:active') !== -1
+      && injectedCss.indexOf('.ah-card--running[data-heat-level]') !== -1,
+    'CSS 含热度档位分层规则（温热静音蓝框 / 近期陈旧 2px 虚线无硬影 / 按下与运行中覆盖）',
   );
 
   const inner = sessionsView.nodes.find(
@@ -1089,7 +1114,7 @@ function collect(tree) {
   check(none.texts.length === 0, '无活动时活动条不渲染');
 }
 
-/* ================= 19. 批量操作 ================= */
+/* ================= 19. 已移除批量选择/复选框（按用户需求） ================= */
 {
   const b = boot(false);
   const reg = b.regs.find((r) => r.o.name === 'main');
@@ -1102,22 +1127,180 @@ function collect(tree) {
     useWorkspaces: (sel) => sel(workspaces),
   }));
   const all = view.texts.join(' | ');
-  check(all.indexOf('已选 2') !== -1, '批量条显示已选数量', all);
-  check(all.indexOf('✓') !== -1, '选中卡片显示勾选标记');
-  const labels = view.buttons.map((x) => String((x.children && x.children[0]) || ''));
-  check(labels.indexOf('归档所选') !== -1, '批量条含归档所选');
-  check(labels.indexOf('置顶所选') !== -1, '批量条含置顶所选');
-  check(labels.indexOf('复制 ID') !== -1, '批量条含复制 ID');
+  check(view.buttons.some((btn) => btn.props && String(btn.props.className || '').indexOf('ah-select-toggle') !== -1), '19.1 列表模式渲染批量「选择」入口按钮');
+  check(!view.nodes.some((n) => n.props && n.props.className === 'ah-batch'), '19.1 默认未开启选择模式时不渲染批量操作条');
+  check(all.indexOf('已选 ') === -1 && all.indexOf('✓') === -1, '19.1 默认未开启选择模式时卡片内不渲染勾选标记', all);
+}
 
-  const archBtn = view.buttons.find((x) => String((x.children && x.children[0]) || '') === '归档所选');
-  check(Boolean(archBtn), '找到归档所选按钮');
-  if (archBtn && typeof archBtn.props.onClick === 'function') archBtn.props.onClick();
-  check(b.wsCalls.some((c) => c === 'archive:hot'), '批量归档调用 archiveSession', b.wsCalls.join(','));
-  check(b.wsCalls.some((c) => c === 'archive:run!'), '运行中会话走 stopActivity 归档', b.wsCalls.join(','));
+/* ================= 26. 效率与像素仪表套件（搜索/快筛/排序/折叠/KPI/热力图/阈值/成本/键盘/看板） ================= */
+{
+  const b = boot(false);
+  const reg = b.regs.find((r) => r.o.name === 'main');
+  const injected = typeof reg.o.inject === 'function' ? reg.o.inject() : {};
+  const listView = collect(reg.C({
+    ...injected,
+    useSessions: (sel) => sel(sessions),
+    useWorkspaces: (sel) => sel(workspaces),
+    initialView: 'sessions',
+    initialSessionsLayout: 'list',
+  }));
+  check(listView.nodes.some((n) => n.props && n.props.className === 'ah-stats-strip'), '26.1 渲染顶部像素 KPI 仪表条');
+  check(listView.nodes.some((n) => n.props && n.props.className === 'ah-search-input'), '26.2 渲染面板内搜索输入框');
+  check(listView.texts.join('|').indexOf('需关注') !== -1, '26.3 渲染「需关注」状态快筛按钮');
+  check(listView.texts.join('|').indexOf('排序') !== -1 && listView.texts.join('|').indexOf('Tokens') !== -1, '26.4 渲染排序切换按钮');
+  check(listView.nodes.some((n) => n.props && n.props.className === 'ah-ctx-alert'), '26.5 上下文 ≥80% 会话渲染像素预警标');
+  check(listView.nodes.some((n) => n.props && n.props.className === 'ah-section-head'), '26.6 列表模式渲染冷热时段虚线分段头');
+  check(listView.texts.join('|').indexOf('热力图') !== -1, '26.7 渲染热力图开关按钮');
+  check(listView.nodes.some((n) => n.props && n.props.className === 'ah-kbd-hint'), '26.8 渲染键盘流提示行');
 
-  const pinBtn = view.buttons.find((x) => String((x.children && x.children[0]) || '') === '置顶所选');
-  if (pinBtn && typeof pinBtn.props.onClick === 'function') pinBtn.props.onClick();
-  check(b.wsCalls.some((c) => c === 'pin:run'), '批量置顶调用 pinSession', b.wsCalls.join(','));
+  const boardView = collect(reg.C({
+    ...injected,
+    useSessions: (sel) => sel(sessions),
+    useWorkspaces: (sel) => sel(workspaces),
+    initialView: 'sessions',
+    initialSessionsLayout: 'board',
+  }));
+  check(boardView.nodes.some((n) => n.props && n.props.className === 'ah-board-tools'), '26.9 看板模式渲染增强工具栏');
+  const btText = boardView.texts.join('|');
+  check(btText.indexOf('隐藏冷列') !== -1 && btText.indexOf('未分组置后') !== -1, '26.9 看板工具栏含隐藏冷列与未分组置后');
+
+  const settingsComp = listView.components.find((x) => x.name === 'SettingsDialog');
+  const settingsTree = settingsComp ? collect(settingsComp.type({ ...settingsComp.props, open: true })) : { texts: [] };
+  const stText = settingsTree.texts.join('|');
+  check(stText.indexOf('lody-acp-capabilities-') !== -1, '26.10 设置面板含自动会话折叠快捷预设按钮');
+  check(stText.indexOf('紧凑') !== -1 && stText.indexOf('宽松') !== -1, '26.10 设置面板含热度时间窗口预设');
+  check(stText.indexOf('启用估算费用显示') !== -1, '26.10 设置面板含费用估算开关');
+
+  const cssAll = (b.env.styles[0] && b.env.styles[0].textContent) || '';
+  check(
+    cssAll.indexOf('.ah-stats-strip') !== -1
+      && cssAll.indexOf('.ah-hm-cell') !== -1
+      && cssAll.indexOf('.ah-search-input') !== -1
+      && cssAll.indexOf('.ah-section-head') !== -1
+      && cssAll.indexOf('.ah-noise-strip') !== -1
+      && cssAll.indexOf('.ah-ctx-alert') !== -1
+      && cssAll.indexOf('.ah-card--kbd-focus') !== -1,
+    '26.11 CSS 包含全部新功能像素样式类',
+  );
+}
+
+/* ================= 27. 连续性动画改造套件（10 项全量） ================= */
+{
+  const b = boot(false);
+  const reg = b.regs.find((r) => r.o.name === 'main');
+  const injected = typeof reg.o.inject === 'function' ? reg.o.inject() : {};
+  const listView = collect(reg.C({
+    ...injected,
+    useSessions: (sel) => sel(sessions),
+    useWorkspaces: (sel) => sel(workspaces),
+    initialView: 'sessions',
+    initialSessionsLayout: 'list',
+  }));
+  const raw = fs.readFileSync(path.join(__dirname, '..', 'client.js'), 'utf8');
+  const cssAll = (b.env.styles[0] && b.env.styles[0].textContent) || '';
+
+  // 1. 共享选中胶囊
+  check(
+    listView.nodes.some((n) => n.props && n.props.className === 'ah-active-pill'),
+    '27.1 Segmented / FilterBar 渲染共享选中胶囊 .ah-active-pill',
+  );
+  // 2 & 3. FLIP data-flip-id + 运动引擎
+  check(
+    listView.nodes.some((n) => n.props && n.props['data-flip-id'] === 'run')
+      && listView.nodes.some((n) => n.props && n.props['data-flip-id'] === 'hot'),
+    '27.2 运行中与普通会话卡均带 data-flip-id（支持列表↔看板/筛选/排序 FLIP）',
+  );
+  check(
+    raw.indexOf('function ahAnimateFlip(') !== -1 && raw.indexOf('function ahAnimateFromAnchor(') !== -1,
+    '27.3 内置 FLIP 与锚点展开引擎（零外部依赖）',
+  );
+  // 4. 右键菜单共享高亮滑块与 25ms 错峰
+  check(
+    raw.indexOf('ah-menu-hover-pill') !== -1 && cssAll.indexOf('--ah-mi') !== -1 && cssAll.indexOf('25ms') !== -1,
+    '27.4 右键菜单含共享高亮滑块与 25ms 错峰淡入',
+  );
+  // 5. 抽屉展开 + 热力格错峰 + 列表 translateY FLIP
+  check(
+    cssAll.indexOf('.ah-drawer-in') !== -1 && cssAll.indexOf('.ah-hm-cell') !== -1 && raw.indexOf('listPrevTopRef') !== -1,
+    '27.5 摘要/热力图/批量抽屉含展开动画与列表 translateY FLIP（禁动画 height）',
+  );
+  // 6. 弹窗锚点展开与焦点归还
+  check(
+    raw.indexOf('captureDialogAnchor') !== -1 && raw.indexOf('restoreDialogFocus') !== -1,
+    '27.6 对话框支持自触发元素展开与关闭后焦点归还',
+  );
+  // 8. 浮层与 toast 统一连续曲线
+  check(
+    cssAll.indexOf('cubic-bezier(.32,.72,0,1)') !== -1 && cssAll.indexOf('ah-pop-enter') !== -1 && cssAll.indexOf('ah-toast-smooth') !== -1,
+    '27.8 浮层与 Toast 统一使用 cubic-bezier(.32,.72,0,1)',
+  );
+  // 9. 共享键盘焦点游标（绝对坐标插值，严禁动画到 0,0 导致跳回左上角）
+  check(
+    listView.nodes.some((n) => n.props && n.props.className === 'ah-kbd-cursor'),
+    '27.9 列表容器内渲染共享键盘焦点游标 .ah-kbd-cursor',
+  );
+  check(
+    raw.indexOf('placeKbdCursor') !== -1
+      && raw.indexOf("ahAnimateFlip(cursor") === -1
+      && raw.indexOf('inFlightRect = pill.__ahAnim') !== -1,
+    '27.9 游标与选中胶囊全程使用绝对坐标 + 中途视觉接管（禁止回跳 0,0）',
+  );
+  // 10. 减弱动态保留 150ms 淡入淡出
+  const v2Reduced = cssAll.slice(cssAll.lastIndexOf('prefers-reduced-motion'));
+  check(
+    v2Reduced.indexOf('150ms') !== -1 && v2Reduced.indexOf('transform:none!important') !== -1,
+    '27.10 prefers-reduced-motion 移除位移与缩放并保留 150ms 纯透明度淡入淡出',
+  );
+}
+
+/* ================= 25. 像素风 UI + Dither/ASCII 小鲸鱼背景 + 性能优化 ================= */
+{
+  const b = boot(false);
+  const reg = b.regs.find((r) => r.o.name === 'main');
+  const injected = typeof reg.o.inject === 'function' ? reg.o.inject() : {};
+  const panel = collect(reg.C({ ...injected, ...panelProps }));
+  const styleText = b.env.styles.map((s) => s.textContent).join('');
+
+  // 性能修复：默认纯色底不挂载全视口 .ah-scrim 模糊层
+  check(!panel.nodes.some((n) => n.props && n.props.className === 'ah-scrim'), '25.1 默认纯色底不渲染 .ah-scrim 全屏模糊层');
+
+  // 参数化小鲸鱼背景：默认 dither 模式 + SVG crispEdges + 两帧摆尾
+  const whaleBg = panel.nodes.find((n) => n.props && n.props.className === 'ah-whale-bg');
+  check(Boolean(whaleBg) && whaleBg.props['data-whale-mode'] === 'dither', '25.2 默认活跃框内小鲸鱼背景为 dither 模式');
+  const whaleSvgs = panel.nodes.filter((n) => n.type === 'svg' && n.props && n.props.shapeRendering === 'crispEdges');
+  check(whaleSvgs.length >= 2, '25.2 小鲸鱼 dither 背景使用 crispEdges 像素 SVG', whaleSvgs.length);
+
+  // SettingsDialog 支持 Dither / ASCII / 关闭切换 + 密度参数
+  const sd = panel.components.find((x) => x.name === 'SettingsDialog');
+  check(Boolean(sd), '25.3 面板含 SettingsDialog');
+  if (sd) {
+    const sdTree = collect(sd.type(Object.assign({}, sd.props, { open: true })));
+    const sdText = sdTree.texts.join(' | ');
+    check(sdText.indexOf('Dither 抖动') !== -1 && sdText.indexOf('ASCII 字符') !== -1 && sdText.indexOf('抖动密度') !== -1, '25.3 SettingsDialog 含小鲸鱼 Dither/ASCII/密度设置');
+  }
+
+  // 直接渲染 WhaleBgLayer 验证 ascii / off 模式
+  const whaleComp = panel.components.find((x) => x.name === 'WhaleBgLayer');
+  if (whaleComp) {
+    const asciiTree = collect(whaleComp.type({ mode: 'ascii', density: 0.78, opacity: 0.25 }));
+    check(asciiTree.nodes.some((n) => n.type === 'pre' && n.props && n.props.className === 'ah-whale-ascii'), '25.4 WhaleBgLayer(ascii) 渲染 <pre> 字符鲸鱼');
+    const offTree = whaleComp.type({ mode: 'off', density: 0.78, opacity: 0.25 });
+    check(offTree === null, '25.4 WhaleBgLayer(off) 不渲染背景');
+  } else {
+    check(false, '25.4 未找到 WhaleBgLayer');
+  }
+
+  // 像素风 CSS 覆写断言
+  check(styleText.indexOf('steps(8,end)') !== -1 && styleText.indexOf('steps(2,end)') !== -1, '25.5 CSS 含像素风 steps() 阶梯动效');
+  check(styleText.indexOf('repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 8px)') !== -1, '25.5 热度条改为离散像素方块格');
+  check(styleText.indexOf('.ah-whale-bg{') !== -1 && styleText.indexOf('.ah-whale-lane{') !== -1, '25.5 CSS 含小鲸鱼 GPU transform 游动动画');
+  check(styleText.indexOf('.ah-whale-dir{') !== -1 && styleText.indexOf('.ah-whale-bob{') !== -1, '25.5 CSS 小鲸鱼分离 X 移动 / 朝向翻转 / Y 浮动三层 transform');
+  check(styleText.indexOf('ah-whale-track 14s linear infinite') !== -1, '25.5 小鲸鱼横向游动为平滑 linear 轨迹');
+  check(styleText.indexOf('.ah-meter-fill{display:block!important;') !== -1, '25.5 .ah-meter-fill 显式 display:block 确保百分比条渲染');
+  check(styleText.indexOf('--dsw-alias-hovercard-bg:#fff!important;') !== -1 && styleText.indexOf('[data-ah-hovercard="1"]') !== -1 && styleText.indexOf('background-color:#fff!important;') !== -1, '25.5 会话悬浮窗按运行时标记与兼容选择器强制白底深字');
+  check(raw.indexOf('data-ah-hovercard-bg') !== -1 && raw.indexOf('data-ah-hover-ink') !== -1, '25.5 SessionHoverHeat 运行时定位宿主 HoverCard 并修正浅色文字');
+  check(styleText.indexOf('.ah-run-frame{') !== -1 && styleText.indexOf('.ah-run-px{') !== -1, '25.5 CSS 含像素活跃外框与角点');
+  check(raw.indexOf('schedulePersistSeen()') !== -1, '25.6 点击会话采用异步延迟写入 localStorage');
 }
 
 /* ================= 20. 斜杠命令 /heat ================= */
@@ -1356,8 +1539,8 @@ function collect(tree) {
   {
     const panel = collect(reg.C({ ...injected, ...panelProps }));
     check(panel.texts.join('').indexOf('⚙') === -1, "23.3 设置入口渲染文本不再含 '⚙' 字符");
-    const gearBtn = panel.buttons.find((btn) => btn.props && btn.props['aria-label'] === '背景与外观设置');
-    check(Boolean(gearBtn), '23.3 找到设置入口按钮（aria-label=背景与外观设置）');
+    const gearBtn = panel.buttons.find((btn) => btn.props && btn.props['aria-label'] === '主题与设置');
+    check(Boolean(gearBtn), '23.3 找到设置入口按钮（aria-label=主题与设置）');
     const gearChildren = gearBtn && Array.isArray(gearBtn.children) ? gearBtn.children : [];
     check(gearChildren.some((child) => child && child.type === 'svg'), '23.3 设置入口渲染为内联 <svg> 齿轮');
     check(
@@ -1373,7 +1556,9 @@ function collect(tree) {
     if (sd) {
       const node = collect(sd.type(Object.assign({}, sd.props, { open: true })));
       const text = node.texts.join(' | ');
-      check(text.indexOf('背景与外观设置') !== -1, '23.4 zh：settings.title 渲染为「背景与外观设置」');
+      check(text.indexOf('主题与设置') !== -1, '23.4 zh：settings.title 渲染为「主题与设置」');
+      check(text.indexOf('跟随宿主') !== -1 && text.indexOf('像素暗夜') !== -1 && text.indexOf('复古终端') !== -1, '23.4 zh：显示多种预设主题');
+      check(text.indexOf('启用外部背景') === -1 && text.indexOf('背景嵌入代码') === -1 && text.indexOf('中间层') === -1, '23.4 zh：已移除旧外部背景与中间层设置');
       check(text.indexOf('卡片间距') !== -1 && text.indexOf('卡片圆角') !== -1, '23.4 zh：settings.cardGap/cardRadius 渲染为中文');
       check(text.indexOf('恢复默认') !== -1, '23.4 zh：settings.restoreDefault 渲染为「恢复默认」');
     } else check(false, '23.4 zh：未找到 SettingsDialog');
@@ -1400,11 +1585,168 @@ function collect(tree) {
     if (esd) {
       const node = collect(esd.type(Object.assign({}, esd.props, { open: true })));
       const text = node.texts.join(' | ');
-      check(text.indexOf('Background & Appearance') !== -1, '23.5 en：settings.title 渲染为英文');
+      check(text.indexOf('Theme & Settings') !== -1, '23.5 en：settings.title 渲染为英文');
+      check(text.indexOf('Follow host') !== -1 && text.indexOf('Pixel Dark') !== -1, '23.5 en：显示英文预设主题');
       check(text.indexOf('Card gap') !== -1 && text.indexOf('Card radius') !== -1, '23.5 en：settings.cardGap/cardRadius 渲染为英文');
       check(text.indexOf('Restore defaults') !== -1, '23.5 en：settings.restoreDefault 渲染为英文');
     } else check(false, '23.5 en：未找到 SettingsDialog');
   }
+}
+
+/* ================= 24. 会话看板模式（工作区分列、排序、紧凑卡、未分组正常排序） ================= */
+{
+  const b = boot(false);
+  const reg = b.regs.find((r) => r.o.name === 'main');
+  const injected = typeof reg.o.inject === 'function' ? reg.o.inject() : {};
+
+  // 1) 默认会话视图：列表模式，带「列表 / 看板」切换按钮（线性 SVG）
+  const listView = collect(reg.C({ ...injected, ...panelProps }));
+  const layoutGroup = listView.nodes.find((n) => n.props && n.props.role === 'group' && n.props['aria-label'] === '会话呈现方式');
+  check(Boolean(layoutGroup), '24.1 列表视图含「会话呈现方式」切换组');
+  check(listView.texts.join(' ').indexOf('看板') !== -1 && listView.texts.join(' ').indexOf('列表') !== -1, '24.1 切换组显示「列表」「看板」');
+  check(!listView.nodes.some((n) => n.props && n.props.className === 'ah-board'), '24.1 默认列表模式不渲染 .ah-board');
+  check(listView.components.some((x) => x.name === 'SessionCard'), '24.1 默认列表模式渲染 SessionCard');
+  const layoutIcons = listView.components.filter((x) => x.name === 'LayoutIcon');
+  check(layoutIcons.length === 2, '24.1 切换组含 2 个线性 SVG LayoutIcon', layoutIcons.length);
+
+  // 2) 看板模式：自定义数据验证「运行中置顶 + 未分组正常参与 max(at) 排序 + 列内热度降序」
+  const b2 = boot(false);
+  const reg2 = b2.regs.find((r) => r.o.name === 'main');
+  const inj2 = typeof reg2.o.inject === 'function' ? reg2.o.inject() : {};
+  const boardSessions = {
+    ids: ['sRun', 'sOldA', 'sMidA', 'sUngroupNew', 'sB1', 'sB2'],
+    byId: {
+      sRun: { id: 'sRun', title: '跑着的任务', updatedAt: NOW - 40 * 60000, running: true },
+      sOldA: { id: 'sOldA', title: 'A较旧', updatedAt: NOW - 3 * 3600000 },
+      sMidA: { id: 'sMidA', title: 'A较新', updatedAt: NOW - 20 * 60000 },
+      sUngroupNew: { id: 'sUngroupNew', title: '未分组最新', updatedAt: NOW - 3 * 60000 },
+      sB1: { id: 'sB1', title: 'B旧', updatedAt: NOW - 6 * 3600000 },
+      sB2: { id: 'sB2', title: 'B新', updatedAt: NOW - 15 * 60000 },
+    },
+    projectionsBySession: {},
+  };
+  const boardWorkspaces = {
+    archivedSessionIds: [],
+    items: [
+      { workspaceId: 'wa', path: 'D:/p/alpha', title: 'alpha', sessionIds: ['sRun', 'sOldA', 'sMidA'] },
+      { workspaceId: 'wb', path: 'D:/p/beta', title: 'beta', sessionIds: ['sB1', 'sB2'] },
+    ],
+  };
+  const boardView = collect(reg2.C({
+    ...inj2,
+    useSessions: (sel) => sel(boardSessions),
+    useWorkspaces: (sel) => sel(boardWorkspaces),
+    initialView: 'sessions',
+    initialSessionsLayout: 'board',
+    initialSelectMode: true,
+  }));
+  check(boardView.nodes.some((n) => n.props && n.props.className === 'ah-board'), '24.2 看板模式渲染 .ah-board 容器');
+  check(!boardView.components.some((x) => x.name === 'SessionCard'), '24.2 看板模式不渲染列表 SessionCard');
+  check(!boardView.nodes.some((n) => n.props && String(n.props.className || '').indexOf('ah-ws-tag') !== -1), '24.2 看板紧凑卡不含 ah-ws-tag 左栏');
+  check(!boardView.buttons.some((btn) => btn.props && String(btn.props.className || '').indexOf('ah-select-toggle') !== -1), '24.2 看板模式隐藏批量「选择」按钮');
+  check(!boardView.nodes.some((n) => n.props && n.props.className === 'ah-batch'), '24.2 看板模式不渲染批量操作条');
+
+  const cols = boardView.components.filter((x) => x.name === 'BoardColumn');
+  const colKeys = cols.map((c) => c.props.column.key);
+  check(
+    colKeys.join(',') === 'wa,\u0000ungrouped,wb',
+    '24.3 看板列排序：含运行中工作区 wa 置顶，其次按 max(at)（未分组插在 wb 前）',
+    JSON.stringify(colKeys),
+  );
+  const waIds = cols[0].props.column.sessions.map((s) => s.id);
+  check(waIds.join(',') === 'sRun,sMidA,sOldA', '24.4 alpha 列内排序：运行中置顶 → 较新 → 较旧', JSON.stringify(waIds));
+  const wbIds = cols[2].props.column.sessions.map((s) => s.id);
+  check(wbIds.join(',') === 'sB2,sB1', '24.4 beta 列内排序：热度/时间降序', JSON.stringify(wbIds));
+
+  // 运行中卡片仍套 RunningFrame；状态胶囊固定 pill:true
+  check(boardView.components.some((x) => x.name === 'RunningFrame'), '24.5 看板进行中会话仍套 RunningFrame');
+  const boardStatusTags = boardView.components.filter((x) => x.name === 'StatusTag');
+  check(boardStatusTags.length > 0 && boardStatusTags.every((t) => t.props.pill === true), '24.5 看板会话状态固定为标题行胶囊（pill:true）');
+
+  // 列头可打开与未分组禁用
+  const openHead = boardView.buttons.find((btn) => btn.props && btn.props.className === 'ah-board-col-head' && btn.props['data-openable'] === 'true');
+  check(Boolean(openHead), '24.6 工作区列头为可点击按钮（data-openable=true）');
+  if (openHead) openHead.props.onClick();
+  check(b2.opened.indexOf('workspace:wa') !== -1, '24.6 点击工作区列头调用 uiWorkspace.openWorkspace', JSON.stringify(b2.opened));
+  const ungroupedHead = boardView.nodes.find((n) => n.props && n.props.className === 'ah-board-col-head' && n.props['data-openable'] === 'false');
+  check(Boolean(ungroupedHead), '24.6 未分组列头不可点击（data-openable=false）');
+  check(Boolean(cols[0].props.menuItems && cols[0].props.menuItems.length > 0), '24.6 工作区列头挂载右键菜单');
+  check(cols[1].props.menuItems === null, '24.6 未分组列头不挂载右键菜单');
+  const ungroupedBoardIcons = boardView.components.filter((x) => x.name === 'UngroupedPixelIcon');
+  check(ungroupedBoardIcons.length === 1, '24.6 未分组看板列头使用像素风未分组图标', ungroupedBoardIcons.length);
+
+  // 列表模式下未分组会话左栏填充「未分组」文案与像素图标
+  const ungroupedListView = collect(reg.C({
+    ...injected,
+    useSessions: (sel) => sel(boardSessions),
+    useWorkspaces: (sel) => sel(boardWorkspaces),
+    useSessionStatus: () => null,
+    initialView: 'sessions',
+    initialSessionsLayout: 'list',
+  }));
+  const emptyWsRail = ungroupedListView.nodes.find(
+    (n) => n.props && String(n.props.className || '').indexOf('ah-ws-tag--empty') !== -1,
+  );
+  check(Boolean(emptyWsRail), '24.6 列表模式下未分组会话保留 ah-ws-tag--empty 左栏');
+  check(
+    Boolean(emptyWsRail && emptyWsRail.props.title === '未分组会话'),
+    '24.6 未分组左栏悬停 title 为「未分组会话」',
+    emptyWsRail && emptyWsRail.props.title,
+  );
+  check(
+    ungroupedListView.components.some((x) => x.name === 'UngroupedPixelIcon'),
+    '24.6 未分组左栏渲染 UngroupedPixelIcon 像素图标',
+  );
+  const emptyWsText = emptyWsRail ? collect(emptyWsRail).texts.join('') : '';
+  check(
+    emptyWsText.indexOf('未分组') !== -1,
+    '24.6 未分组左栏显示「未分组」文案',
+    emptyWsText,
+  );
+
+  // 卡片点击打开会话
+  const boardCards = boardView.components.filter((x) => x.name === 'BoardSessionCard');
+  check(boardCards.length === 6, '24.7 看板渲染全部 6 张紧凑会话卡', boardCards.length);
+  boardCards[0].props.onClick();
+  check(b2.opened.indexOf('session:sRun') !== -1, '24.7 点击看板会话卡调用 openSession', JSON.stringify(b2.opened));
+
+  // 英文 locale 抽查
+  const registered = {};
+  const localeService = {
+    register(ns, dict) { registered[ns] = dict; return () => {}; },
+    bind(ns) {
+      return (key, params) => {
+        const table = (registered[ns] && registered[ns].en) || {};
+        const text = table[key] !== undefined ? table[key] : key;
+        return params ? text.replace(/\{(\w+)\}/g, (m, n) => (n in params ? String(params[n]) : m)) : text;
+      };
+    },
+  };
+  const eb = boot(false, { locale: localeService });
+  const ereg = eb.regs.find((r) => r.o.name === 'main');
+  const einj = typeof ereg.o.inject === 'function' ? ereg.o.inject() : {};
+  const eBoard = collect(ereg.C({
+    ...einj,
+    useSessions: (sel) => sel(boardSessions),
+    useWorkspaces: (sel) => sel(boardWorkspaces),
+    initialView: 'sessions',
+    initialSessionsLayout: 'board',
+  }));
+  const eText = eBoard.texts.join(' | ');
+  check(eText.indexOf('List') !== -1 && eText.indexOf('Board') !== -1 && eText.indexOf('Latest ') !== -1, '24.8 en：看板切换与最新时间文案走英文');
+
+  // CSS 静态断言：看板横向滚动与列宽规则存在
+  const styleText = b.env.styles.map((s) => s.textContent).join('');
+  check(styleText.indexOf('.ah-board{') !== -1 && styleText.indexOf('overflow-x:auto') !== -1, '24.9 CSS 包含 .ah-board 横向滚动规则');
+  check(styleText.indexOf('.ah-board-col{') !== -1 && styleText.indexOf('min-width:280px') !== -1, '24.9 CSS 包含 .ah-board-col 列宽规则');
+  check(styleText.indexOf('.ah-board::-webkit-scrollbar{display:none') !== -1, '24.9 看板隐藏笨重底部横向滑块');
+  check(boardView.components.some((x) => x.name === 'BoardStrip'), '24.10 看板渲染 BoardStrip 导航容器');
+  check(boardView.nodes.some((n) => n.props && n.props.className === 'ah-board-nav'), '24.10 看板渲染顶部工作区跳转索引条');
+  const navChips = boardView.buttons.filter((btn) => btn.props && btn.props.className === 'ah-board-nav-chip');
+  check(navChips.length === 3, '24.10 索引条渲染 3 个工作区跳转 chip', navChips.length);
+  const navArrows = boardView.buttons.filter((btn) => btn.props && btn.props.className === 'ah-board-nav-btn');
+  check(navArrows.length === 2, '24.10 索引条渲染 ‹ / › 翻列按钮', navArrows.length);
+  check(styleText.indexOf('.ah-board-fade--left') !== -1 && styleText.indexOf('.ah-board-fade--right') !== -1, '24.10 CSS 含左右边缘渐隐提示');
 }
 
 console.log(failed === 0 ? '\nHARNESS PASSED' : '\nHARNESS FAILED (' + failed + ')');

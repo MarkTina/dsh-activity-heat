@@ -36,6 +36,52 @@ var AH_I18N = /* AH_I18N_START */ {
       emptyWorkspaces: '暂无活跃工作区。',
       moreGroups: '还有 {count} 个工作区未显示，可切换数量。',
       noHostData: '宿主未提供会话数据。',
+      layoutList: '列表',
+      layoutBoard: '看板',
+      layoutAria: '会话呈现方式',
+      boardLatest: '最新 {time}',
+      boardPrev: '上一列',
+      boardNext: '下一列',
+      searchPlaceholder: '搜索标题、提示词或工作区… ( / )',
+      clearSearch: '清除搜索',
+      sortLabel: '排序',
+      sortRecent: '最近',
+      sortTokens: 'Tokens',
+      sortContext: '上下文',
+      sortTurns: '轮次',
+      sortDuration: '耗时',
+      stateAll: '全部',
+      stateAttention: '需关注',
+      stateRunning: '进行中',
+      statePending: '待确认',
+      stateCompleted: '未读',
+      sectionHot: '进行中与炽热',
+      sectionActive: '温热与活跃',
+      sectionOlder: '近期与陈旧',
+      noiseFolded: '已折叠 {count} 个自动会话',
+      noiseExpand: '展开',
+      noiseCollapse: '收起',
+      statsRunning: '进行中',
+      statsAttention: '待关注',
+      statsToday: '今日活跃',
+      statsTokens: '今日 Token',
+      statsCache: '均值缓存',
+      statsCost: '估算费用',
+      statsToggle: '摘要',
+      heatmapToggle: '热力图',
+      heatmapTitle: '近 {days} 天活跃热力图',
+      heatmapDayFilter: '日期 {day}',
+      heatmapDayTip: '{day}：{count} 个会话（点击筛选）',
+      heatmapEmpty: '无',
+      boardSortLabel: '列序',
+      boardSortRecent: '最新',
+      boardSortCount: '会话数',
+      boardSortTokens: 'Tokens',
+      boardHideCold: '隐藏冷列',
+      boardUngroupedLast: '未分组置后',
+      ctxAlert: '上下文 {n}%',
+      costLabel: '≈{cost}',
+      kbdHint: '键盘：/ 搜索 · Tab 列表/看板 · j/k 移动 · Enter 打开 · r 重命名 · a 归档 · 1-6 热度',
     },
     filter: { all: '全部' },
     level: {
@@ -120,8 +166,13 @@ var AH_I18N = /* AH_I18N_START */ {
       archive: '归档所选',
       pin: '置顶所选',
       copy: '复制 ID',
+      selectAll: '全选当前',
+      selectUngrouped: '未分组',
+      selectStale: '陈旧',
+      clear: '清空',
       archived: '已归档 {count} 个会话',
       pinned: '已置顶 {count} 个会话',
+      skippedRunning: '已跳过 {count} 个运行中会话',
     },
     tokens: {
       title: 'Token 用量',
@@ -202,25 +253,55 @@ var AH_I18N = /* AH_I18N_START */ {
       emptyTitle: '标题不能为空',
     },
     settings: {
-      title: '背景与外观设置',
-      appearanceBtn: '背景与外观设置',
-      enableBg: '启用外部背景（关闭则使用纯色底、不加载背景脚本）',
-      bgEmbedLabel: '背景嵌入代码（script + 自定义标签，留空则无背景）',
-      bgEmbedPlaceholder: '粘贴形如 <script type="module" src="https://.../embed.js"></script> 与 <pro-threads ...></pro-threads>',
-      bgOrigin: '背景原地址：',
-      midLayer: '中间层（位于背景与列表之间）',
-      color: '颜色',
+      title: '主题与设置',
+      appearanceBtn: '主题与设置',
+      themeTitle: '预设主题与 Token（可自由配置）',
+      themeSystem: '跟随宿主',
+      themePixelLight: '像素白纸',
+      themePixelDark: '像素暗夜',
+      themePaperWarm: '暖纸手账',
+      themeMidnight: '午夜蓝调',
+      themeRetroMono: '复古终端',
+      themeCustom: '自定义',
+      tokBg: '背景底色',
+      tokSurface: '卡片底色',
+      tokBorder: '边框色',
+      tokAccent: '强调色',
+      tokText: '主文字',
+      tokTextMuted: '次文字',
+      tokShadow: '硬阴影',
       opacity: '不透明度',
-      blur: '模糊度',
-      cardsList: '卡片与列表',
       cardGap: '卡片间距',
       cardRadius: '卡片圆角',
-      bgOpacity: '背景不透明度',
       jsonTitle: '导入 / 导出（JSON）',
       jsonPlaceholder: '「导出 JSON」生成当前配置；粘贴 JSON 后点「导入」应用（再点保存持久化）',
       exportJson: '导出 JSON',
       importJson: '导入 JSON',
       restoreDefault: '恢复默认',
+      whaleBg: '活跃会话小鲸鱼背景',
+      whaleDither: 'Dither 抖动',
+      whaleAscii: 'ASCII 字符',
+      whaleOff: '关闭',
+      whaleDensity: '抖动密度',
+      noiseTitle: '自动会话折叠规则（前缀或关键词，逗号/换行分隔）',
+      noisePlaceholder: '例如：lody-acp-capabilities-',
+      noisePresetBtn: '+ lody-acp-capabilities-',
+      heatTitle: '热度时间窗口（分钟）',
+      heatCompact: '紧凑',
+      heatDefault: '默认',
+      heatRelaxed: '宽松',
+      heatHot: '炽热 ≤',
+      heatWarm: '温热 ≤',
+      heatActive: '活跃 ≤',
+      heatRecent: '近期 ≤',
+      heatStale: '陈旧 ≤',
+      priceTitle: '费用估算（每百万 Tokens 单价）',
+      priceEnable: '启用估算费用显示',
+      priceCurrency: '货币',
+      priceUncached: '未缓存输入',
+      priceCacheRead: '缓存读取',
+      priceCacheWrite: '缓存写入',
+      priceOutput: '输出',
     },
     error: {
       copy: '复制失败',
@@ -290,6 +371,52 @@ var AH_I18N = /* AH_I18N_START */ {
       emptyWorkspaces: 'No active workspaces.',
       moreGroups: '{count} more workspaces are hidden — raise the count to show them.',
       noHostData: 'Session data is not available.',
+      layoutList: 'List',
+      layoutBoard: 'Board',
+      layoutAria: 'Session layout',
+      boardLatest: 'Latest {time}',
+      boardPrev: 'Previous column',
+      boardNext: 'Next column',
+      searchPlaceholder: 'Search title, prompt or workspace… ( / )',
+      clearSearch: 'Clear search',
+      sortLabel: 'Sort',
+      sortRecent: 'Recent',
+      sortTokens: 'Tokens',
+      sortContext: 'Context',
+      sortTurns: 'Turns',
+      sortDuration: 'Duration',
+      stateAll: 'All',
+      stateAttention: 'Attention',
+      stateRunning: 'Running',
+      statePending: 'Pending',
+      stateCompleted: 'Unread',
+      sectionHot: 'Running & Blazing',
+      sectionActive: 'Warm & Active',
+      sectionOlder: 'Recent & Older',
+      noiseFolded: '{count} automated sessions folded',
+      noiseExpand: 'Expand',
+      noiseCollapse: 'Collapse',
+      statsRunning: 'Running',
+      statsAttention: 'Attention',
+      statsToday: 'Active today',
+      statsTokens: 'Tokens today',
+      statsCache: 'Avg cache',
+      statsCost: 'Est. cost',
+      statsToggle: 'Stats',
+      heatmapToggle: 'Heatmap',
+      heatmapTitle: 'Activity heatmap ({days}d)',
+      heatmapDayFilter: 'Date {day}',
+      heatmapDayTip: '{day}: {count} sessions (click to filter)',
+      heatmapEmpty: 'None',
+      boardSortLabel: 'Columns',
+      boardSortRecent: 'Latest',
+      boardSortCount: 'Count',
+      boardSortTokens: 'Tokens',
+      boardHideCold: 'Hide cold',
+      boardUngroupedLast: 'Ungrouped last',
+      ctxAlert: 'Ctx {n}%',
+      costLabel: '≈{cost}',
+      kbdHint: 'Keys: / search · Tab list/board · j/k move · Enter open · r rename · a archive · 1-6 heat',
     },
     filter: { all: 'All' },
     level: {
@@ -374,8 +501,13 @@ var AH_I18N = /* AH_I18N_START */ {
       archive: 'Archive selected',
       pin: 'Pin selected',
       copy: 'Copy IDs',
+      selectAll: 'Select shown',
+      selectUngrouped: 'Ungrouped',
+      selectStale: 'Stale',
+      clear: 'Clear',
       archived: 'Archived {count} sessions',
       pinned: 'Pinned {count} sessions',
+      skippedRunning: 'Skipped {count} running sessions',
     },
     tokens: {
       title: 'Token usage',
@@ -456,25 +588,55 @@ var AH_I18N = /* AH_I18N_START */ {
       emptyTitle: 'Title cannot be empty',
     },
     settings: {
-      title: 'Background & Appearance',
-      appearanceBtn: 'Background & appearance settings',
-      enableBg: 'Enable external background (turn off to use a solid color and skip the background script)',
-      bgEmbedLabel: 'Background embed code (script + custom tags; leave empty for no background)',
-      bgEmbedPlaceholder: 'Paste something like <script type="module" src="https://.../embed.js"></script> and <pro-threads ...></pro-threads>',
-      bgOrigin: 'Background source: ',
-      midLayer: 'Middle layer (between background and list)',
-      color: 'Color',
+      title: 'Theme & Settings',
+      appearanceBtn: 'Theme & settings',
+      themeTitle: 'Theme presets & tokens (customizable)',
+      themeSystem: 'Follow host',
+      themePixelLight: 'Pixel Light',
+      themePixelDark: 'Pixel Dark',
+      themePaperWarm: 'Warm Paper',
+      themeMidnight: 'Midnight',
+      themeRetroMono: 'Retro Term',
+      themeCustom: 'Custom',
+      tokBg: 'Canvas',
+      tokSurface: 'Card',
+      tokBorder: 'Border',
+      tokAccent: 'Accent',
+      tokText: 'Text',
+      tokTextMuted: 'Muted',
+      tokShadow: 'Shadow',
       opacity: 'Opacity',
-      blur: 'Blur',
-      cardsList: 'Cards & list',
       cardGap: 'Card gap',
       cardRadius: 'Card radius',
-      bgOpacity: 'Background opacity',
       jsonTitle: 'Import / Export (JSON)',
       jsonPlaceholder: '“Export JSON” generates the current config; paste JSON and click “Import” to apply (then Save to persist)',
       exportJson: 'Export JSON',
       importJson: 'Import JSON',
       restoreDefault: 'Restore defaults',
+      whaleBg: 'Active session whale background',
+      whaleDither: 'Dither',
+      whaleAscii: 'ASCII',
+      whaleOff: 'Off',
+      whaleDensity: 'Dither density',
+      noiseTitle: 'Automated session fold rules (prefix/keyword, comma or newline separated)',
+      noisePlaceholder: 'e.g. lody-acp-capabilities-',
+      noisePresetBtn: '+ lody-acp-capabilities-',
+      heatTitle: 'Heat time windows (minutes)',
+      heatCompact: 'Tight',
+      heatDefault: 'Default',
+      heatRelaxed: 'Wide',
+      heatHot: 'Blazing ≤',
+      heatWarm: 'Warm ≤',
+      heatActive: 'Active ≤',
+      heatRecent: 'Recent ≤',
+      heatStale: 'Stale ≤',
+      priceTitle: 'Cost estimate (price per 1M tokens)',
+      priceEnable: 'Show estimated cost',
+      priceCurrency: 'Currency',
+      priceUncached: 'Uncached in',
+      priceCacheRead: 'Cache read',
+      priceCacheWrite: 'Cache write',
+      priceOutput: 'Output',
     },
     error: {
       copy: 'Copy failed',
@@ -714,6 +876,362 @@ function build(require) {
     { max: 7 * DAY, level: 1 },
   ];
 
+  /* ===== 连续性动画引擎（桌面端 Electron/Web，纯 Web Animations API / FLIP，零外部依赖） ===== */
+  var AH_EASE_CONTINUOUS = 'cubic-bezier(.32,.72,0,1)';
+  var AH_REDUCED_FADE_MS = 150;
+  function ahPrefersReducedMotion() {
+    try {
+      return typeof window !== 'undefined'
+        && typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches === true;
+    } catch (ignored) { return false; }
+  }
+  function ahMotionDuration(desktopMs, fromKeyboard) {
+    if (ahPrefersReducedMotion()) return AH_REDUCED_FADE_MS;
+    var base = typeof desktopMs === 'number' && isFinite(desktopMs) ? desktopMs : 240;
+    return fromKeyboard ? Math.max(120, Math.round(base * 0.72)) : base;
+  }
+  function ahCanAnimate(el) {
+    return Boolean(el && typeof el.animate === 'function' && typeof el.getBoundingClientRect === 'function');
+  }
+  function ahCancelAnim(el) {
+    try {
+      if (el && el.__ahAnim && typeof el.__ahAnim.cancel === 'function') {
+        el.__ahAnim.cancel();
+        el.__ahAnim = null;
+      }
+    } catch (ignored) {}
+  }
+  /** 共享矩形测量工具：返回 element 相对于 container 的几何框。 */
+  function ahRelRect(el, container) {
+    if (!el || !container || typeof el.getBoundingClientRect !== 'function' || typeof container.getBoundingClientRect !== 'function') return null;
+    var er = el.getBoundingClientRect();
+    var cr = container.getBoundingClientRect();
+    if (!er || !cr || er.width <= 0 || er.height <= 0) return null;
+    return {
+      left: er.left - cr.left + (container.scrollLeft || 0),
+      top: er.top - cr.top + (container.scrollTop || 0),
+      width: er.width,
+      height: er.height,
+    };
+  }
+  /** 单元素 FLIP 动画（仅 transform/opacity，中途触发直接从当前帧接管）。 */
+  function ahAnimateFlip(el, fromRect, toRect, duration, easing) {
+    if (!ahCanAnimate(el) || !fromRect || !toRect) return;
+    if (toRect.width <= 0 || toRect.height <= 0) return;
+    var dx = fromRect.left - toRect.left;
+    var dy = fromRect.top - toRect.top;
+    var sx = fromRect.width / toRect.width;
+    var sy = fromRect.height / toRect.height;
+    if (Math.abs(dx) < 0.75 && Math.abs(dy) < 0.75 && Math.abs(sx - 1) < 0.015 && Math.abs(sy - 1) < 0.015) return;
+    ahCancelAnim(el);
+    if (ahPrefersReducedMotion()) {
+      try {
+        el.__ahAnim = el.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: AH_REDUCED_FADE_MS, easing: 'ease-out' });
+      } catch (ignored) {}
+      return;
+    }
+    var prevOrigin = el.style.transformOrigin;
+    var prevZ = el.style.zIndex;
+    el.style.transformOrigin = 'top left';
+    el.style.zIndex = prevZ || '5';
+    try {
+      var anim = el.animate([
+        { transform: 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' },
+        { transform: 'translate3d(0,0,0) scale(1,1)' },
+      ], { duration: duration || 240, easing: easing || AH_EASE_CONTINUOUS });
+      el.__ahAnim = anim;
+      anim.onfinish = anim.oncancel = function () {
+        if (el.__ahAnim === anim) el.__ahAnim = null;
+        el.style.transformOrigin = prevOrigin;
+        el.style.zIndex = prevZ;
+      };
+    } catch (ignored) {
+      el.style.transformOrigin = prevOrigin;
+      el.style.zIndex = prevZ;
+    }
+  }
+  /** 面板/对话框自触发矩形展开（不透明底，仅 transform/opacity）。 */
+  function ahAnimateFromAnchor(el, anchorRect, duration) {
+    if (!ahCanAnimate(el)) return;
+    ahCancelAnim(el);
+    if (ahPrefersReducedMotion()) {
+      try { el.__ahAnim = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: AH_REDUCED_FADE_MS, easing: 'ease-out' }); } catch (ignored) {}
+      return;
+    }
+    try {
+      var target = el.getBoundingClientRect();
+      if (!target || target.width <= 0 || target.height <= 0) return;
+      var fromTransform = 'scale(0.94) translate3d(0, 8px, 0)';
+      if (anchorRect && anchorRect.width > 0 && anchorRect.height > 0) {
+        var acx = anchorRect.left + anchorRect.width / 2;
+        var acy = anchorRect.top + anchorRect.height / 2;
+        var tcx = target.left + target.width / 2;
+        var tcy = target.top + target.height / 2;
+        var sx = Math.max(0.18, Math.min(0.96, anchorRect.width / target.width));
+        var sy = Math.max(0.18, Math.min(0.96, anchorRect.height / target.height));
+        fromTransform = 'translate3d(' + (acx - tcx).toFixed(1) + 'px,' + (acy - tcy).toFixed(1) + 'px,0) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      }
+      var anim = el.animate([
+        { opacity: 0, transform: fromTransform },
+        { opacity: 1, offset: 0.48 },
+        { opacity: 1, transform: 'translate3d(0,0,0) scale(1,1)' },
+      ], { duration: duration || 260, easing: AH_EASE_CONTINUOUS });
+      el.__ahAnim = anim;
+      anim.onfinish = anim.oncancel = function () { if (el.__ahAnim === anim) el.__ahAnim = null; };
+    } catch (ignored) {}
+  }
+
+  /**
+   * 共享选中胶囊 hook（模式 g）：前缘先走、后缘跟进伸展（中段高度压缩约 15%），
+   * 无 DOM 或开启减弱动态时安全降级；ResizeObserver 静默更新位置，避免响应窗口缩放做转场。
+   */
+  function useActivePill(containerRef, activeKey, desktopMs) {
+    var pillRef = React.useRef ? React.useRef(null) : { current: null };
+    var prevRef = React.useRef ? React.useRef(null) : { current: null };
+    var readyState = React.useState(false);
+    var ready = readyState[0];
+    var setReady = readyState[1];
+    var useIsoEffect = React.useLayoutEffect || React.useEffect;
+
+    var place = function (el, rect) {
+      if (!el || !rect) return;
+      el.style.width = rect.width + 'px';
+      el.style.height = rect.height + 'px';
+      el.style.transform = 'translate3d(' + rect.left.toFixed(1) + 'px,' + rect.top.toFixed(1) + 'px,0)';
+    };
+
+    useIsoEffect(function () {
+      var container = containerRef && containerRef.current;
+      var pill = pillRef.current;
+      if (!container || !pill || typeof container.querySelector !== 'function') return undefined;
+      var target = container.querySelector('[data-active="true"]');
+      if (!target) {
+        pill.style.opacity = '0';
+        prevRef.current = null;
+        return undefined;
+      }
+      var next = ahRelRect(target, container);
+      if (!next) return undefined;
+      // 若上一帧胶囊仍在动画中，先读实际视觉坐标实现中途无缝接管
+      var inFlightRect = pill.__ahAnim ? ahRelRect(pill, container) : null;
+      var prev = inFlightRect || prevRef.current;
+      ahCancelAnim(pill);
+      pill.style.transformOrigin = 'top left';
+      pill.style.opacity = '1';
+      place(pill, next);
+      if (!ready) setReady(true);
+
+      if (prev && ahCanAnimate(pill) && !ahPrefersReducedMotion()) {
+        var dx = prev.left - next.left;
+        var dy = prev.top - next.top;
+        var sx = prev.width / next.width;
+        var sy = prev.height / next.height;
+        if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1 || Math.abs(sx - 1) >= 0.02 || Math.abs(sy - 1) >= 0.02) {
+          var prevRight = prev.left + prev.width;
+          var nextRight = next.left + next.width;
+          var movingRight = next.left >= prev.left;
+          var midLeft = movingRight
+            ? prev.left + (next.left - prev.left) * 0.22
+            : prev.left + (next.left - prev.left) * 0.82;
+          var midRight = movingRight
+            ? prevRight + (nextRight - prevRight) * 0.82
+            : prevRight + (nextRight - prevRight) * 0.22;
+          var midW = Math.max(next.width * 0.9, midRight - midLeft);
+          var midSx = midW / next.width;
+          var midSy = Math.abs(dy) < 6 ? 0.85 : 1;
+          var midTop = next.top + (prev.top - next.top) * 0.35 + (next.height * (1 - midSy) * 0.5);
+          try {
+            // 全程使用容器内绝对坐标（禁止回到 0,0 导致瞬移回左上角！）
+            var anim = pill.animate([
+              { transform: 'translate3d(' + prev.left.toFixed(1) + 'px,' + prev.top.toFixed(1) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' },
+              { transform: 'translate3d(' + midLeft.toFixed(1) + 'px,' + midTop.toFixed(1) + 'px,0) scale(' + midSx.toFixed(4) + ',' + midSy.toFixed(3) + ')', offset: 0.42 },
+              { transform: 'translate3d(' + next.left.toFixed(1) + 'px,' + next.top.toFixed(1) + 'px,0) scale(1,1)' },
+            ], { duration: ahMotionDuration(desktopMs || 260, false), easing: AH_EASE_CONTINUOUS });
+            pill.__ahAnim = anim;
+            anim.onfinish = anim.oncancel = function () { if (pill.__ahAnim === anim) pill.__ahAnim = null; };
+          } catch (ignored) {}
+        }
+      }
+      prevRef.current = next;
+      return undefined;
+    }, [activeKey]);
+
+    React.useEffect(function () {
+      var container = containerRef && containerRef.current;
+      if (!container || typeof ResizeObserver === 'undefined') return undefined;
+      var ro = new ResizeObserver(function () {
+        var pill = pillRef.current;
+        var target = container.querySelector ? container.querySelector('[data-active="true"]') : null;
+        if (!pill || !target) return;
+        ahCancelAnim(pill);
+        var rect = ahRelRect(target, container);
+        if (rect) { place(pill, rect); prevRef.current = rect; }
+      });
+      try { ro.observe(container); } catch (ignored) {}
+      return function () { try { ro.disconnect(); } catch (ignored) {} };
+    }, []);
+
+    return { pillRef: pillRef, ready: ready };
+  }
+
+  /* 主题 Token 系统：预设主题（跟随宿主 + 5 套高对比预设）+ 自由配置 */
+  var THEME_TOKEN_DEFAULTS = {
+    bg: '#ffffff',
+    surface: '#ffffff',
+    border: '#d0d5dd',
+    accent: '#3b82f6',
+    text: '#16181d',
+    textMuted: '#545557',
+    shadow: '#0f172a',
+    cardGap: 12,
+    cardRadius: 0,
+  };
+  var THEME_PRESETS = [
+    { id: 'system', labelKey: 'settings.themeSystem', tokens: null },
+    { id: 'pixel-light', labelKey: 'settings.themePixelLight', tokens: { bg: '#f7f8fa', surface: '#ffffff', border: '#cbd5e1', accent: '#2563eb', text: '#16181d', textMuted: '#545557', shadow: '#0f172a', cardGap: 12, cardRadius: 0 } },
+    { id: 'pixel-dark', labelKey: 'settings.themePixelDark', tokens: { bg: '#141416', surface: '#1c1c1e', border: '#3f3f46', accent: '#60a5fa', text: '#f4f4f5', textMuted: '#a1a1aa', shadow: '#000000', cardGap: 12, cardRadius: 0 } },
+    { id: 'paper-warm', labelKey: 'settings.themePaperWarm', tokens: { bg: '#f5f0e6', surface: '#fffdf8', border: '#d6cec0', accent: '#3b6ea5', text: '#2c2620', textMuted: '#6b6156', shadow: '#2c2620', cardGap: 12, cardRadius: 4 } },
+    { id: 'midnight', labelKey: 'settings.themeMidnight', tokens: { bg: '#0b1220', surface: '#111a2e', border: '#2b3b57', accent: '#38bdf8', text: '#e2e8f0', textMuted: '#94a3b8', shadow: '#020617', cardGap: 12, cardRadius: 4 } },
+    { id: 'retro-mono', labelKey: 'settings.themeRetroMono', tokens: { bg: '#0a120f', surface: '#111e19', border: '#294438', accent: '#34d399', text: '#dcfce7', textMuted: '#86efac', shadow: '#040a07', cardGap: 12, cardRadius: 0 } },
+  ];
+  function findThemePreset(id) {
+    for (var i = 0; i < THEME_PRESETS.length; i += 1) {
+      if (THEME_PRESETS[i].id === id) return THEME_PRESETS[i];
+    }
+    return null;
+  }
+  function normalizeThemeTokens(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var hex = function (v, fb) { return typeof v === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(v.trim()) ? v.trim() : fb; };
+    var clamp = function (v, lo, hi, fb) { var n = Number(v); return isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n))) : fb; };
+    return {
+      bg: hex(src.bg, THEME_TOKEN_DEFAULTS.bg),
+      surface: hex(src.surface, THEME_TOKEN_DEFAULTS.surface),
+      border: hex(src.border, THEME_TOKEN_DEFAULTS.border),
+      accent: hex(src.accent, THEME_TOKEN_DEFAULTS.accent),
+      text: hex(src.text, THEME_TOKEN_DEFAULTS.text),
+      textMuted: hex(src.textMuted, THEME_TOKEN_DEFAULTS.textMuted),
+      shadow: hex(src.shadow, THEME_TOKEN_DEFAULTS.shadow),
+      cardGap: clamp(src.cardGap, 4, 28, THEME_TOKEN_DEFAULTS.cardGap),
+      cardRadius: clamp(src.cardRadius, 0, 20, THEME_TOKEN_DEFAULTS.cardRadius),
+    };
+  }
+  function resolveThemeVars(presetId, customTokens) {
+    var preset = presetId === 'custom' ? null : findThemePreset(presetId);
+    var tok = presetId === 'custom'
+      ? normalizeThemeTokens(customTokens)
+      : (preset && preset.tokens ? normalizeThemeTokens(preset.tokens) : null);
+    if (!tok) {
+      var fallback = normalizeThemeTokens(customTokens);
+      return {
+        isCustom: false,
+        '--ah-card-gap': fallback.cardGap + 'px',
+        '--ah-card-radius': fallback.cardRadius + 'px',
+      };
+    }
+    return {
+      isCustom: true,
+      '--ah-tok-bg': tok.bg,
+      '--ah-tok-surface': tok.surface,
+      '--ah-tok-border': tok.border,
+      '--ah-tok-accent': tok.accent,
+      '--ah-tok-text': tok.text,
+      '--ah-tok-text-muted': tok.textMuted,
+      '--ah-tok-shadow': tok.shadow,
+      '--dsw-alias-bg-base': tok.surface,
+      '--dsw-alias-border-l1': tok.border,
+      '--dsw-alias-label-primary': tok.text,
+      '--dsw-alias-label-secondary': tok.textMuted,
+      '--dsw-alias-label-tertiary': tok.textMuted,
+      '--color-blue-500': tok.accent,
+      '--ah-card-gap': tok.cardGap + 'px',
+      '--ah-card-radius': tok.cardRadius + 'px',
+    };
+  }
+
+  /* 可配置热度时间窗口（分钟）：紧凑 / 默认 / 宽松 + 自定义 */
+  var HEAT_PRESETS = {
+    compact: [5, 30, 180, 720, 4320],
+    default: [10, 60, 360, 1440, 10080],
+    relaxed: [30, 180, 720, 2880, 20160],
+  };
+  var HEAT_RUNTIME = { preset: 'default', thresholds: HEAT_PRESETS.default.slice() };
+  function normalizeHeatThresholds(raw) {
+    var base = HEAT_PRESETS.default;
+    var arr = Array.isArray(raw) && raw.length === 5 ? raw : base;
+    var out = [];
+    for (var i = 0; i < 5; i += 1) {
+      var n = Number(arr[i]);
+      if (!isFinite(n) || n < 1) n = base[i];
+      n = Math.round(n);
+      if (i > 0 && n <= out[i - 1]) n = out[i - 1] + 1;
+      out.push(n);
+    }
+    return out;
+  }
+  function syncHeatRuntime(preset, customThresholds) {
+    var p = preset === 'compact' || preset === 'relaxed' || preset === 'custom' ? preset : 'default';
+    HEAT_RUNTIME.preset = p;
+    HEAT_RUNTIME.thresholds = p === 'custom'
+      ? normalizeHeatThresholds(customThresholds)
+      : HEAT_PRESETS[p].slice();
+  }
+
+  /* 轻量化费用估算（每 1M tokens 单价，默认关闭） */
+  var PRICE_DEFAULTS = { enabled: false, currency: '$', uncachedIn: 0.27, cacheRead: 0.07, cacheWrite: 0.27, output: 1.1 };
+  var PRICE_RUNTIME = Object.assign({}, PRICE_DEFAULTS);
+  function syncPriceRuntime(p) {
+    var src = p && typeof p === 'object' ? p : {};
+    var num = function (val, fb) { var n = Number(val); return isFinite(n) && n >= 0 ? n : fb; };
+    PRICE_RUNTIME.enabled = src.enabled === true;
+    PRICE_RUNTIME.currency = typeof src.currency === 'string' && src.currency.trim() ? src.currency.trim().slice(0, 4) : '$';
+    PRICE_RUNTIME.uncachedIn = num(src.uncachedIn, PRICE_DEFAULTS.uncachedIn);
+    PRICE_RUNTIME.cacheRead = num(src.cacheRead, PRICE_DEFAULTS.cacheRead);
+    PRICE_RUNTIME.cacheWrite = num(src.cacheWrite, PRICE_DEFAULTS.cacheWrite);
+    PRICE_RUNTIME.output = num(src.output, PRICE_DEFAULTS.output);
+  }
+  function estimateCostOf(parts) {
+    if (!PRICE_RUNTIME.enabled || !parts || typeof parts !== 'object') return null;
+    var u = Number(parts.uncached || 0);
+    var r = Number(parts.cacheRead || 0);
+    var w = Number(parts.cacheWrite || 0);
+    var o = Number(parts.output || 0);
+    if (!isFinite(u + r + w + o) || (u + r + w + o) <= 0) return null;
+    return (u * PRICE_RUNTIME.uncachedIn + r * PRICE_RUNTIME.cacheRead + w * PRICE_RUNTIME.cacheWrite + o * PRICE_RUNTIME.output) / 1000000;
+  }
+  function formatCost(cost) {
+    if (typeof cost !== 'number' || !isFinite(cost) || cost <= 0) return '';
+    var cur = PRICE_RUNTIME.currency || '$';
+    if (cost < 0.01) return '<' + cur + '0.01';
+    if (cost < 10) return cur + cost.toFixed(2);
+    return cur + cost.toFixed(1);
+  }
+
+  /* 自动噪音会话折叠规则（前缀或关键词，默认空，不静默隐藏会话） */
+  var NOISE_PRESET_LODY = 'lody-acp-capabilities-';
+  function parseNoisePatterns(raw) {
+    if (!raw || typeof raw !== 'string') return [];
+    var parts = raw.split(/[,\n\r;]+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i += 1) {
+      var s = parts[i].trim().toLowerCase();
+      if (s && out.indexOf(s) === -1) out.push(s);
+    }
+    return out;
+  }
+  function matchesNoisePattern(session, patterns) {
+    if (!session || !Array.isArray(patterns) || patterns.length === 0) return false;
+    var title = String(session.title || '').toLowerCase();
+    var id = String(session.id || '').toLowerCase();
+    for (var i = 0; i < patterns.length; i += 1) {
+      var pat = patterns[i];
+      if (!pat) continue;
+      if (title.indexOf(pat) !== -1 || id.indexOf(pat) !== -1) return true;
+    }
+    return false;
+  }
+
   var UI = {
     padX: 18,
     radius: 12,
@@ -793,6 +1311,24 @@ function build(require) {
     dialogInput: 'ah-dialog-input',
     dialogError: 'ah-dialog-error',
     dialogActions: 'ah-dialog-actions',
+    board: 'ah-board',
+    boardCol: 'ah-board-col',
+    boardColHead: 'ah-board-col-head',
+    boardColTitle: 'ah-board-col-title',
+    boardColMeta: 'ah-board-col-meta',
+    boardColCount: 'ah-board-col-count',
+    boardColList: 'ah-board-col-list',
+    boardCard: 'ah-board-card',
+    boardCardFoot: 'ah-board-card-foot',
+    boardHeatDot: 'ah-board-heat-dot',
+    boardWrap: 'ah-board-wrap',
+    boardNav: 'ah-board-nav',
+    boardNavChips: 'ah-board-nav-chips',
+    boardNavChip: 'ah-board-nav-chip',
+    boardNavArrows: 'ah-board-nav-arrows',
+    boardNavBtn: 'ah-board-nav-btn',
+    boardFadeLeft: 'ah-board-fade ah-board-fade--left',
+    boardFadeRight: 'ah-board-fade ah-board-fade--right',
     dialogButton: 'ah-dialog-button',
   };
 
@@ -1325,92 +1861,429 @@ function build(require) {
   ].join('');
 
   /**
-   * ===== 设计系统 V2 视觉覆写（2026-11 重构版）=====
-   * 目标：把 UI 从「七层液态玻璃 + 鲸鱼 + 三色跑马灯」收敛为新设计系统：
-   *   安静中性底 + 一条蓝色热度 + 轻玻璃卡片 + 等宽数字右对齐 + 解释状态的小动效。
-   * 做法：在 AH_CSS 之后追加，同名选择器优先级更高 → 覆盖旧视觉；功能/结构/数据不动，随时可删本段回退。
-   * 令牌来源：designs/dsh-activity-heat/project/tokens.json。
+   * ===== 像素风 UI + 阶梯动效覆写（V3，2026-12）=====
+   * 用户明确要求：由拟真玻璃/流体水流切换为「像素风」UI 与动效；
+   * 保留语义色板纪律（中性底 + 品牌蓝 + 语义状态色），文字颜色仍只走 --dsw-alias-label-*（D-008），
+   * 会话状态胶囊仍固定贴标题行（D-010），默认纯色底不挂全屏模糊层（D-009 + 性能优化）。
+   * 做法：在 AH_CSS 之后追加，同名选择器优先级更高 → 随时可整段回退。
    */
   var AH_CSS_V2 = [
-    /* 面板：纯色底，去掉旧自绘背景依赖（背景层仍由 JS 控制，这里只保证底色干净） */
+    /* 面板：纯色底，像素硬朗感 */
     '.ah-shell{background-color:var(--dsw-alias-bg-base,#fff);}',
 
-    /* ---------- 卡片：轻玻璃（着色 + 单层投影 + 发丝描边），去掉七层折射与跑马灯 ---------- */
+    /* ---------- 卡片：硬边像素框 + 硬投影，无模糊/无玻璃折射 ---------- */
     '.ah-card,.ah-card--glass-light,.ah-card--glass-dark{',
     '--ah-ink:var(--dsw-alias-label-primary,#16181d)!important;',
     '--ah-ink-soft:var(--dsw-alias-label-secondary,#545557)!important;',
     '--ah-ink-faint:var(--dsw-alias-label-tertiary,#6b7079)!important;',
-    'border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 92%,transparent)!important;',
-    'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 88%,transparent)!important;',
+    'border:2px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 14%)!important;',
+    'background-color:var(--dsw-alias-bg-base,#fff)!important;',
     'background-image:none!important;',
-    'box-shadow:0 8px 22px -14px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.5)!important;',
+    'box-shadow:3px 3px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 12%,transparent)!important;',
     'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;',
-    'border-radius:12px!important;',
-    'transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 220ms cubic-bezier(.2,.8,.2,1),border-color 180ms cubic-bezier(.2,.8,.2,1)!important;',
+    'border-radius:0!important;corner-shape:round!important;',
+    'transition:transform 90ms steps(2,end),box-shadow 90ms steps(2,end),border-color 90ms steps(2,end)!important;',
+    'animation:none!important;',
     '}',
     'body[data-ds-dark-theme] .ah-card,body[data-ds-dark-theme] .ah-card--glass-light,body[data-ds-dark-theme] .ah-card--glass-dark{',
     '--ah-ink:var(--dsw-alias-label-primary,#f5f5f7)!important;',
     '--ah-ink-soft:var(--dsw-alias-label-secondary,#c7c9cf)!important;',
     '--ah-ink-faint:var(--dsw-alias-label-tertiary,#9a9da6)!important;',
-    'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#1c1c1e) 90%,transparent)!important;',
-    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#33333a) 92%,transparent)!important;',
-    'box-shadow:0 8px 22px -14px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)!important;',
+    'background-color:var(--dsw-alias-bg-base,#1c1c1e)!important;',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 18%)!important;',
+    'box-shadow:3px 3px 0 rgba(0,0,0,.55)!important;',
     '}',
     '.ah-card-title,.ah-card-sub,.ah-card-meta,.ah-card-time{mix-blend-mode:normal!important;}',
-    '.ah-card::before{display:none!important;}',
+    '.ah-card-time,.ah-board-col-count,.ah-tab-count{font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace!important;}',
+    '.ah-card::before,.ah-card::after{display:none!important;}',
     '@media (hover:hover){',
-    '.ah-card:hover{transform:translateY(-1px)!important;',
-    'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 30%,var(--dsw-alias-border-l1,#e2e5ea))!important;',
-    'box-shadow:0 14px 30px -16px rgba(15,23,42,.28),0 3px 8px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.5)!important;',
+    '.ah-card:hover{transform:translate(-1px,-1px)!important;',
+    'border-color:var(--color-blue-500,#3b82f6)!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 28%,transparent)!important;',
     'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}',
     'body[data-ds-dark-theme] .ah-card:hover{',
-    'border-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 38%,var(--dsw-alias-border-l1,#33333a))!important;',
-    'box-shadow:0 14px 30px -16px rgba(0,0,0,.7),0 3px 8px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)!important;}',
+    'border-color:var(--color-blue-500,#4b8ef8)!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#4b8ef8) 38%,transparent)!important;}',
     '}',
-    '.ah-card:active{transform:translateY(0) scale(.997)!important;}',
+    '.ah-card:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 24%,transparent)!important;}',
 
-    /* 运行中卡片：去掉三色跑马灯与厚重外框，改一条克制的蓝色描边 + 极淡光晕 */
-    '.ah-card--running,body[data-ds-dark-theme] .ah-card--running{border:none!important;background-color:transparent!important;box-shadow:none!important;}',
+    /* 运行中卡片：透明内部让 RunningFrame 里的 Dither/ASCII 小鲸鱼背景透出来；像素硬框由 RunningFrame 提供 */
+    '.ah-card--running,body[data-ds-dark-theme] .ah-card--running{',
+    'border:none!important;background-color:transparent!important;box-shadow:none!important;}',
+    '.ah-card--running:hover,body[data-ds-dark-theme] .ah-card--running:hover{transform:none!important;box-shadow:none!important;}',
+    '.ah-card--running:active{transform:translate(1px,1px)!important;}',
     '.ah-card--running::before{display:none!important;}',
 
-    /* 标题：字重 500（用户要求减轻），等宽数字交给 meta */
-    '.ah-card-title{font-weight:500!important;}',
+    /* RunningFrame 像素活跃框 + 4 颗角点像素块 */
+    '.ah-run-frame{position:relative;margin:0 0 var(--ah-card-gap,12px);padding:0;box-sizing:border-box;overflow:hidden;',
+    'border:2px solid var(--color-blue-500,#3b82f6);border-radius:0;isolation:isolate;',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 4%,var(--dsw-alias-bg-base,#fff));',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 32%,transparent);',
+    'transition:transform 90ms steps(2,end),box-shadow 90ms steps(2,end);}',
+    'body[data-ds-dark-theme] .ah-run-frame{',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 8%,var(--dsw-alias-bg-base,#1c1c1e));',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#4b8ef8) 42%,transparent);}',
+    '@media (hover:hover){.ah-run-frame:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 34%,transparent);}}',
+    '.ah-run-px{position:absolute;width:4px;height:4px;background-color:var(--color-blue-500,#3b82f6);pointer-events:none;z-index:3;animation:ah-pixel-blink 1.2s steps(2,end) infinite;}',
+    '.ah-run-px--tl{top:0;left:0;}.ah-run-px--tr{top:0;right:0;animation-delay:.3s;}.ah-run-px--br{bottom:0;right:0;animation-delay:.6s;}.ah-run-px--bl{bottom:0;left:0;animation-delay:.9s;}',
+    '@keyframes ah-pixel-blink{0%,49%{opacity:1}50%,100%{opacity:.32}}',
 
-    /* 工作区书签 rail：去掉淡底与左色条，保留发丝分隔 */
-    '.ah-ws-tag{background:transparent!important;border-left:none!important;}',
+    /* ---------- 活跃框内 DeepSeek 小鲸鱼背景（Dither / ASCII，三层 GPU transform 解耦零冲突） ---------- */
+    '.ah-whale-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}',
+    '.ah-whale-lane{position:absolute;left:0;right:0;top:50%;height:26px;margin-top:-13px;',
+    'will-change:transform;animation:ah-whale-track 14s linear infinite;}',
+    '.ah-whale-bg[data-whale-mode="ascii"] .ah-whale-lane{height:72px;margin-top:-36px;animation-name:ah-whale-track-ascii;}',
+    '.ah-whale-dir{position:absolute;left:0;top:0;width:max-content;height:100%;transform-origin:center center;',
+    'will-change:transform;animation:ah-whale-dir 14s steps(1,end) infinite;}',
+    '.ah-whale-bob{position:relative;display:flex;align-items:center;justify-content:center;',
+    'color:var(--color-blue-500,#3b82f6);image-rendering:pixelated;transform-origin:center center;',
+    'will-change:transform;animation:ah-whale-bob 2.2s ease-in-out infinite;}',
+    '.ah-whale-bob svg{display:block;shape-rendering:crispEdges;}',
+    '.ah-whale-frame-a,.ah-whale-frame-b{display:block;}',
+    '.ah-whale-frame-b{position:absolute;left:0;top:0;opacity:0;animation:ah-whale-tail-b .72s steps(1,end) infinite;}',
+    '.ah-whale-frame-a{animation:ah-whale-tail-a .72s steps(1,end) infinite;}',
+    '.ah-whale-ascii{margin:0;padding:0;font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;',
+    'font-size:6px;line-height:5.5px;letter-spacing:.2px;white-space:pre;color:currentColor;user-select:none;}',
+    /* 0→47% 向右游（出右缘），47→50% 屏外转身，50→97% 向左游（出左缘），97→100% 屏外转身 */
+    '@keyframes ah-whale-track{0%{transform:translate3d(-52px,0,0)}47%{transform:translate3d(calc(100% + 8px),0,0)}50%{transform:translate3d(calc(100% + 8px),0,0)}97%{transform:translate3d(-52px,0,0)}100%{transform:translate3d(-52px,0,0)}}',
+    '@keyframes ah-whale-track-ascii{0%{transform:translate3d(-104px,0,0)}47%{transform:translate3d(calc(100% + 12px),0,0)}50%{transform:translate3d(calc(100% + 12px),0,0)}97%{transform:translate3d(-104px,0,0)}100%{transform:translate3d(-104px,0,0)}}',
+    /* WHALE_FRAMES 原图面朝左：向右游 scaleX(-1) 头朝右；向左游 scaleX(1) 头朝左 */
+    '@keyframes ah-whale-dir{0%,48.4%{transform:scaleX(-1)}48.5%,98.4%{transform:scaleX(1)}98.5%,100%{transform:scaleX(-1)}}',
+    '@keyframes ah-whale-bob{0%,100%{transform:translate3d(0,-3px,0) rotate(-2deg)}50%{transform:translate3d(0,3px,0) rotate(2deg)}}',
+    '@keyframes ah-whale-tail-a{0%,49%{opacity:1}50%,100%{opacity:0}}',
+    '@keyframes ah-whale-tail-b{0%,49%{opacity:0}50%,100%{opacity:1}}',
 
-    /* ---------- 热度条：连续管道水流，去掉任何档位透明度削减；整条可见 ---------- */
-    '.ah-meter-fill{opacity:1!important;filter:none!important;}',
-    '.ah-water-head::after{display:none!important;}', /* 去掉末端散开的圈圈 */
+    /* 标题与左侧工作区 rail */
+    '.ah-card-title{font-weight:600!important;}',
+    /* 热度档位分层（方案 A）：景深硬影 + 边框密度褪色 + 标题字重分层，纯 CSS 驱动、无额外动画 */
+    '.ah-card[data-heat-level="5"]{',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 68%,var(--dsw-alias-border-l1,#d0d5dd))!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 22%,transparent)!important;}',
+    'body[data-ds-dark-theme] .ah-card[data-heat-level="5"]{',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 72%,var(--dsw-alias-border-l1,#3a3a42))!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#4b8ef8) 32%,transparent)!important;}',
+    '.ah-card[data-heat-level="4"]{',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 45%,var(--dsw-alias-border-l1,#d0d5dd))!important;',
+    'box-shadow:3px 3px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 14%,transparent)!important;}',
+    'body[data-ds-dark-theme] .ah-card[data-heat-level="4"]{',
+    'border-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 48%,var(--dsw-alias-border-l1,#3a3a42))!important;',
+    'box-shadow:3px 3px 0 color-mix(in srgb,var(--color-blue-500,#4b8ef8) 22%,transparent)!important;}',
+    '.ah-card[data-heat-level="3"] .ah-card-title{font-weight:500!important;}',
+    '.ah-card[data-heat-level="2"]{',
+    'border:2px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 10%)!important;',
+    'box-shadow:1px 1px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 6%,transparent)!important;}',
+    'body[data-ds-dark-theme] .ah-card[data-heat-level="2"]{',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 14%)!important;',
+    'box-shadow:1px 1px 0 rgba(0,0,0,.32)!important;}',
+    '.ah-card[data-heat-level="1"],.ah-card[data-heat-level="0"]{',
+    'border:2px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 76%,transparent)!important;',
+    'box-shadow:none!important;}',
+    'body[data-ds-dark-theme] .ah-card[data-heat-level="1"],body[data-ds-dark-theme] .ah-card[data-heat-level="0"]{',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 78%,transparent)!important;',
+    'box-shadow:none!important;}',
+    '.ah-card[data-heat-level="2"] .ah-card-title,.ah-card[data-heat-level="1"] .ah-card-title,.ah-card[data-heat-level="0"] .ah-card-title{',
+    'font-weight:400!important;color:var(--ah-ink-soft,var(--dsw-alias-label-secondary,#545557))!important;}',
+    /* 热度档位悬停/按下/运行中保持高优先级覆盖（2px 恒宽，悬停零抖动） */
+    '@media (hover:hover){',
+    '.ah-card[data-heat-level]:hover{border-style:solid!important;border-width:2px!important;transform:translate(-1px,-1px)!important;',
+    'border-color:var(--color-blue-500,#3b82f6)!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 28%,transparent)!important;}',
+    'body[data-ds-dark-theme] .ah-card[data-heat-level]:hover{',
+    'border-color:var(--color-blue-500,#4b8ef8)!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--color-blue-500,#4b8ef8) 38%,transparent)!important;}',
+    '.ah-card[data-heat-level]:hover .ah-card-title{color:var(--ah-ink,var(--dsw-alias-label-primary,#16181d))!important;}',
+    '}',
+    '.ah-card[data-heat-level]:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 24%,transparent)!important;}',
+    'body[data-ds-dark-theme] .ah-card[data-heat-level]:active{box-shadow:1px 1px 0 color-mix(in srgb,var(--color-blue-500,#4b8ef8) 32%,transparent)!important;}',
+    '.ah-card--running,.ah-card--running[data-heat-level],body[data-ds-dark-theme] .ah-card--running[data-heat-level]{',
+    'border:none!important;background-color:transparent!important;box-shadow:none!important;}',
+    '.ah-card--running[data-heat-level]:hover,body[data-ds-dark-theme] .ah-card--running[data-heat-level]:hover{',
+    'border:none!important;transform:none!important;box-shadow:none!important;}',
+    '.ah-card--running[data-heat-level]:active,body[data-ds-dark-theme] .ah-card--running[data-heat-level]:active{',
+    'border:none!important;transform:translate(1px,1px)!important;box-shadow:none!important;}',
+    '.ah-ws-tag{background:transparent!important;border-left:none!important;border-right:1.5px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 88%,transparent)!important;}',
+    '.ah-ws-tag--empty .ah-ws-tag-inner,.ah-ws-tag--empty .ah-ws-tag-text{color:var(--dsw-alias-label-tertiary,#6b7079)!important;}',
+    '.ah-ws-tag--empty .ah-ws-tag-inner svg{opacity:.95!important;}',
+    'body[data-ds-dark-theme] .ah-ws-tag--empty .ah-ws-tag-inner,body[data-ds-dark-theme] .ah-ws-tag--empty .ah-ws-tag-text{color:var(--dsw-alias-label-tertiary,#9a9da6)!important;}',
 
-    /* ---------- 状态点/标签：颜色走状态令牌即可，进行中用紧凑缺口圆弧转圈 ---------- */
+    /* ---------- 热度条：离散像素方块格（修复 display:block，否则 <span> 忽略 width 导致百分比条消失） ---------- */
+    '.ah-meter-track{display:block!important;position:relative!important;box-sizing:border-box!important;border-radius:0!important;',
+    'border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#cbd5e1) 96%,var(--dsw-alias-label-tertiary,#6b7079) 22%)!important;',
+    'background:color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 30%,transparent)!important;box-shadow:none!important;padding:1px!important;}',
+    '.ah-meter-track::before{display:none!important;}',
+    '.ah-meter-fill{display:block!important;position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;height:100%!important;min-width:6px!important;box-sizing:border-box!important;',
+    'border-radius:0!important;opacity:1!important;filter:none!important;box-shadow:none!important;animation:none!important;transition:width 160ms steps(4,end)!important;',
+    'background-color:transparent!important;',
+    'background-image:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 8px)!important;background-size:auto!important;}',
+    '.ah-meter-fill::before,.ah-meter-fill::after,.ah-water-head,.ah-water-head::after{display:none!important;animation:none!important;}',
+    '.ah-meter-fill[data-level="5"]{animation:ah-pixel-pulse 1.6s steps(2,end) infinite!important;}',
+    '@keyframes ah-pixel-pulse{0%,49%{opacity:1}50%,100%{opacity:.78}}',
+    '.ah-mini-track,.ah-mini-fill{border-radius:0!important;}',
+
+    /* ---------- 状态点 / 状态胶囊：像素方点 + 硬边徽章（固定贴标题行 D-010） ---------- */
     '.ah-status-tag{font-weight:600!important;}',
-    '.ah-status-dot[data-state="ongoing"]{border-top-color:transparent!important;animation:ah-orbit .85s linear infinite;}',
+    '.ah-status-pill{border-radius:0!important;border-width:1.5px!important;padding:1px 6px!important;',
+    'box-shadow:2px 2px 0 color-mix(in srgb,currentColor 20%,transparent)!important;',
+    'font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace!important;}',
+    '.ah-status-dot{border-radius:0!important;corner-shape:round!important;}',
+    '.ah-status-dot[data-state="ongoing"]{border-top-color:transparent!important;animation:ah-orbit .9s steps(8,end) infinite!important;}',
+    '.ah-current-badge{border-radius:0!important;border:1.5px solid color-mix(in srgb,var(--color-blue-500,#3b82f6) 55%,transparent)!important;}',
 
-    /* ---------- 顶部工具栏：一套玻璃控件表面，选中只叠蓝 ---------- */
-    '.ah-seg,.ah-count,.ah-tab{',
-    'background-color:color-mix(in srgb,var(--dsw-specific-menu,rgba(127,127,127,.10)) 60%,var(--dsw-alias-bg-base,#fff))!important;',
-    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 78%,transparent)!important;',
-    'border-radius:8px!important;',
-    'box-shadow:inset 0 1px 0 rgba(255,255,255,.22)!important;',
+    /* ---------- 顶部工具栏：一套像素按键表面 ---------- */
+    '.ah-seg,.ah-count,.ah-tab,.ah-settings-btn{',
+    'background-color:var(--dsw-alias-bg-base,#fff)!important;',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 14%)!important;',
+    'border-radius:0!important;corner-shape:round!important;',
+    'box-shadow:2px 2px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 10%,transparent)!important;',
+    'transition:transform 80ms steps(2,end),box-shadow 80ms steps(2,end),border-color 80ms steps(2,end),background-color 80ms steps(2,end)!important;',
     '}',
-    '.ah-tab{border-radius:999px!important;}',
+    'body[data-ds-dark-theme] .ah-seg,body[data-ds-dark-theme] .ah-count,body[data-ds-dark-theme] .ah-tab,body[data-ds-dark-theme] .ah-settings-btn{',
+    'background-color:var(--dsw-alias-bg-base,#1c1c1e)!important;',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 18%)!important;',
+    'box-shadow:2px 2px 0 rgba(0,0,0,.5)!important;',
+    '}',
+    '.ah-seg:active,.ah-count:active,.ah-tab:active,.ah-settings-btn:active{transform:translate(1px,1px)!important;box-shadow:1px 1px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 10%,transparent)!important;}',
+    '.ah-tab::after{display:none!important;}',
     '.ah-seg[data-active="true"],.ah-count[data-active="true"],.ah-tab[data-active="true"]{',
-    'color:var(--color-blue-500,#3b82f6)!important;font-weight:600!important;',
-    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 12%,transparent)!important;',
-    'border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 42%,transparent)!important;',
+    'color:var(--color-blue-500,#3b82f6)!important;font-weight:700!important;',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 14%,var(--dsw-alias-bg-base,#fff))!important;',
+    'border-color:var(--color-blue-500,#3b82f6)!important;',
+    'box-shadow:inset 2px 2px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 16%,transparent)!important;',
+    '}',
+    'body[data-ds-dark-theme] .ah-seg[data-active="true"],body[data-ds-dark-theme] .ah-count[data-active="true"],body[data-ds-dark-theme] .ah-tab[data-active="true"]{',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 20%,var(--dsw-alias-bg-base,#1c1c1e))!important;',
+    'border-color:var(--color-blue-500,#4b8ef8)!important;',
     '}',
 
-    /* ---------- 浮层 / 菜单 / 对话框 / toast：轻玻璃 ---------- */
+    /* ---------- 浮层 / 菜单 / 对话框 / toast：像素硬框 + 硬投影 ---------- */
+    '.ah-popover{--dsw-alias-label-primary:#16181d!important;--dsw-alias-label-secondary:#545557!important;--dsw-alias-label-tertiary:#6b7079!important;color:#16181d!important;}',
     '.ah-popover,.ah-menu,.ah-dialog,.ah-toast{',
-    'background-color:color-mix(in srgb,var(--dsw-specific-menu,rgba(127,127,127,.12)) 88%,var(--dsw-alias-bg-base,#fff))!important;',
-    'border:.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 80%,transparent)!important;',
-    'box-shadow:0 12px 32px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.20)!important;',
+    'background-color:#fff!important;',
+    'border:2px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 18%)!important;',
+    'border-radius:0!important;corner-shape:round!important;',
+    'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;',
+    'box-shadow:4px 4px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 16%,transparent)!important;',
     '}',
+    /* 会话悬浮窗（宿主 HoverCard）：按运行时标记 [data-ah-hovercard] + 兼容选择器强制白底深字（覆盖宿主写死的 #2C2C2E 与未知 CSS Module hash） */
+    '[data-ah-hovercard-bg="1"],[data-ah-hovercard="1"],[class*="_card_"]:has(.ah-hover-content),[class*="HoverCard"]:has(.ah-hover-content),[class*="hoverCard"]:has(.ah-hover-content),[class*="hovercard"]:has(.ah-hover-content),[role="tooltip"]:has(.ah-hover-content){',
+    '--dsw-alias-hovercard-bg:#fff!important;',
+    '--dsw-alias-hovercard-label-primary:#16181d!important;',
+    '--dsw-alias-hovercard-label-secondary:#545557!important;',
+    '--dsw-alias-hovercard-label-tertiary:#6b7079!important;',
+    '--dsw-alias-label-primary:#16181d!important;',
+    '--dsw-alias-label-secondary:#545557!important;',
+    '--dsw-alias-label-tertiary:#6b7079!important;',
+    '--dsw-hovercard-bg:#fff!important;',
+    'background:#fff!important;background-color:#fff!important;background-image:none!important;color:#16181d!important;',
+    '}',
+    '[data-ah-hovercard="1"],[class*="_card_"]:has(.ah-hover-content),[class*="HoverCard"]:has(.ah-hover-content),[class*="hoverCard"]:has(.ah-hover-content),[class*="hovercard"]:has(.ah-hover-content),[role="tooltip"]:has(.ah-hover-content){',
+    'border:2px solid #d0d5dd!important;border-radius:0!important;box-shadow:4px 4px 0 rgba(15,23,42,.18)!important;',
+    '}',
+    '[data-ah-hovercard="1"]::before,[data-ah-hovercard-bg="1"]::before{background:#fff!important;background-color:#fff!important;}',
+    '[data-ah-hover-ink="primary"]{color:#16181d!important;}',
+    '[data-ah-hover-ink="secondary"]{color:#545557!important;}',
+    '[class*="_card_"]:has(.ah-hover-content) [class*="_hoverTitle"]{color:#16181d!important;}',
+    '[class*="_card_"]:has(.ah-hover-content) [class*="_hoverPath"],[class*="_card_"]:has(.ah-hover-content) [class*="_hoverTime"],[class*="_card_"]:has(.ah-hover-content) [class*="_hoverStatus"]{color:#545557!important;}',
+    'body[data-ds-dark-theme] .ah-menu,body[data-ds-dark-theme] .ah-dialog,body[data-ds-dark-theme] .ah-toast{',
+    'background-color:var(--dsw-alias-bg-base,#1c1c1e)!important;',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 22%)!important;',
+    'box-shadow:4px 4px 0 rgba(0,0,0,.6)!important;',
+    '}',
+    '.ah-menu-item,.ah-dialog-input,.ah-dialog-button{border-radius:0!important;corner-shape:round!important;}',
+    '.ah-list-inner{animation:ah-fade-in 120ms steps(3,end) both!important;}',
 
-    /* ---------- 减少动态 ---------- */
+    /* ---------- 看板模式（像素风工作区列 + 顶部索引条 + 翻列按钮 + 隐藏底部滑块） ---------- */
+    '.ah-board-wrap{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;}',
+    '.ah-board-stage{position:relative;min-width:0;}',
+    '.ah-board-nav{display:flex;align-items:center;gap:8px;min-width:0;}',
+    '.ah-board-nav-chips{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;padding:2px 2px 3px;',
+    'scrollbar-width:none;-ms-overflow-style:none;}',
+    '.ah-board-nav-chips::-webkit-scrollbar{display:none;width:0;height:0;}',
+    '.ah-board-nav-chip{flex:none;display:inline-flex;align-items:center;gap:5px;max-width:190px;padding:3px 8px;cursor:pointer;font:inherit;font-size:.76em;line-height:18px;font-weight:500;',
+    'color:var(--dsw-alias-label-secondary,#545557);background-color:var(--dsw-alias-bg-base,#fff);',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 14%);border-radius:0;',
+    'box-shadow:2px 2px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 9%,transparent);',
+    'transition:transform 80ms steps(2,end),box-shadow 80ms steps(2,end),border-color 80ms steps(2,end),background-color 80ms steps(2,end);}',
+    'body[data-ds-dark-theme] .ah-board-nav-chip{background-color:var(--dsw-alias-bg-base,#1c1c1e);border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 18%);box-shadow:2px 2px 0 rgba(0,0,0,.48);}',
+    '@media (hover:hover){.ah-board-nav-chip:hover{border-color:var(--color-blue-500,#3b82f6);color:var(--dsw-alias-label-primary,#16181d);}}',
+    '.ah-board-nav-chip[data-active="true"]{color:var(--color-blue-500,#3b82f6);font-weight:700;border-color:var(--color-blue-500,#3b82f6);',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 12%,var(--dsw-alias-bg-base,#fff));',
+    'box-shadow:inset 2px 2px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 14%,transparent);}',
+    'body[data-ds-dark-theme] .ah-board-nav-chip[data-active="true"]{background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 18%,var(--dsw-alias-bg-base,#1c1c1e));border-color:var(--color-blue-500,#4b8ef8);}',
+    '.ah-board-nav-chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 9%,transparent);}',
+    '.ah-board-nav-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}',
+    '.ah-board-nav-chip-cnt{flex:none;font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-size:.9em;opacity:.75;}',
+    '.ah-board-nav-arrows{flex:none;display:inline-flex;align-items:center;gap:4px;}',
+    '.ah-board-nav-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;padding:0;cursor:pointer;font:inherit;',
+    'color:var(--dsw-alias-label-primary,#16181d);background-color:var(--dsw-alias-bg-base,#fff);',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 16%);border-radius:0;',
+    'box-shadow:2px 2px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 10%,transparent);',
+    'transition:transform 80ms steps(2,end),box-shadow 80ms steps(2,end),border-color 80ms steps(2,end);}',
+    'body[data-ds-dark-theme] .ah-board-nav-btn{background-color:var(--dsw-alias-bg-base,#1c1c1e);border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 18%);box-shadow:2px 2px 0 rgba(0,0,0,.48);}',
+    '.ah-board-nav-btn svg{display:block;shape-rendering:crispEdges;}',
+    '@media (hover:hover){.ah-board-nav-btn:not(:disabled):hover{border-color:var(--color-blue-500,#3b82f6);color:var(--color-blue-500,#3b82f6);}}',
+    '.ah-board-nav-btn:not(:disabled):active{transform:translate(1px,1px);box-shadow:1px 1px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 10%,transparent);}',
+    '.ah-board-nav-btn:disabled{opacity:.35;cursor:default;box-shadow:none;}',
+    '.ah-board-fade{position:absolute;top:0;bottom:0;width:28px;pointer-events:none;z-index:2;}',
+    '.ah-board-fade--left{left:0;background:linear-gradient(to right,var(--dsw-alias-bg-base,#fff),transparent);}',
+    '.ah-board-fade--right{right:0;background:linear-gradient(to left,var(--dsw-alias-bg-base,#fff),transparent);}',
+    'body[data-ds-dark-theme] .ah-board-fade--left{background:linear-gradient(to right,var(--dsw-alias-bg-base,#1c1c1e),transparent);}',
+    'body[data-ds-dark-theme] .ah-board-fade--right{background:linear-gradient(to left,var(--dsw-alias-bg-base,#1c1c1e),transparent);}',
+    '.ah-board{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:visible;padding:0 2px 6px;min-height:0;cursor:grab;',
+    'scrollbar-width:none;-ms-overflow-style:none;}',
+    '.ah-board::-webkit-scrollbar{display:none;width:0;height:0;}',
+    '.ah-board[data-dragging="true"]{cursor:grabbing;user-select:none;}',
+    '.ah-board-col[data-flash="true"]{animation:ah-col-flash 360ms steps(2,end) 1;}',
+    '@keyframes ah-col-flash{0%,49%{border-color:var(--color-blue-500,#3b82f6);box-shadow:3px 3px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 35%,transparent);}100%{}}',
+    '.ah-board-col{flex:0 0 clamp(280px,26vw,320px);min-width:280px;max-width:320px;display:flex;flex-direction:column;gap:10px;',
+    'padding:10px;border-radius:0;box-sizing:border-box;',
+    'border:2px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 94%,var(--dsw-alias-label-tertiary,#6b7079) 16%);',
+    'background-color:color-mix(in srgb,var(--dsw-specific-menu,rgba(127,127,127,.06)) 30%,var(--dsw-alias-bg-base,#fff));',
+    'box-shadow:3px 3px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 9%,transparent);}',
+    'body[data-ds-dark-theme] .ah-board-col{',
+    'border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,var(--dsw-alias-label-tertiary,#9a9da6) 18%);',
+    'background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#1c1c1e) 88%,rgba(255,255,255,.04));',
+    'box-shadow:3px 3px 0 rgba(0,0,0,.48);}',
+    '.ah-board-col-head{display:flex;flex-direction:column;gap:4px;width:100%;padding:2px 4px 8px;margin:0;border:none;border-bottom:2px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 88%,transparent);',
+    'background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:0;box-sizing:border-box;',
+    'transition:background-color 80ms steps(2,end);}',
+    '.ah-board-col-head[data-openable="false"]{cursor:default;}',
+    '@media (hover:hover){.ah-board-col-head[data-openable="true"]:hover{background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 8%,transparent);}}',
+    '.ah-board-col-head:focus-visible{outline:2px solid var(--color-blue-500,#3b82f6);outline-offset:1px;}',
+    '.ah-board-col-title{display:flex;align-items:center;gap:6px;width:100%;min-width:0;font-size:.88em;font-weight:700;line-height:20px;color:var(--dsw-alias-label-primary,#16181d);}',
+    '.ah-board-col-title > svg{flex:none;color:var(--dsw-alias-label-tertiary,#6b7079);shape-rendering:crispEdges;}',
+    '.ah-board-col-count{flex:none;font-size:.78em;font-weight:600;line-height:17px;padding:0 5px;border-radius:0;',
+    'border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 92%,transparent);',
+    'color:var(--dsw-alias-label-secondary,#545557);background-color:var(--dsw-alias-bg-base,#fff);}',
+    'body[data-ds-dark-theme] .ah-board-col-count{background-color:var(--dsw-alias-bg-base,#1c1c1e);border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,transparent);}',
+    '.ah-board-col-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;font-size:.76em;line-height:16px;color:var(--dsw-alias-label-tertiary,#6b7079);font-variant-numeric:tabular-nums;}',
+    '.ah-board-heat-dot{display:inline-block;width:6px;height:6px;border-radius:0;flex:none;corner-shape:round;}',
+    '.ah-board-col-list{display:block;min-width:0;}',
+    '.ah-board-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;padding:12px;text-align:left;box-sizing:border-box;}',
+    '.ah-board-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:2px;min-width:0;}',
+
+    /* ---------- 像素仪表条 + 热力图 + 搜索/状态快筛/排序 + 批量栏 + 分段头 + 预警标 ---------- */
+    '.ah-stats-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 18px;font-size:.76em;',
+    'border-bottom:1px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 88%,transparent);',
+    'color:var(--dsw-alias-label-secondary,#545557);font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;font-variant-numeric:tabular-nums;}',
+    '.ah-stat-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}',
+    '.ah-stat-val{font-weight:700;color:var(--dsw-alias-label-primary,#16181d);}',
+    '.ah-stat-val--blue{color:var(--color-blue-500,#3b82f6);}',
+    '.ah-stat-val--warn{color:var(--dsw-alias-state-warn-primary,#d97706);}',
+    '.ah-heatmap-box{padding:8px 18px 10px;border-bottom:1px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 88%,transparent);',
+    'background-color:color-mix(in srgb,var(--dsw-specific-menu,rgba(127,127,127,.04)) 24%,var(--dsw-alias-bg-base,#fff));}',
+    'body[data-ds-dark-theme] .ah-heatmap-box{background-color:color-mix(in srgb,var(--dsw-alias-bg-base,#1c1c1e) 92%,rgba(255,255,255,.04));}',
+    '.ah-hm-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.74em;color:var(--dsw-alias-label-secondary,#545557);}',
+    '.ah-hm-grid{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}',
+    '.ah-hm-cell{width:14px;height:14px;padding:0;margin:0;border-radius:0;cursor:pointer;box-sizing:border-box;',
+    'border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 75%,transparent);',
+    'background-color:color-mix(in srgb,var(--dsw-alias-border-l1,#e2e5ea) 32%,transparent);}',
+    '.ah-hm-cell[data-i="1"]{background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 24%,var(--dsw-alias-bg-base,#fff));border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 34%,transparent);}',
+    '.ah-hm-cell[data-i="2"]{background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 46%,var(--dsw-alias-bg-base,#fff));border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 56%,transparent);}',
+    '.ah-hm-cell[data-i="3"]{background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 72%,var(--dsw-alias-bg-base,#fff));border-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 80%,transparent);}',
+    '.ah-hm-cell[data-i="4"]{background-color:var(--color-blue-500,#3b82f6);border-color:var(--color-blue-500,#3b82f6);}',
+    '.ah-hm-cell[data-active="true"]{outline:2px solid var(--dsw-alias-label-primary,#16181d);outline-offset:1px;}',
+    '.ah-util-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 18px 8px;',
+    'border-bottom:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 75%,transparent);}',
+    '.ah-search-wrap{position:relative;display:inline-flex;align-items:center;flex:1 1 200px;min-width:150px;max-width:340px;}',
+    '.ah-search-input{width:100%;height:26px;padding:0 24px 0 8px;box-sizing:border-box;font-size:.78em;font-family:inherit;',
+    'color:var(--dsw-alias-label-primary,#16181d);background-color:var(--dsw-alias-bg-base,#fff);',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,var(--dsw-alias-label-tertiary,#6b7079) 14%);border-radius:0;outline:none;}',
+    'body[data-ds-dark-theme] .ah-search-input{color:var(--dsw-alias-label-primary,#f5f5f7);background-color:var(--dsw-alias-bg-base,#1c1c1e);border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 96%,transparent);}',
+    '.ah-search-input:focus{border-color:var(--color-blue-500,#3b82f6);box-shadow:2px 2px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 22%,transparent);}',
+    '.ah-search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--dsw-alias-label-tertiary,#6b7079);cursor:pointer;font-size:13px;line-height:1;padding:2px 4px;}',
+    '.ah-mini-btn{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:.75em;font-family:inherit;cursor:pointer;border-radius:0;white-space:nowrap;',
+    'color:var(--dsw-alias-label-secondary,#545557);background-color:var(--dsw-alias-bg-base,#fff);',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 92%,transparent);box-shadow:1px 1px 0 color-mix(in srgb,var(--dsw-alias-label-primary,#0f172a) 8%,transparent);}',
+    'body[data-ds-dark-theme] .ah-mini-btn{color:var(--dsw-alias-label-secondary,#c7c9cf);background-color:var(--dsw-alias-bg-base,#1c1c1e);border-color:color-mix(in srgb,var(--dsw-alias-border-l1,#3a3a42) 92%,transparent);}',
+    '.ah-mini-btn[data-active="true"]{color:var(--color-blue-500,#3b82f6);font-weight:700;border-color:var(--color-blue-500,#3b82f6);background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 12%,var(--dsw-alias-bg-base,#fff));}',
+    'body[data-ds-dark-theme] .ah-mini-btn[data-active="true"]{color:var(--color-blue-500,#4b8ef8);border-color:var(--color-blue-500,#4b8ef8);background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 18%,var(--dsw-alias-bg-base,#1c1c1e));}',
+    '.ah-mini-btn:disabled{opacity:.45;cursor:default;}',
+    '.ah-batch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 18px;font-size:.76em;',
+    'border-bottom:1.5px dashed color-mix(in srgb,var(--color-blue-500,#3b82f6) 45%,transparent);',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 6%,var(--dsw-alias-bg-base,#fff));}',
+    'body[data-ds-dark-theme] .ah-batch{background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 12%,var(--dsw-alias-bg-base,#1c1c1e));}',
+    '.ah-select-box{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex:none;box-sizing:border-box;border-radius:0;font-size:10px;line-height:1;font-weight:700;',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-label-tertiary,#6b7079) 75%,transparent);background:transparent;color:#fff;}',
+    '.ah-select-box[data-checked="true"]{border-color:var(--color-blue-500,#3b82f6);background-color:var(--color-blue-500,#3b82f6);}',
+    '.ah-card--selected,.ah-card--selected[data-heat-level]{border:2px solid var(--color-blue-500,#3b82f6)!important;background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 6%,var(--dsw-alias-bg-base,#fff))!important;}',
+    'body[data-ds-dark-theme] .ah-card--selected,body[data-ds-dark-theme] .ah-card--selected[data-heat-level]{background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 12%,var(--dsw-alias-bg-base,#1c1c1e))!important;}',
+    '.ah-card--kbd-focus{outline:2px solid var(--color-blue-500,#3b82f6)!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--color-blue-500,#3b82f6) 55%,transparent),4px 4px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 28%,transparent)!important;}',
+    '.ah-card--running.ah-card--kbd-focus{outline:2px solid var(--color-blue-500,#3b82f6)!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 2px var(--color-blue-500,#3b82f6)!important;}',
+    /* 自定义 / 预设主题 Token 覆写（显式非 system 时接管背景/卡片/边框/文字/阴影/圆角） */
+    '.ah-shell[data-ah-theme-custom="1"]{background-color:var(--ah-tok-bg)!important;color:var(--ah-tok-text)!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-card,.ah-shell[data-ah-theme-custom="1"] .ah-card--glass-light,.ah-shell[data-ah-theme-custom="1"] .ah-card--glass-dark{',
+    'background-color:var(--ah-tok-surface)!important;border-color:var(--ah-tok-border)!important;border-radius:var(--ah-card-radius,0px)!important;',
+    '--ah-ink:var(--ah-tok-text)!important;--ah-ink-soft:var(--ah-tok-text-muted)!important;--ah-ink-faint:var(--ah-tok-text-muted)!important;',
+    'box-shadow:3px 3px 0 color-mix(in srgb,var(--ah-tok-shadow,#0f172a) 22%,transparent)!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-card[data-heat-level="5"]{border-color:color-mix(in srgb,var(--ah-tok-accent) 72%,var(--ah-tok-border))!important;box-shadow:4px 4px 0 color-mix(in srgb,var(--ah-tok-accent) 30%,transparent)!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-card[data-heat-level="4"]{border-color:color-mix(in srgb,var(--ah-tok-accent) 48%,var(--ah-tok-border))!important;box-shadow:3px 3px 0 color-mix(in srgb,var(--ah-tok-accent) 20%,transparent)!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-card[data-heat-level="1"],.ah-shell[data-ah-theme-custom="1"] .ah-card[data-heat-level="0"]{box-shadow:none!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-card--running,.ah-shell[data-ah-theme-custom="1"] .ah-card--running[data-heat-level]{background-color:transparent!important;border:none!important;box-shadow:none!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-run-frame{background-color:color-mix(in srgb,var(--ah-tok-accent) 8%,var(--ah-tok-surface))!important;border-color:var(--ah-tok-accent)!important;border-radius:var(--ah-card-radius,0px)!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-seg,.ah-shell[data-ah-theme-custom="1"] .ah-count,.ah-shell[data-ah-theme-custom="1"] .ah-tab,.ah-shell[data-ah-theme-custom="1"] .ah-settings-btn,.ah-shell[data-ah-theme-custom="1"] .ah-mini-btn,.ah-shell[data-ah-theme-custom="1"] .ah-search-input,.ah-shell[data-ah-theme-custom="1"] .ah-board-col{',
+    'background-color:var(--ah-tok-surface)!important;border-color:var(--ah-tok-border)!important;color:var(--ah-tok-text)!important;border-radius:var(--ah-card-radius,0px)!important;}',
+    '.ah-shell[data-ah-theme-custom="1"] .ah-seg[data-active="true"],.ah-shell[data-ah-theme-custom="1"] .ah-count[data-active="true"],.ah-shell[data-ah-theme-custom="1"] .ah-tab[data-active="true"],.ah-shell[data-ah-theme-custom="1"] .ah-mini-btn[data-active="true"]{',
+    'border-color:var(--ah-tok-accent)!important;color:var(--ah-tok-accent)!important;background-color:color-mix(in srgb,var(--ah-tok-accent) 16%,var(--ah-tok-surface))!important;}',
+    '.ah-theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;}',
+    '.ah-theme-swatch{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:.76em;cursor:pointer;border-radius:0;font-family:inherit;text-align:left;',
+    'border:1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,transparent);background:var(--dsw-alias-bg-base,#fff);color:var(--dsw-alias-label-primary,#16181d);}',
+    '.ah-theme-swatch[data-active="true"]{border-color:var(--color-blue-500,#3b82f6);font-weight:700;box-shadow:2px 2px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 24%,transparent);}',
+    '.ah-theme-dot{width:12px;height:12px;flex:none;border:1px solid rgba(0,0,0,.22);box-sizing:border-box;}',
+    '.ah-section-head{display:flex;align-items:center;gap:8px;margin:4px 0 8px;font-size:.73em;font-weight:600;color:var(--dsw-alias-label-tertiary,#6b7079);font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;}',
+    '.ah-section-head::after{content:"";flex:1 1 auto;border-bottom:1.5px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 88%,transparent);}',
+    '.ah-noise-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;margin:0 0 var(--ah-card-gap,12px);font-size:.78em;',
+    'border:1.5px dashed color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 90%,transparent);color:var(--dsw-alias-label-tertiary,#6b7079);background-color:transparent;}',
+    '.ah-board-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 10px;font-size:.75em;color:var(--dsw-alias-label-secondary,#545557);}',
+    '.ah-ctx-alert{display:inline-flex;align-items:center;padding:0 5px;font-size:.72em;font-weight:700;line-height:17px;border-radius:0;flex:none;',
+    'font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;',
+    'border:1.5px solid var(--dsw-alias-state-warn-primary,#d97706);color:var(--dsw-alias-state-warn-primary,#d97706);background-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#d97706) 12%,transparent);}',
+    '.ah-ctx-alert[data-danger="true"]{border-color:var(--dsw-alias-state-error-primary,#dc2626);color:var(--dsw-alias-state-error-primary,#dc2626);background-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#dc2626) 12%,transparent);}',
+    '.ah-cost-chip{display:inline-flex;align-items:center;font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;color:var(--dsw-alias-label-secondary,#545557);font-weight:600;white-space:nowrap;}',
+    '.ah-kbd-hint{padding:2px 18px 8px;font-size:.7em;color:var(--dsw-alias-label-tertiary,#6b7079);font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;}',
+
+    /* ---------- 连续性动画样式（共享胶囊 / 菜单滑块 / 抽屉 / 键盘游标 / 对话框内容） ---------- */
+    '.ah-seg-group,.ah-count-group,.ah-filter-scroll{position:relative;}',
+    '.ah-active-pill{position:absolute;left:0;top:0;pointer-events:none;z-index:0;box-sizing:border-box;border-radius:var(--ah-card-radius,0px);',
+    'border:1.5px solid var(--color-blue-500,#3b82f6);',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 14%,var(--dsw-alias-bg-base,#fff));',
+    'box-shadow:inset 2px 2px 0 color-mix(in srgb,var(--color-blue-500,#3b82f6) 14%,transparent);',
+    'transform-origin:top left;will-change:transform;}',
+    'body[data-ds-dark-theme] .ah-active-pill{border-color:var(--color-blue-500,#4b8ef8);background-color:color-mix(in srgb,var(--color-blue-500,#4b8ef8) 20%,var(--dsw-alias-bg-base,#1c1c1e));}',
+    '.ah-seg-group .ah-seg,.ah-count-group .ah-count,.ah-filter-scroll .ah-tab{position:relative;z-index:1;}',
+    '.ah-seg-group[data-has-pill="1"] .ah-seg[data-active="true"],.ah-count-group[data-has-pill="1"] .ah-count[data-active="true"],.ah-filter-scroll[data-has-pill="1"] .ah-tab[data-active="true"]{background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;}',
+    '.ah-menu{position:relative;}',
+    '.ah-menu-hover-pill{position:absolute;left:4px;right:4px;top:0;border-radius:0;pointer-events:none;z-index:0;',
+    'background-color:color-mix(in srgb,var(--color-blue-500,#3b82f6) 12%,transparent);',
+    'border:1px solid color-mix(in srgb,var(--color-blue-500,#3b82f6) 36%,transparent);',
+    'transform-origin:top left;will-change:transform;}',
+    '.ah-menu-item{position:relative;z-index:1;animation:ah-menu-item-in 180ms cubic-bezier(.32,.72,0,1) both;animation-delay:calc(65ms + var(--ah-mi,0) * 25ms);}',
+    '.ah-menu-item[data-active="true"]{background-color:transparent!important;}',
+    '@keyframes ah-menu-item-in{from{opacity:0;transform:translate3d(0,3px,0)}to{opacity:1;transform:translate3d(0,0,0)}}',
+    '.ah-drawer-in{transform-origin:top center;animation:ah-drawer-enter 240ms cubic-bezier(.32,.72,0,1) both;}',
+    '@keyframes ah-drawer-enter{from{opacity:0;transform:translate3d(0,-8px,0) scaleY(.94)}to{opacity:1;transform:translate3d(0,0,0) scaleY(1)}}',
+    '.ah-hm-cell{animation:ah-hm-in 180ms cubic-bezier(.32,.72,0,1) both;animation-delay:calc(40ms + var(--ah-hi,0) * 20ms);}',
+    '@keyframes ah-hm-in{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}',
+    '.ah-popover{transform-origin:top left;animation:ah-pop-enter 180ms cubic-bezier(.32,.72,0,1) both!important;}',
+    '@keyframes ah-pop-enter{from{opacity:0;transform:translate3d(0,-4px,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}',
+    '.ah-toast{animation:ah-toast-smooth 200ms cubic-bezier(.32,.72,0,1) both!important;}',
+    '@keyframes ah-toast-smooth{from{opacity:0;transform:translate(-50%,10px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}',
+    '.ah-kbd-cursor{position:absolute;left:0;top:0;pointer-events:none;z-index:8;box-sizing:border-box;border-radius:var(--ah-card-radius,0px);',
+    'border:2px solid var(--color-blue-500,#3b82f6);',
+    'box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-blue-500,#3b82f6) 45%,transparent),0 0 0 2px color-mix(in srgb,var(--color-blue-500,#3b82f6) 14%,transparent);',
+    'transform-origin:top left;will-change:transform;}',
+    '.ah-list[data-has-cursor="1"] .ah-card--kbd-focus{outline:none!important;}',
+    '.ah-dialog > *{animation:ah-dialog-content-in 210ms cubic-bezier(.32,.72,0,1) 60ms both;}',
+    '@keyframes ah-dialog-content-in{from{opacity:0}to{opacity:1}}',
+    '.ah-list-inner{animation:ah-fade-in 180ms cubic-bezier(.32,.72,0,1) both!important;}',
+
+    /* ---------- 减少动态（规范第 5 节：移除位移与缩放，保留约 150ms 纯透明度淡入淡出） ---------- */
     '@media (prefers-reduced-motion: reduce){',
-    '.ah-card,.ah-card:hover,.ah-meter-fill,.ah-meter-fill::before,.ah-water-head,.ah-status-dot[data-state="ongoing"]{animation:none!important;transition:none!important;transform:none!important;}',
+    '.ah-card,.ah-card:hover,.ah-run-frame,.ah-run-frame:hover,.ah-run-px,.ah-whale-lane,.ah-whale-dir,.ah-whale-bob,.ah-whale-frame-a,.ah-whale-frame-b,.ah-meter-fill,.ah-status-dot[data-state="ongoing"],.ah-active-pill,.ah-menu-hover-pill,.ah-kbd-cursor{animation:none!important;transform:none!important;}',
+    '.ah-list-inner,.ah-drawer-in,.ah-menu,.ah-menu-item,.ah-hm-cell,.ah-popover,.ah-dialog,.ah-dialog > *,.ah-toast,.ah-empty,.ah-shell{animation:ah-fade-in 150ms ease both!important;transition:opacity 150ms ease!important;transform:none!important;}',
+    '.ah-card,.ah-seg,.ah-count,.ah-tab,.ah-mini-btn,.ah-settings-btn,.ah-run-frame{transition:opacity 150ms ease,background-color 150ms ease,border-color 150ms ease!important;}',
+    '.ah-whale-lane{transform:translate3d(40%,0,0)!important;}',
+    '.ah-whale-frame-b{display:none!important;}',
     '}',
   ].join('');
 
@@ -1842,11 +2715,22 @@ function build(require) {
     return state;
   }
 
+  var persistSeenTimer = null;
   function persistSeen() {
     var store = seenStorage();
     try {
       if (store && seenState) store.setItem(SEEN_KEY, JSON.stringify(seenState));
     } catch (ignored) { /* 配额满/禁用：内存态继续工作 */ }
+  }
+
+  /** 延迟合并写入 localStorage：避免点击会话跳转时主线程被 JSON.stringify 与同步写盘阻塞。 */
+  function schedulePersistSeen() {
+    if (persistSeenTimer !== null) return;
+    if (typeof setTimeout !== 'function') { persistSeen(); return; }
+    persistSeenTimer = setTimeout(function () {
+      persistSeenTimer = null;
+      persistSeen();
+    }, 0);
   }
 
   /** 该会话最后一次被查看时的 updatedAt；从未记录返回 undefined。 */
@@ -1919,25 +2803,132 @@ function build(require) {
 
   function heatLevelOf(elapsedMs) {
     if (typeof elapsedMs !== 'number' || !isFinite(elapsedMs)) return 0;
-    for (var i = 0; i < LEVELS.length; i += 1) {
-      if (elapsedMs <= LEVELS[i].max) return LEVELS[i].level;
-    }
+    var th = HEAT_RUNTIME.thresholds;
+    if (elapsedMs <= th[0] * MINUTE) return 5;
+    if (elapsedMs <= th[1] * MINUTE) return 4;
+    if (elapsedMs <= th[2] * MINUTE) return 3;
+    if (elapsedMs <= th[3] * MINUTE) return 2;
+    if (elapsedMs <= th[4] * MINUTE) return 1;
     return 0;
   }
 
   /**
    * 连续热度比例 0..1：把"距今多久"映射成可部分填充的刻度。
-   * 分段线性，让每个档位内部也有可见差异（不再总是满格）。
+   * 跟着 HEAT_RUNTIME.thresholds 分段线性计算，支持自定义时间窗口。
    */
   function heatRatioOf(elapsedMs) {
     if (typeof elapsedMs !== 'number' || !isFinite(elapsedMs)) return 0;
     var age = Math.max(0, elapsedMs);
-    if (age <= 10 * MINUTE) return 0.92 + 0.08 * (1 - age / (10 * MINUTE));
-    if (age <= HOUR) return 0.72 + 0.2 * (1 - (age - 10 * MINUTE) / (HOUR - 10 * MINUTE));
-    if (age <= 6 * HOUR) return 0.5 + 0.22 * (1 - (age - HOUR) / (5 * HOUR));
-    if (age <= DAY) return 0.3 + 0.2 * (1 - (age - 6 * HOUR) / (18 * HOUR));
-    if (age <= 7 * DAY) return 0.08 + 0.22 * (1 - (age - DAY) / (6 * DAY));
+    var th = HEAT_RUNTIME.thresholds;
+    var t0 = Math.max(MINUTE, th[0] * MINUTE);
+    var t1 = Math.max(t0 + MINUTE, th[1] * MINUTE);
+    var t2 = Math.max(t1 + MINUTE, th[2] * MINUTE);
+    var t3 = Math.max(t2 + MINUTE, th[3] * MINUTE);
+    var t4 = Math.max(t3 + MINUTE, th[4] * MINUTE);
+    if (age <= t0) return 0.92 + 0.08 * (1 - age / t0);
+    if (age <= t1) return 0.72 + 0.2 * (1 - (age - t0) / (t1 - t0));
+    if (age <= t2) return 0.5 + 0.22 * (1 - (age - t1) / (t2 - t1));
+    if (age <= t3) return 0.3 + 0.2 * (1 - (age - t2) / (t3 - t2));
+    if (age <= t4) return 0.08 + 0.22 * (1 - (age - t3) / (t4 - t3));
     return 0;
+  }
+
+  /** 本地日期键 YYYY-MM-DD（热力图与按日筛选共用）。 */
+  function dayKeyOf(ts) {
+    if (typeof ts !== 'number' || !isFinite(ts)) return '';
+    var d = new Date(ts);
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return y + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  /** GitHub 风格像素活跃热力图分桶（近 days 天，返回按时间升序的格子数组）。 */
+  function buildActivityHeatmap(sessions, now, days) {
+    var count = typeof days === 'number' && days > 0 ? Math.min(60, Math.round(days)) : 14;
+    var list = Array.isArray(sessions) ? sessions : [];
+    var buckets = {};
+    for (var i = 0; i < list.length; i += 1) {
+      var s = list[i];
+      if (!s || typeof s.at !== 'number') continue;
+      var dk = dayKeyOf(s.at);
+      if (dk) buckets[dk] = (buckets[dk] || 0) + 1;
+    }
+    var cells = [];
+    var maxCount = 0;
+    var anchor = new Date(typeof now === 'number' && isFinite(now) ? now : Date.now());
+    anchor.setHours(12, 0, 0, 0);
+    for (var k = count - 1; k >= 0; k -= 1) {
+      var d = new Date(anchor.getTime() - k * DAY);
+      var key = dayKeyOf(d.getTime());
+      var c = buckets[key] || 0;
+      if (c > maxCount) maxCount = c;
+      cells.push({ key: key, label: key.slice(5), count: c, intensity: 0 });
+    }
+    if (maxCount > 0) {
+      for (var j = 0; j < cells.length; j += 1) {
+        var val = cells[j].count;
+        if (val <= 0) cells[j].intensity = 0;
+        else if (val >= maxCount) cells[j].intensity = 4;
+        else if (val / maxCount >= 0.66) cells[j].intensity = 3;
+        else if (val / maxCount >= 0.33) cells[j].intensity = 2;
+        else cells[j].intensity = 1;
+      }
+    }
+    return { cells: cells, maxCount: maxCount };
+  }
+
+  function isPendingState(state) {
+    return state === 'waiting-approval' || state === 'plan-review' || state === 'waiting-answer';
+  }
+  function isAttentionState(state) {
+    return isPendingState(state) || state === 'completed';
+  }
+  function matchesStateFilter(session, stateFilter) {
+    if (!stateFilter || stateFilter === 'all') return true;
+    var st = session ? session.primaryState : 'idle';
+    if (stateFilter === 'attention') return isAttentionState(st);
+    if (stateFilter === 'running') return st === 'ongoing';
+    if (stateFilter === 'pending') return isPendingState(st);
+    if (stateFilter === 'completed') return st === 'completed';
+    return true;
+  }
+  function sessionMatchesQuery(session, query) {
+    if (!query) return true;
+    var q = String(query).trim().toLowerCase();
+    if (!q) return true;
+    var title = String(session.title || '').toLowerCase();
+    var id = String(session.id || '').toLowerCase();
+    var prompt = String(session.prompt || '').toLowerCase();
+    var ws = session.workspace
+      ? String(session.workspace.title || basenameOf(session.workspace.path) || '').toLowerCase()
+      : String(tt('workspace.ungrouped')).toLowerCase();
+    return title.indexOf(q) !== -1 || id.indexOf(q) !== -1 || prompt.indexOf(q) !== -1 || ws.indexOf(q) !== -1;
+  }
+  function sortSessionsBy(list, sortBy) {
+    var out = list.slice();
+    if (!sortBy || sortBy === 'recent') return out;
+    out.sort(function (a, b) {
+      if (sortBy === 'tokens') {
+        var ta = a.tokenParts ? Number(a.tokenParts.total || 0) : Number(a.tokens || 0);
+        var tb = b.tokenParts ? Number(b.tokenParts.total || 0) : Number(b.tokens || 0);
+        if (tb !== ta) return tb - ta;
+      } else if (sortBy === 'context') {
+        var ca = typeof a.contextPct === 'number' ? a.contextPct : -1;
+        var cb = typeof b.contextPct === 'number' ? b.contextPct : -1;
+        if (cb !== ca) return cb - ca;
+      } else if (sortBy === 'turns') {
+        var ua = typeof a.turns === 'number' ? a.turns : -1;
+        var ub = typeof b.turns === 'number' ? b.turns : -1;
+        if (ub !== ua) return ub - ua;
+      } else if (sortBy === 'duration') {
+        var da = a.timing && typeof a.timing.wallMs === 'number' ? a.timing.wallMs : -1;
+        var db = b.timing && typeof b.timing.wallMs === 'number' ? b.timing.wallMs : -1;
+        if (db !== da) return db - da;
+      }
+      return compareByRecency(a, b);
+    });
+    return out;
   }
 
   function heatAlphaOf(level) {
@@ -2536,6 +3527,84 @@ function build(require) {
     };
   }
 
+  /** 按工作区分组构建看板列：支持列排序（最新/会话数/Tokens）、隐藏冷列、未分组置后。 */
+  function buildBoardColumns(sessions, opts) {
+    var options = opts && typeof opts === 'object' ? opts : {};
+    var colSort = options.sort === 'count' || options.sort === 'tokens' ? options.sort : 'recent';
+    var hideCold = options.hideCold === true;
+    var ungroupedLast = options.ungroupedLast === true;
+    var list = Array.isArray(sessions) ? sessions : [];
+    var byKey = {};
+    var cols = [];
+    for (var i = 0; i < list.length; i += 1) {
+      var session = list[i];
+      if (!session) continue;
+      var key = session.workspace ? String(session.workspace.workspaceId) : '\u0000ungrouped';
+      var col = byKey[key];
+      if (!col) {
+        col = {
+          key: key,
+          workspaceId: session.workspace ? session.workspace.workspaceId : undefined,
+          workspace: session.workspace || null,
+          label: session.workspace
+            ? (session.workspace.title || basenameOf(session.workspace.path) || String(session.workspace.workspaceId))
+            : tt('workspace.ungrouped'),
+          sessions: [],
+          count: 0,
+          tokens: 0,
+          running: false,
+          at: undefined,
+          level: 0,
+          ratio: 0,
+        };
+        byKey[key] = col;
+        cols.push(col);
+      }
+      col.sessions.push(session);
+      col.count += 1;
+      col.tokens += session.tokenParts ? Number(session.tokenParts.total || 0) : Number(session.tokens || 0);
+      if (session.primaryState === 'ongoing') col.running = true;
+      if (col.at === undefined || (session.at !== undefined && session.at > col.at)) {
+        col.at = session.at;
+        col.level = session.level;
+        col.ratio = session.ratio;
+      }
+    }
+    var filtered = [];
+    for (var c = 0; c < cols.length; c += 1) {
+      var item = cols[c];
+      if (item.running) {
+        item.level = 5;
+        item.ratio = Math.max(item.ratio, 0.92);
+      }
+      if (hideCold && !item.running && item.level <= 2) continue;
+      item.sessions.sort(function (x, y) {
+        var xo = x.primaryState === 'ongoing';
+        var yo = y.primaryState === 'ongoing';
+        if (xo !== yo) return xo ? -1 : 1;
+        if (y.level !== x.level) return y.level - x.level;
+        return compareByRecency(x, y);
+      });
+      filtered.push(item);
+    }
+    filtered.sort(function (x, y) {
+      if (ungroupedLast) {
+        var xu = x.key === '\u0000ungrouped';
+        var yu = y.key === '\u0000ungrouped';
+        if (xu !== yu) return xu ? 1 : -1;
+      }
+      if (colSort === 'count') {
+        if (y.count !== x.count) return y.count - x.count;
+      } else if (colSort === 'tokens') {
+        if (y.tokens !== x.tokens) return y.tokens - x.tokens;
+      }
+      if (x.running !== y.running) return x.running ? -1 : 1;
+      if (y.level !== x.level) return y.level - x.level;
+      return (y.at || 0) - (x.at || 0);
+    });
+    return filtered;
+  }
+
   /* ---------------- 标题前圆点（热度） ---------------- */
 
   /**
@@ -2711,19 +3780,15 @@ function build(require) {
     var showLabel = props && props.showLabel === true;
     var width = props && typeof props.width === 'number' ? props.width : 76;
     var height = props && typeof props.height === 'number' ? props.height : 10;
-    // 色深：颜色本身已按档位从灰过渡到蓝，透明度只做轻微衰减
+    // 像素风：离散方块格，不再做高斯辉光与透明度衰减
     var tone = heatToneOf(level);
-    var fillOpacity = 0.62 + ratio * 0.38;
+    var fillOpacity = 1;
     var fillStyle = {
-      width: Math.round(ratio * 100) + '%',
+      width: Math.max(8, Math.round(ratio * 100)) + '%',
       opacity: fillOpacity,
       color: tone,
-      backgroundColor: tone,
+      backgroundColor: 'transparent',
     };
-    // 高温档加同色辉光；管道水流、水头与涌浪由 CSS 负责
-    if (level >= 4) {
-      fillStyle.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.48), 0 0 12px color-mix(in srgb, ' + tone + ' 45%, transparent)';
-    }
     var track = React.createElement(
       'span',
       {
@@ -2735,10 +3800,9 @@ function build(require) {
       },
       React.createElement('span', {
         className: AH.meterFill,
+        'data-level': String(level),
         style: fillStyle,
-      },
-        React.createElement('span', { className: AH.waterHead }),
-      ),
+      }),
     );
 
     return React.createElement(
@@ -3535,9 +4599,9 @@ function build(require) {
       'data-state': state,
       'aria-hidden': 'true',
       style: {
-        display: 'inline-flex', width: d, height: d, flex: 'none', borderRadius: 999,
+        display: 'inline-flex', width: d, height: d, flex: 'none', borderRadius: 0,
         background: state === 'ongoing' ? 'transparent' : color,
-        border: state === 'ongoing' ? '1.6px solid ' + color : 'none',
+        border: state === 'ongoing' ? '1.8px solid ' + color : 'none',
         borderTopColor: state === 'ongoing' ? 'transparent' : undefined,
         boxSizing: 'border-box',
       },
@@ -3926,12 +4990,15 @@ function build(require) {
     var active = props && props.active;
     var counts = (props && props.counts) || {};
     var onPick = props && props.onPick;
+    var scrollerRef = React.useRef ? React.useRef(null) : { current: null };
+    var pill = useActivePill(scrollerRef, String(active || ''), 260);
     return React.createElement(
       'div',
       { className: AH.secondaryRow },
       React.createElement(
         'div',
-        { className: AH.filterScroll },
+        { ref: scrollerRef, className: AH.filterScroll, 'data-has-pill': pill.ready ? '1' : undefined },
+        React.createElement('span', { key: 'pill', ref: pill.pillRef, className: 'ah-active-pill', 'aria-hidden': 'true', style: { opacity: 0 } }),
         FILTERS.map(function (filter) {
           var picked = active === filter.id;
           var count = counts[filter.id] || 0;
@@ -3963,84 +5030,188 @@ function build(require) {
     );
   }
 
+  /* =========================================================================
+   * ===== 参数化 DeepSeek 小鲸鱼背景（Dither Bayer 4×4 / ASCII 字符） =====
+   * ========================================================================= */
+  var WHALE_FX = {
+    mode: 'dither',            // 'dither' | 'ascii' | 'off'
+    pixelSize: 2,              // 单个像素格尺寸（px）
+    density: 0.78,             // Bayer 抖动密度（0.25..1）
+    opacity: 0.22,             // 背景透明度（低对比不压文字）
+    asciiChars: ' .:-=+*#%@',  // ASCII 字符梯度
+  };
+  var WHALE_RUNTIME = { mode: WHALE_FX.mode, density: WHALE_FX.density, opacity: WHALE_FX.opacity };
+  var BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+  // 两帧 22×13 DeepSeek 小鲸鱼像素矩阵（面朝左；0 透明、1~4 灰度/抖动强度、5 眼睛留空）
+  var WHALE_FRAMES = [
+    [
+      '0000101000000000000000',
+      '0000010000000000000000',
+      '0000000000000000000000',
+      '0003344443000000000000',
+      '0034444444430000003300',
+      '0344444444443000034300',
+      '3344444444444300343000',
+      '3254444444444333430000',
+      '3223444444444444300000',
+      '0222334444444433000000',
+      '0012223334433330000000',
+      '0000112223300003430000',
+      '0000000000000000330000',
+    ],
+    [
+      '0000010000000000000000',
+      '0001000100000000000000',
+      '0000000000000000000000',
+      '0003344443000000000000',
+      '0034444444430000033000',
+      '0344444444443000343000',
+      '3344444444444303430000',
+      '3254444444444334300000',
+      '3223444444444444300000',
+      '0222334444444433000000',
+      '0012223334433333000000',
+      '0000112223300000343000',
+      '0000000000000000033000',
+    ],
+  ];
+  var whaleSvgCache = {};
+  var whaleAsciiCache = {};
+
+  function whaleFrameDitherRects(frameIdx, density) {
+    var d = Math.max(0.25, Math.min(1, typeof density === 'number' ? density : WHALE_FX.density));
+    var key = frameIdx + ':' + d.toFixed(2);
+    if (whaleSvgCache[key]) return whaleSvgCache[key];
+    var rows = WHALE_FRAMES[frameIdx] || WHALE_FRAMES[0];
+    var rects = [];
+    for (var y = 0; y < rows.length; y += 1) {
+      var row = rows[y];
+      for (var x = 0; x < row.length; x += 1) {
+        var ch = row.charAt(x);
+        var s = ch === '5' ? 5 : Number(ch);
+        if (!s || s === 5) continue;
+        var norm = s === 4 ? 1 : (s / 4) * d;
+        var threshold = (BAYER4[y & 3][x & 3] + 0.5) / 16;
+        if (s === 4 || norm > threshold) {
+          rects.push(React.createElement('rect', {
+            key: x + '-' + y,
+            x: x,
+            y: y,
+            width: 1,
+            height: 1,
+            fill: 'currentColor',
+            fillOpacity: s === 4 ? 1 : (s === 3 ? 0.9 : 0.72),
+          }));
+        }
+      }
+    }
+    whaleSvgCache[key] = rects;
+    return rects;
+  }
+
+  function whaleFrameAscii(frameIdx, density) {
+    var d = Math.max(0.25, Math.min(1, typeof density === 'number' ? density : WHALE_FX.density));
+    var key = frameIdx + ':' + d.toFixed(2);
+    if (whaleAsciiCache[key]) return whaleAsciiCache[key];
+    var rows = WHALE_FRAMES[frameIdx] || WHALE_FRAMES[0];
+    var chars = WHALE_FX.asciiChars;
+    var lines = [];
+    for (var y = 0; y < rows.length; y += 1) {
+      var row = rows[y];
+      var line = '';
+      for (var x = 0; x < row.length; x += 1) {
+        var ch = row.charAt(x);
+        var s = Number(ch);
+        if (!s) { line += ' '; continue; }
+        if (s === 5) { line += 'o'; continue; }
+        var idx = Math.min(chars.length - 1, Math.max(1, Math.round((s / 4) * d * (chars.length - 1))));
+        line += chars.charAt(idx);
+      }
+      lines.push(line);
+    }
+    var out = lines.join('\n');
+    whaleAsciiCache[key] = out;
+    return out;
+  }
+
+  function WhaleBgLayer(props) {
+    var mode = (props && props.mode) || WHALE_RUNTIME.mode || WHALE_FX.mode;
+    if (mode === 'off') return null;
+    var density = props && typeof props.density === 'number' ? props.density : WHALE_RUNTIME.density;
+    var opacity = props && typeof props.opacity === 'number' ? props.opacity : WHALE_RUNTIME.opacity;
+    var px = WHALE_FX.pixelSize;
+    var w = WHALE_FRAMES[0][0].length * px;
+    var h = WHALE_FRAMES[0].length * px;
+
+    var renderFrame = function (idx) {
+      if (mode === 'ascii') {
+        return React.createElement('pre', {
+          className: 'ah-whale-ascii',
+          'aria-hidden': 'true',
+        }, whaleFrameAscii(idx, density));
+      }
+      return React.createElement('svg', {
+        width: w,
+        height: h,
+        viewBox: '0 0 ' + WHALE_FRAMES[0][0].length + ' ' + WHALE_FRAMES[0].length,
+        shapeRendering: 'crispEdges',
+        'aria-hidden': 'true',
+      }, whaleFrameDitherRects(idx, density));
+    };
+
+    return React.createElement('div', {
+      key: 'whale-bg',
+      className: 'ah-whale-bg',
+      'data-whale-mode': mode,
+      'aria-hidden': 'true',
+      style: { opacity: Math.max(0.06, Math.min(0.6, opacity)) },
+    },
+      React.createElement('div', { className: 'ah-whale-lane' },
+        React.createElement('div', { className: 'ah-whale-dir' },
+          React.createElement('div', { className: 'ah-whale-bob' },
+            React.createElement('span', { className: 'ah-whale-frame-a' }, renderFrame(0)),
+            React.createElement('span', { className: 'ah-whale-frame-b' }, renderFrame(1)),
+          ),
+        ),
+      ),
+    );
+  }
+
   /**
-   * 运行中卡片的通用外框：环形 mask 让跑马灯只描 1.5px 边框，卡内是玻璃；外层同时发光。
-   * 会话卡片与工作区卡片共用这一份，保证两处的动效完全一致。
+   * 运行中卡片的像素风活跃外框：无模糊大旋转层、无 ResizeObserver；
+   * 内嵌参数化 DeepSeek 小鲸鱼背景（Dither / ASCII），纯 GPU transform 游动。
    */
   function RunningFrame(props) {
-    // 量卡片宽度：横跨时间 = 距离/固定速度，宽度变化时速度保持一致（半屏/全屏统一），并放慢
-    var frameRef = React.useRef ? React.useRef(null) : { current: null };
-    var widthState = React.useState(480);
-    var frameW = widthState[0];
-    var setFrameW = widthState[1];
-    React.useEffect(function () {
-      if (typeof ResizeObserver === 'undefined' || !frameRef.current) return undefined;
-      try {
-        var ro = new ResizeObserver(function (entries) {
-          for (var i = 0; i < entries.length; i += 1) {
-            var w = entries[i].contentRect && entries[i].contentRect.width;
-            if (w) setFrameW(w);
-          }
-        });
-        ro.observe(frameRef.current);
-        return function () { try { ro.disconnect(); } catch (e) { /* ignore */ } };
-      } catch (e) { return undefined; }
-    }, []);
-
-    // 设计系统 V2：鲸鱼点缀已移除（用户要求），运行中的「活着」感交给状态转圈与热度条水流。
-    var whaleNodes = [];
     return React.createElement(
       'div',
       {
-        ref: frameRef,
+        className: 'ah-run-frame',
+        'data-flip-id': props && props.flipId ? props.flipId : undefined,
         style: {
           position: 'relative',
           margin: '0 0 var(--ah-card-gap, 12px)',
-          padding: 1,
-          borderRadius: 'var(--ah-card-radius, 12px)',
+          borderRadius: 0,
           overflow: 'hidden',
-          // 设计系统 V2：克制的单色蓝描边 + 极淡光晕（不再三色跑马灯、不呼吸闪烁）
-          border: '1.5px solid color-mix(in srgb, var(--color-blue-500, #3b82f6) 55%, transparent)',
+          border: '2px solid color-mix(in srgb, var(--color-blue-500, #3b82f6) 86%, transparent)',
           boxSizing: 'border-box',
-          background: 'transparent',
-          boxShadow: '0 0 8px 0 color-mix(in srgb, var(--color-blue-500, #3b82f6) 22%, transparent)',
           isolation: 'isolate',
         },
       },
-      // 单色蓝光带：只在 1px 边框环上缓慢旋转，低对比、不抢注意力。
-      React.createElement('span', {
-        key: 'ring',
-        'aria-hidden': 'true',
-        style: {
-          position: 'absolute', inset: 0, borderRadius: 'inherit', padding: 1, boxSizing: 'border-box',
-          WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
-          WebkitMaskComposite: 'xor',
-          mask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
-          maskComposite: 'exclude',
-          overflow: 'hidden', pointerEvents: 'none', zIndex: 3,
-        },
-      },
-        React.createElement('span', {
-          style: {
-            position: 'absolute',
-            left: '50%',
-            top: '50%',
-            width: '220%',
-            height: '220%',
-            marginLeft: '-110%',
-            marginTop: '-110%',
-            background:
-              'conic-gradient(from 0deg,' +
-              ' transparent 0deg, transparent 250deg,' +
-              ' color-mix(in srgb, var(--color-blue-500, #3b82f6) 60%, transparent) 320deg,' +
-              ' transparent 360deg)',
-            filter: 'blur(1.5px)',
-            animation: 'ah-orbit 3.4s linear infinite',
-          },
-        }),
-      ),
+      React.createElement(WhaleBgLayer, {
+        mode: WHALE_RUNTIME.mode,
+        density: WHALE_RUNTIME.density,
+        opacity: WHALE_RUNTIME.opacity,
+      }),
+      React.createElement('span', { key: 'ptl', className: 'ah-run-px ah-run-px--tl', 'aria-hidden': 'true' }),
+      React.createElement('span', { key: 'ptr', className: 'ah-run-px ah-run-px--tr', 'aria-hidden': 'true' }),
+      React.createElement('span', { key: 'pbr', className: 'ah-run-px ah-run-px--br', 'aria-hidden': 'true' }),
+      React.createElement('span', { key: 'pbl', className: 'ah-run-px ah-run-px--bl', 'aria-hidden': 'true' }),
       props.children,
-      whaleNodes,
     );
   }
 
@@ -4939,6 +6110,9 @@ function build(require) {
     var active = activeState[0];
     var setActive = activeState[1];
     var surfaceRef = React.useRef ? React.useRef(null) : { current: null };
+    var hoverPillRef = React.useRef ? React.useRef(null) : { current: null };
+    var prevHoverRectRef = React.useRef ? React.useRef(null) : { current: null };
+    var useMenuIso = React.useLayoutEffect || React.useEffect;
     var itemRefs = React.useRef ? React.useRef([]) : { current: [] };
     var submenuState = React.useState(null);
     var submenu = submenuState[0];
@@ -5096,9 +6270,62 @@ function build(require) {
       }
     }, [open]);
 
+    var menuPosSafe = open && items.length > 0 ? menuPosition(props.x, props.y, MENU_WIDTH, menuHeightOf(items)) : { left: 0, top: 0 };
+    var originX = (typeof props.x === 'number' && menuPosSafe.left < props.x - 4) ? 'right' : 'left';
+    var originY = (typeof props.y === 'number' && menuPosSafe.top < props.y - 4) ? 'bottom' : 'top';
+    useMenuIso(function () {
+      if (!open || items.length === 0) return;
+      var surface = surfaceRef.current;
+      if (!surface || !ahCanAnimate(surface)) return;
+      if (ahPrefersReducedMotion()) {
+        try { surface.animate([{ opacity: 0 }, { opacity: 1 }], { duration: AH_REDUCED_FADE_MS, easing: 'ease-out' }); } catch (ignored) {}
+        return;
+      }
+      surface.style.transformOrigin = originY + ' ' + originX;
+      try {
+        surface.animate([
+          { opacity: 0, transform: 'scale(0.92)' },
+          { opacity: 1, offset: 0.45 },
+          { opacity: 1, transform: 'scale(1)' },
+        ], { duration: ahMotionDuration(220, false), easing: AH_EASE_CONTINUOUS });
+      } catch (ignored) {}
+    }, [open, menuPosSafe.left, menuPosSafe.top]);
+    useMenuIso(function () {
+      if (!open || items.length === 0) return;
+      var surface = surfaceRef.current;
+      var pill = hoverPillRef.current;
+      var el = itemRefs.current[active];
+      if (!surface || !pill || !el) {
+        if (pill) pill.style.opacity = '0';
+        return;
+      }
+      var next = ahRelRect(el, surface);
+      if (!next) return;
+      pill.style.opacity = '1';
+      pill.style.height = next.height + 'px';
+      pill.style.transform = 'translate3d(0,' + next.top.toFixed(1) + 'px,0)';
+      var prev = prevHoverRectRef.current;
+      if (prev && ahCanAnimate(pill) && !ahPrefersReducedMotion()) {
+        var dy = prev.top - next.top;
+        var sy = prev.height / next.height;
+        if (Math.abs(dy) >= 0.75 || Math.abs(sy - 1) >= 0.02) {
+          ahCancelAnim(pill);
+          try {
+            var anim = pill.animate([
+              { transform: 'translate3d(0,' + prev.top.toFixed(1) + 'px,0) scaleY(' + sy.toFixed(3) + ')' },
+              { transform: 'translate3d(0,' + next.top.toFixed(1) + 'px,0) scaleY(1)' },
+            ], { duration: ahMotionDuration(150, false), easing: AH_EASE_CONTINUOUS });
+            pill.__ahAnim = anim;
+            anim.onfinish = anim.oncancel = function () { if (pill.__ahAnim === anim) pill.__ahAnim = null; };
+          } catch (ignored) {}
+        }
+      }
+      prevHoverRectRef.current = next;
+    }, [open, active]);
+
     if (!open || items.length === 0) return null;
 
-    var pos = menuPosition(props.x, props.y, MENU_WIDTH, menuHeightOf(items));
+    var pos = menuPosSafe;
 
     function onKeyDown(event) {
       if (!event) return;
@@ -5159,7 +6386,9 @@ function build(require) {
       if (key === 'Tab' && props.onClose) props.onClose();
     }
 
-    var nodes = [];
+    var nodes = [
+      React.createElement('span', { key: 'hover-pill', ref: hoverPillRef, className: 'ah-menu-hover-pill', 'aria-hidden': 'true', style: { opacity: 0 } }),
+    ];
     for (var index = 0; index < items.length; index += 1) {
       var item = items[index];
       var hasSubmenu = Boolean(item.submenu && item.submenu.length);
@@ -5176,6 +6405,7 @@ function build(require) {
         type: 'button',
         role: 'menuitem',
         tabIndex: -1,
+        style: { '--ah-mi': Math.min(index, 12) },
         ref: function (position) {
           return function (element) { itemRefs.current[position] = element; };
         }(index),
@@ -5356,6 +6586,10 @@ function build(require) {
 
   function ConfirmArchive(props) {
     var rootRef = useDialogFocusTrap();
+    var useDlgIso = React.useLayoutEffect || React.useEffect;
+    useDlgIso(function () {
+      if (props && props.open && rootRef.current) ahAnimateFromAnchor(rootRef.current, props.anchorRect, ahMotionDuration(260, false));
+    }, [Boolean(props && props.open)]);
     if (!props || !props.open) return null;
     var pending = props.pending === true;
     var stop = props.stop === true;
@@ -5411,6 +6645,10 @@ function build(require) {
 
   function RenameDialog(props) {
     var rootRef = useDialogFocusTrap();
+    var useDlgIso = React.useLayoutEffect || React.useEffect;
+    useDlgIso(function () {
+      if (props && props.open && rootRef.current) ahAnimateFromAnchor(rootRef.current, props.anchorRect, ahMotionDuration(260, false));
+    }, [Boolean(props && props.open)]);
     if (!props || !props.open) return null;
     var pending = props.pending === true;
     var value = typeof props.value === 'string' ? props.value : '';
@@ -5466,29 +6704,52 @@ function build(require) {
     var jsonText = jsonState[0];
     var setJson = jsonState[1];
     var rootRef = useDialogFocusTrap();
+    var useDlgIso = React.useLayoutEffect || React.useEffect;
+    useDlgIso(function () {
+      if (props && props.open && rootRef.current) ahAnimateFromAnchor(rootRef.current, props.anchorRect, ahMotionDuration(260, false));
+    }, [Boolean(props && props.open)]);
     if (!props || !props.open) return null;
     var v = props.value || {};
     // 设置面板内含多行 textarea，Enter 不整体提交（避免误保存）：canConfirm 传 false，仅 Esc 关闭。
     var onKeyDown = useDialogKeys(props, false);
-    var alpha = v.scrimOpacity == null ? 0.45 : Number(v.scrimOpacity);
-    var blur = v.scrimBlur == null ? 10 : Number(v.scrimBlur);
-    var gap = v.cardGap == null ? 12 : Number(v.cardGap);
-    var radius = v.cardRadius == null ? 12 : Number(v.cardRadius);
-    var bgOpacity = v.bgOpacity == null ? 1 : Number(v.bgOpacity);
+    var themePreset = typeof v.themePreset === 'string' && (v.themePreset === 'custom' || findThemePreset(v.themePreset)) ? v.themePreset : 'system';
+    var themeTokens = normalizeThemeTokens(
+      themePreset === 'custom'
+        ? v.themeTokens
+        : ((findThemePreset(themePreset) && findThemePreset(themePreset).tokens) || v.themeTokens)
+    );
+    var whaleMode = v.whaleMode === 'ascii' || v.whaleMode === 'off' ? v.whaleMode : 'dither';
+    var whaleOpacity = v.whaleOpacity == null ? WHALE_FX.opacity : Number(v.whaleOpacity);
+    var whaleDensity = v.whaleDensity == null ? WHALE_FX.density : Number(v.whaleDensity);
+    var noisePatterns = typeof v.noisePatterns === 'string' ? v.noisePatterns : '';
+    var heatPreset = v.heatPreset === 'compact' || v.heatPreset === 'relaxed' || v.heatPreset === 'custom' ? v.heatPreset : 'default';
+    var heatThresholds = normalizeHeatThresholds(heatPreset === 'custom' ? v.heatThresholds : HEAT_PRESETS[heatPreset]);
+    var priceCfg = v.price && typeof v.price === 'object' ? Object.assign({}, PRICE_DEFAULTS, v.price) : Object.assign({}, PRICE_DEFAULTS);
     var set = function (patch) { if (props.onChange) props.onChange(Object.assign({}, v, patch)); };
+    var setToken = function (patch) { set({ themePreset: 'custom', themeTokens: Object.assign({}, themeTokens, patch) }); };
+    var setHeatTh = function (idx, raw) {
+      var next = heatThresholds.slice();
+      var n = Math.max(1, Math.round(Number(raw) || 1));
+      next[idx] = n;
+      set({ heatPreset: 'custom', heatThresholds: next });
+    };
+    var setPrice = function (patch) { set({ price: Object.assign({}, priceCfg, patch) }); };
     var rowStyle = { display: 'flex', alignItems: 'center', gap: 10, marginTop: 8, fontSize: '0.78em', color: 'var(--dsw-alias-label-secondary)' };
     var valStyle = { width: 46, textAlign: 'right' };
+    var numInputStyle = { width: 64, padding: '2px 6px', fontSize: '0.92em', fontFamily: 'ui-monospace, Menlo, Consolas, monospace', border: '1.5px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,transparent)', background: 'var(--dsw-alias-bg-base,#fff)', color: 'var(--dsw-alias-label-primary,#16181d)', borderRadius: 0 };
+    var colorInputStyle = { width: 32, height: 22, padding: 0, border: '1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#d0d5dd) 96%,transparent)', background: 'transparent', cursor: 'pointer', borderRadius: 0 };
     var doExport = function () {
       try {
         var out = {
-          bgEnabled: v.bgEnabled !== false,
-          bgEmbed: v.bgEmbed || '',
-          scrimColor: v.scrimColor || '#ffffff',
-          scrimOpacity: v.scrimOpacity == null ? 0.45 : Number(v.scrimOpacity),
-          scrimBlur: v.scrimBlur == null ? 10 : Number(v.scrimBlur),
-          cardGap: v.cardGap == null ? 12 : Number(v.cardGap),
-          cardRadius: v.cardRadius == null ? 12 : Number(v.cardRadius),
-          bgOpacity: v.bgOpacity == null ? 1 : Number(v.bgOpacity),
+          themePreset: themePreset,
+          themeTokens: themeTokens,
+          whaleMode: whaleMode,
+          whaleOpacity: whaleOpacity,
+          whaleDensity: whaleDensity,
+          noisePatterns: noisePatterns,
+          heatPreset: heatPreset,
+          heatThresholds: heatThresholds,
+          price: priceCfg,
         };
         var text = JSON.stringify(out, null, 2);
         setJson(text);
@@ -5508,60 +6769,144 @@ function build(require) {
       className: AH.dialog,
       ref: rootRef,
       onKeyDown: onKeyDown,
-      style: { width: 'min(480px, calc(100vw - 32px))', maxHeight: 'min(84vh, 720px)', overflowY: 'auto' },
+      style: { width: 'min(500px, calc(100vw - 32px))', maxHeight: 'min(84vh, 760px)', overflowY: 'auto' },
     }, [
       React.createElement('div', { key: 'title', className: AH.dialogTitle }, tt('settings.title')),
-      React.createElement('label', { key: 'enable-row', style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: '0.8em', cursor: 'pointer', color: 'var(--dsw-alias-label-secondary)' } }, [
-        React.createElement('input', { key: 'cb', type: 'checkbox', checked: v.bgEnabled !== false, onChange: function (e) { set({ bgEnabled: !!(e && e.target && e.target.checked) }); } }),
-        React.createElement('span', { key: 't' }, tt('settings.enableBg')),
-      ]),
-      React.createElement('div', { key: 'bg-label', className: AH.dialogText, style: { marginTop: 10 } }, tt('settings.bgEmbedLabel')),
-      React.createElement('textarea', {
-        key: 'bg',
-        className: AH.dialogInput,
-        value: v.bgEmbed || '',
-        spellCheck: false,
-        disabled: v.bgEnabled === false,
-        placeholder: tt('settings.bgEmbedPlaceholder'),
-        style: { minHeight: 96, fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '0.72em', lineHeight: '1.5', whiteSpace: 'pre', resize: 'vertical', opacity: v.bgEnabled === false ? 0.5 : 1 },
-        onChange: function (e) { set({ bgEmbed: e && e.target ? e.target.value : '' }); },
-      }),
-      React.createElement('div', { key: 'origin', className: AH.dialogText, style: { marginTop: 6, fontSize: '0.74em' } }, [
-        tt('settings.bgOrigin'),
-        React.createElement('a', {
-          key: 'a', href: 'https://www.kubai.design/pro-threads/', target: '_blank', rel: 'noreferrer',
-          style: { color: 'var(--color-blue-500, #3b82f6)', textDecoration: 'underline' },
-        }, 'https://www.kubai.design/pro-threads/'),
-      ]),
-      React.createElement('div', { key: 'mid-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.midLayer')),
-      React.createElement('div', { key: 'color-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, tt('settings.color')),
-        React.createElement('input', { key: 'color', type: 'color', value: v.scrimColor || '#ffffff', onChange: function (e) { set({ scrimColor: e && e.target ? e.target.value : '#ffffff' }); }, style: { width: 40, height: 26, border: 'none', background: 'transparent', cursor: 'pointer' } }),
-        React.createElement('span', { key: 'alpha-lab', style: { marginLeft: 8 } }, tt('settings.opacity')),
-        React.createElement('input', { key: 'alpha', type: 'range', min: 0, max: 100, value: Math.round(alpha * 100), onChange: function (e) { set({ scrimOpacity: (Number(e && e.target ? e.target.value : 45)) / 100 }); }, style: { flex: '1 1 auto' } }),
-        React.createElement('span', { key: 'alpha-val', style: valStyle }, Math.round(alpha * 100) + '%'),
-      ]),
-      React.createElement('div', { key: 'blur-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, tt('settings.blur')),
-        React.createElement('input', { key: 'blur', type: 'range', min: 0, max: 40, value: blur, onChange: function (e) { set({ scrimBlur: Number(e && e.target ? e.target.value : 10) }); }, style: { flex: '1 1 auto' } }),
-        React.createElement('span', { key: 'blur-val', style: valStyle }, blur + 'px'),
-      ]),
-      React.createElement('div', { key: 'ui-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.cardsList')),
+      React.createElement('div', { key: 'theme-label', className: AH.dialogText, style: { marginTop: 10 } }, tt('settings.themeTitle')),
+      React.createElement('div', { key: 'theme-grid', className: 'ah-theme-grid' },
+        THEME_PRESETS.map(function (tp) {
+          var swatchColor = tp.tokens ? tp.tokens.accent : 'var(--color-blue-500, #3b82f6)';
+          var swatchBg = tp.tokens ? tp.tokens.surface : 'var(--dsw-alias-bg-base, #fff)';
+          return React.createElement('button', {
+            key: tp.id, type: 'button', className: 'ah-theme-swatch',
+            'data-active': themePreset === tp.id ? 'true' : 'false',
+            onClick: function () {
+              set({
+                themePreset: tp.id,
+                themeTokens: tp.tokens ? Object.assign({}, tp.tokens) : normalizeThemeTokens(themeTokens),
+              });
+            },
+          },
+            React.createElement('span', { className: 'ah-theme-dot', style: { background: 'linear-gradient(135deg, ' + swatchBg + ' 50%, ' + swatchColor + ' 50%)' }, 'aria-hidden': 'true' }),
+            React.createElement('span', null, tt(tp.labelKey)),
+          );
+        }).concat([
+          React.createElement('button', {
+            key: 'custom', type: 'button', className: 'ah-theme-swatch',
+            'data-active': themePreset === 'custom' ? 'true' : 'false',
+            onClick: function () { set({ themePreset: 'custom', themeTokens: themeTokens }); },
+          },
+            React.createElement('span', { className: 'ah-theme-dot', style: { background: 'linear-gradient(135deg, ' + themeTokens.surface + ' 50%, ' + themeTokens.accent + ' 50%)' }, 'aria-hidden': 'true' }),
+            React.createElement('span', null, tt('settings.themeCustom')),
+          ),
+        ]),
+      ),
+      React.createElement('div', { key: 'tok-grid', style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px 14px', marginTop: 10, fontSize: '0.75em', color: 'var(--dsw-alias-label-secondary)' } },
+        [
+          ['tokBg', 'bg'], ['tokSurface', 'surface'], ['tokBorder', 'border'],
+          ['tokAccent', 'accent'], ['tokText', 'text'], ['tokTextMuted', 'textMuted'],
+          ['tokShadow', 'shadow'],
+        ].map(function (pair) {
+          var key = pair[1];
+          return React.createElement('label', { key: key, style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+            React.createElement('span', { key: 'l' }, tt('settings.' + pair[0])),
+            React.createElement('input', {
+              key: 'c', type: 'color', value: themeTokens[key], style: colorInputStyle,
+              onChange: function (e) { var patch = {}; patch[key] = e && e.target ? e.target.value : themeTokens[key]; setToken(patch); },
+            }),
+          ]);
+        }),
+      ),
       React.createElement('div', { key: 'gap-row', style: rowStyle }, [
         React.createElement('span', { key: 'lab' }, tt('settings.cardGap')),
-        React.createElement('input', { key: 'gap', type: 'range', min: 0, max: 32, value: gap, onChange: function (e) { set({ cardGap: Number(e && e.target ? e.target.value : 12) }); }, style: { flex: '1 1 auto' } }),
-        React.createElement('span', { key: 'gap-val', style: valStyle }, gap + 'px'),
+        React.createElement('input', { key: 'gap', type: 'range', min: 4, max: 28, value: themeTokens.cardGap, onChange: function (e) { setToken({ cardGap: Number(e && e.target ? e.target.value : 12) }); }, style: { flex: '1 1 auto' } }),
+        React.createElement('span', { key: 'gap-val', style: valStyle }, themeTokens.cardGap + 'px'),
       ]),
       React.createElement('div', { key: 'radius-row', style: rowStyle }, [
         React.createElement('span', { key: 'lab' }, tt('settings.cardRadius')),
-        React.createElement('input', { key: 'radius', type: 'range', min: 0, max: 24, value: radius, onChange: function (e) { set({ cardRadius: Number(e && e.target ? e.target.value : 12) }); }, style: { flex: '1 1 auto' } }),
-        React.createElement('span', { key: 'radius-val', style: valStyle }, radius + 'px'),
+        React.createElement('input', { key: 'radius', type: 'range', min: 0, max: 20, value: themeTokens.cardRadius, onChange: function (e) { setToken({ cardRadius: Number(e && e.target ? e.target.value : 0) }); }, style: { flex: '1 1 auto' } }),
+        React.createElement('span', { key: 'radius-val', style: valStyle }, themeTokens.cardRadius + 'px'),
       ]),
-      React.createElement('div', { key: 'bgop-row', style: rowStyle }, [
-        React.createElement('span', { key: 'lab' }, tt('settings.bgOpacity')),
-        React.createElement('input', { key: 'bgop', type: 'range', min: 0, max: 100, value: Math.round(bgOpacity * 100), onChange: function (e) { set({ bgOpacity: (Number(e && e.target ? e.target.value : 100)) / 100 }); }, style: { flex: '1 1 auto' } }),
-        React.createElement('span', { key: 'bgop-val', style: valStyle }, Math.round(bgOpacity * 100) + '%'),
+      React.createElement('div', { key: 'whale-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.whaleBg')),
+      React.createElement('div', { key: 'whale-mode-row', style: rowStyle }, [
+        React.createElement('button', { key: 'wd', type: 'button', className: AH.seg, 'data-active': whaleMode === 'dither' ? 'true' : 'false', style: { padding: '2px 8px', fontSize: '0.92em', cursor: 'pointer' }, onClick: function () { set({ whaleMode: 'dither' }); } }, tt('settings.whaleDither')),
+        React.createElement('button', { key: 'wa', type: 'button', className: AH.seg, 'data-active': whaleMode === 'ascii' ? 'true' : 'false', style: { padding: '2px 8px', fontSize: '0.92em', cursor: 'pointer' }, onClick: function () { set({ whaleMode: 'ascii' }); } }, tt('settings.whaleAscii')),
+        React.createElement('button', { key: 'wo', type: 'button', className: AH.seg, 'data-active': whaleMode === 'off' ? 'true' : 'false', style: { padding: '2px 8px', fontSize: '0.92em', cursor: 'pointer' }, onClick: function () { set({ whaleMode: 'off' }); } }, tt('settings.whaleOff')),
       ]),
+      React.createElement('div', { key: 'whale-op-row', style: rowStyle }, [
+        React.createElement('span', { key: 'lab' }, tt('settings.opacity')),
+        React.createElement('input', { key: 'wop', type: 'range', min: 6, max: 60, disabled: whaleMode === 'off', value: Math.round(whaleOpacity * 100), onChange: function (e) { set({ whaleOpacity: (Number(e && e.target ? e.target.value : 22)) / 100 }); }, style: { flex: '1 1 auto' } }),
+        React.createElement('span', { key: 'wop-val', style: valStyle }, Math.round(whaleOpacity * 100) + '%'),
+      ]),
+      React.createElement('div', { key: 'whale-dn-row', style: rowStyle }, [
+        React.createElement('span', { key: 'lab' }, tt('settings.whaleDensity')),
+        React.createElement('input', { key: 'wdn', type: 'range', min: 25, max: 100, disabled: whaleMode === 'off', value: Math.round(whaleDensity * 100), onChange: function (e) { set({ whaleDensity: (Number(e && e.target ? e.target.value : 78)) / 100 }); }, style: { flex: '1 1 auto' } }),
+        React.createElement('span', { key: 'wdn-val', style: valStyle }, Math.round(whaleDensity * 100) + '%'),
+      ]),
+      React.createElement('div', { key: 'noise-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.noiseTitle')),
+      React.createElement('div', { key: 'noise-row', style: { display: 'flex', gap: 6, marginTop: 6, alignItems: 'center' } }, [
+        React.createElement('input', {
+          key: 'noise-in', type: 'text', className: AH.dialogInput, value: noisePatterns,
+          placeholder: tt('settings.noisePlaceholder'),
+          style: { flex: '1 1 auto', minHeight: 28, fontSize: '0.74em', fontFamily: 'ui-monospace, Menlo, Consolas, monospace' },
+          onChange: function (e) { set({ noisePatterns: e && e.target ? e.target.value : '' }); },
+        }),
+        React.createElement('button', {
+          key: 'noise-pre', type: 'button', className: 'ah-mini-btn',
+          onClick: function () {
+            var list = parseNoisePatterns(noisePatterns);
+            if (list.indexOf(NOISE_PRESET_LODY.toLowerCase()) === -1) {
+              set({ noisePatterns: noisePatterns.trim() ? noisePatterns.trim() + ', ' + NOISE_PRESET_LODY : NOISE_PRESET_LODY });
+            }
+          },
+        }, tt('settings.noisePresetBtn')),
+      ]),
+      React.createElement('div', { key: 'heat-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.heatTitle')),
+      React.createElement('div', { key: 'heat-pre-row', style: rowStyle }, [
+        React.createElement('button', { key: 'hc', type: 'button', className: AH.seg, 'data-active': heatPreset === 'compact' ? 'true' : 'false', style: { padding: '2px 8px', fontSize: '0.92em', cursor: 'pointer' }, onClick: function () { set({ heatPreset: 'compact', heatThresholds: HEAT_PRESETS.compact.slice() }); } }, tt('settings.heatCompact')),
+        React.createElement('button', { key: 'hd', type: 'button', className: AH.seg, 'data-active': heatPreset === 'default' ? 'true' : 'false', style: { padding: '2px 8px', fontSize: '0.92em', cursor: 'pointer' }, onClick: function () { set({ heatPreset: 'default', heatThresholds: HEAT_PRESETS.default.slice() }); } }, tt('settings.heatDefault')),
+        React.createElement('button', { key: 'hr', type: 'button', className: AH.seg, 'data-active': heatPreset === 'relaxed' ? 'true' : 'false', style: { padding: '2px 8px', fontSize: '0.92em', cursor: 'pointer' }, onClick: function () { set({ heatPreset: 'relaxed', heatThresholds: HEAT_PRESETS.relaxed.slice() }); } }, tt('settings.heatRelaxed')),
+      ]),
+      React.createElement('div', { key: 'heat-grid', style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px 12px', marginTop: 8, fontSize: '0.75em', color: 'var(--dsw-alias-label-secondary)' } },
+        [['heatHot', 0], ['heatWarm', 1], ['heatActive', 2], ['heatRecent', 3], ['heatStale', 4]].map(function (pair) {
+          return React.createElement('label', { key: pair[0], style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+            React.createElement('span', { key: 'l' }, tt('settings.' + pair[0])),
+            React.createElement('input', {
+              key: 'i', type: 'number', min: 1, value: heatThresholds[pair[1]], style: numInputStyle,
+              onChange: function (e) { setHeatTh(pair[1], e && e.target ? e.target.value : heatThresholds[pair[1]]); },
+            }),
+          ]);
+        }),
+      ),
+      React.createElement('div', { key: 'price-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.priceTitle')),
+      React.createElement('label', { key: 'price-en-row', style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 6, fontSize: '0.78em', cursor: 'pointer', color: 'var(--dsw-alias-label-secondary)' } }, [
+        React.createElement('input', { key: 'cb', type: 'checkbox', checked: priceCfg.enabled === true, onChange: function (e) { setPrice({ enabled: !!(e && e.target && e.target.checked) }); } }),
+        React.createElement('span', { key: 't' }, tt('settings.priceEnable')),
+      ]),
+      priceCfg.enabled === true
+        ? React.createElement('div', { key: 'price-grid', style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px 12px', marginTop: 8, fontSize: '0.75em', color: 'var(--dsw-alias-label-secondary)' } }, [
+            React.createElement('label', { key: 'cur', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+              React.createElement('span', { key: 'l' }, tt('settings.priceCurrency')),
+              React.createElement('input', { key: 'i', type: 'text', value: priceCfg.currency, style: numInputStyle, onChange: function (e) { setPrice({ currency: e && e.target ? e.target.value : '$' }); } }),
+            ]),
+            React.createElement('label', { key: 'u', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+              React.createElement('span', { key: 'l' }, tt('settings.priceUncached')),
+              React.createElement('input', { key: 'i', type: 'number', min: 0, step: 0.01, value: priceCfg.uncachedIn, style: numInputStyle, onChange: function (e) { setPrice({ uncachedIn: Number(e && e.target ? e.target.value : 0) }); } }),
+            ]),
+            React.createElement('label', { key: 'cr', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+              React.createElement('span', { key: 'l' }, tt('settings.priceCacheRead')),
+              React.createElement('input', { key: 'i', type: 'number', min: 0, step: 0.01, value: priceCfg.cacheRead, style: numInputStyle, onChange: function (e) { setPrice({ cacheRead: Number(e && e.target ? e.target.value : 0) }); } }),
+            ]),
+            React.createElement('label', { key: 'cw', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+              React.createElement('span', { key: 'l' }, tt('settings.priceCacheWrite')),
+              React.createElement('input', { key: 'i', type: 'number', min: 0, step: 0.01, value: priceCfg.cacheWrite, style: numInputStyle, onChange: function (e) { setPrice({ cacheWrite: Number(e && e.target ? e.target.value : 0) }); } }),
+            ]),
+            React.createElement('label', { key: 'o', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 } }, [
+              React.createElement('span', { key: 'l' }, tt('settings.priceOutput')),
+              React.createElement('input', { key: 'i', type: 'number', min: 0, step: 0.01, value: priceCfg.output, style: numInputStyle, onChange: function (e) { setPrice({ output: Number(e && e.target ? e.target.value : 0) }); } }),
+            ]),
+          ])
+        : null,
       React.createElement('div', { key: 'json-label', className: AH.dialogText, style: { marginTop: 12 } }, tt('settings.jsonTitle')),
       React.createElement('textarea', {
         key: 'json',
@@ -5705,6 +7050,10 @@ function build(require) {
     if (session.timing && typeof session.timing.wallMs === 'number' && session.timing.wallMs > 0) {
       groupC.push(React.createElement(DurationChip, { key: 'dur', timing: session.timing }));
     }
+    var sessionCost = estimateCostOf(session.tokenParts);
+    if (sessionCost !== null && sessionCost > 0) {
+      groupC.push(React.createElement('span', { key: 'cost', className: 'ah-cost-chip' }, tt('panel.costLabel', { cost: formatCost(sessionCost) })));
+    }
     if (groupC.length) groups.push(groupC);
 
     // 组内用圆点分隔，组间用竖线 + 更大留白，让同类信息聚在一起
@@ -5740,23 +7089,10 @@ function build(require) {
     };
 
     var children = [
-      props && props.selectMode
-        ? React.createElement('span', {
-            key: 'sel',
-            'aria-hidden': 'true',
-            style: {
-              flex: 'none', width: 16, height: 16, marginTop: 2, borderRadius: 4,
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 11, lineHeight: '16px', color: '#fff',
-              background: props.selected ? 'var(--color-blue-500, #3b82f6)' : 'transparent',
-              border: '1px solid color-mix(in srgb, var(--color-blue-500, #3b82f6) 55%, transparent)',
-            },
-          }, props.selected ? '✓' : '')
-        : null,
       React.createElement('span', {
         key: 'ws',
         className: AH.wsTag + (workspaceName ? '' : ' ah-ws-tag--empty'),
-        title: workspaceName || undefined,
+        title: workspaceName || tt('workspace.ungroupedTitle'),
         style: { marginLeft: 8, justifyContent: 'center' },
       },
         workspaceName
@@ -5767,7 +7103,9 @@ function build(require) {
                 'aria-hidden': 'true', style: { flex: 'none', opacity: 0.6 },
               }, React.createElement('path', { d: 'M2 4.6c0-.8.6-1.4 1.4-1.4h2.7l1.3 1.6h4.2c.8 0 1.4.6 1.4 1.4v4.4c0 .8-.6 1.4-1.4 1.4H3.4C2.6 11.9 2 11.3 2 10.5z' })),
               React.createElement('span', { className: AH.wsTagText }, workspaceName))
-          : null,
+          : React.createElement('span', { key: 'inner', className: AH.wsTagInner },
+              React.createElement(UngroupedPixelIcon, { size: 16 }),
+              React.createElement('span', { className: AH.wsTagText }, tt('workspace.ungrouped'))),
       ),
       React.createElement(
         'span',
@@ -5776,8 +7114,23 @@ function build(require) {
           'span',
           { style: { display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 } },
           // 主状态胶囊：紧跟标题前，任何卡片宽度下都在视线起点
+          props.selectMode
+            ? React.createElement('span', {
+                key: 'chk',
+                className: 'ah-select-box',
+                'data-checked': props.selected ? 'true' : 'false',
+                'aria-hidden': 'true',
+              }, props.selected ? '✓' : '')
+            : null,
           statusStack(0, true),
           session.open ? React.createElement(CurrentBadge) : null,
+          typeof session.contextPct === 'number' && session.contextPct >= 80
+            ? React.createElement('span', {
+                key: 'ctxalert',
+                className: 'ah-ctx-alert',
+                'data-danger': session.contextPct >= 90 ? 'true' : 'false',
+              }, tt('panel.ctxAlert', { n: session.contextPct }))
+            : null,
           React.createElement('span', {
             className: 'ah-card-title',
             style: {
@@ -5885,10 +7238,15 @@ function build(require) {
       {
         type: 'button',
         ref: cardRef,
-        onClick: props && props.selectMode ? props.onToggleSelect : props.onClick,
+        onClick: props.onClick,
         // 用 aria-label 而不是 title：原生 tooltip 会在悬停时长胶囊时浮出来挡住耗时卡
         'aria-label': tt('card.openSessionTitle', { title: session.title || session.id }),
-        className: activeRunning ? AH.card + ' ' + AH.cardRunning : AH.card,
+        className: (activeRunning ? AH.card + ' ' + AH.cardRunning : AH.card)
+          + (props.selected ? ' ah-card--selected' : '')
+          + (props.kbdFocus ? ' ah-card--kbd-focus' : ''),
+        'data-heat-level': String(Math.max(0, Math.min(5, session.level || 0))),
+        'data-kbd-focus': props.kbdFocus ? 'true' : undefined,
+        'data-flip-id': activeRunning ? undefined : String(session.id),
         style: buttonStyle,
         // 右键与 Shift+F10 / 菜单键都能打开同一份菜单；右键菜单由 portal 渲染，不会被列表裁剪
         onContextMenu: props.onOpenMenu
@@ -5919,9 +7277,592 @@ function build(require) {
 
     // 非运行中：不引入额外 DOM；菜单关闭时 ContextMenu 自己返回 null
     var runElapsed = (typeof session.at === 'number' && typeof now === 'number') ? Math.max(0, now - session.at) : 0;
-    var frame = activeRunning ? React.createElement(RunningFrame, { elapsedMs: runElapsed }, cardButton) : cardButton;
+    var frame = activeRunning ? React.createElement(RunningFrame, { elapsedMs: runElapsed, flipId: String(session.id) }, cardButton) : cardButton;
     if (!menuNode) return frame;
     return React.createElement(React.Fragment, null, frame, menuNode);
+  }
+
+  /** 看板列内的紧凑会话卡：工作区已由列头承担，去掉 ah-ws-tag 左栏；状态胶囊仍固定贴标题行。 */
+  function BoardSessionCard(props) {
+    var session = props.session;
+    var now = props.now;
+    var enterDelay = (typeof props.index === 'number' ? Math.min(props.index, 8) : 0) * 20;
+
+    var groups = [];
+    var groupB = [];
+    if (typeof session.turns === 'number') {
+      groupB.push(React.createElement(MetaChip, { key: 'turns', icon: React.createElement(MetricIcon, { name: 'turns' }) }, tt('fact.turns', { n: session.turns })));
+    }
+    if (typeof session.steps === 'number') {
+      groupB.push(React.createElement(MetaChip, { key: 'steps', icon: React.createElement(MetricIcon, { name: 'steps' }) }, tt('fact.steps', { n: session.steps })));
+    }
+    if (session.tokenParts && typeof session.tokenParts.total === 'number') {
+      groupB.push(React.createElement(TokensChip, { key: 'tokens', parts: session.tokenParts }));
+    } else if (typeof session.tokens === 'number') {
+      groupB.push(React.createElement(MetaChip, { key: 'tokens', icon: React.createElement(MetricIcon, { name: 'tokens' }) }, tt('fact.tokens', { n: compactNumber(session.tokens) })));
+    }
+    if (groupB.length) groups.push(groupB);
+
+    var groupA = [];
+    if (session.cacheRate !== undefined && session.cacheRate !== '') {
+      var cachePct = Number(session.cacheRate);
+      groupA.push(React.createElement(MetaChip, { key: 'cache', icon: React.createElement(MetricIcon, { name: 'cache' }) },
+        tt('fact.cache', { n: session.cacheRate }),
+        React.createElement(MiniMeter, {
+          ratio: isFinite(cachePct) ? cachePct / 100 : 0,
+          color: HEAT_INK,
+        }),
+      ));
+    }
+    if (typeof session.contextPct === 'number') {
+      groupA.push(React.createElement(MetaChip, { key: 'ctx', icon: React.createElement(MetricIcon, { name: 'context' }) },
+        tt('fact.context', { n: session.contextPct }),
+        React.createElement(MiniMeter, {
+          ratio: session.contextPct / 100,
+          color: contextMeterColor(session.contextPct),
+        }),
+      ));
+    }
+    if (groupA.length) groups.push(groupA);
+
+    var groupC = [];
+    if (session.timing && typeof session.timing.wallMs === 'number' && session.timing.wallMs > 0) {
+      groupC.push(React.createElement(DurationChip, { key: 'dur', timing: session.timing }));
+    }
+    var sessionCost = estimateCostOf(session.tokenParts);
+    if (sessionCost !== null && sessionCost > 0) {
+      groupC.push(React.createElement('span', { key: 'cost', className: 'ah-cost-chip' }, tt('panel.costLabel', { cost: formatCost(sessionCost) })));
+    }
+    if (groupC.length) groups.push(groupC);
+
+    var metaRow = renderMetaGroups(groups);
+    var hasStatus = session.archived !== true && session.primaryState !== 'idle';
+    var statusNode = hasStatus
+      ? React.createElement('span', {
+          key: 'st',
+          style: { display: 'inline-flex', alignItems: 'center', gap: 6, flex: 'none', maxWidth: '100%', minWidth: 0 },
+        },
+          session.statusItems[0].key.indexOf('status.subagentsRunning') === 0
+            ? React.createElement(SubagentTag, { count: session.runningSubagentCount, compact: true, stacked: false })
+            : React.createElement(StatusTag, { items: session.statusItems, stacked: false, pill: true }),
+          session.statusItems.length > 1
+            ? React.createElement(SubagentTag, { count: session.runningSubagentCount, compact: true, stacked: false })
+            : null)
+      : null;
+
+    var activeRunning = session.primaryState === 'ongoing';
+    var buttonStyle = {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: 6,
+      width: '100%',
+      padding: '12px',
+      margin: activeRunning ? 0 : '0 0 var(--ah-card-gap, 12px)',
+      borderRadius: 'var(--ah-card-radius, 12px)',
+      cursor: 'pointer',
+      textAlign: 'left',
+      font: 'inherit',
+      color: 'inherit',
+      overflow: 'hidden',
+      position: 'relative',
+      zIndex: 1,
+      animationDelay: enterDelay + 'ms',
+    };
+    if (activeRunning) buttonStyle.border = 'none';
+
+    var cardButton = React.createElement(
+      'button',
+      {
+        type: 'button',
+        onClick: props.onClick,
+        'aria-label': tt('card.openSessionTitle', { title: session.title || session.id }),
+        className: (activeRunning
+          ? AH.card + ' ' + AH.cardRunning + ' ' + AH.boardCard
+          : AH.card + ' ' + AH.boardCard)
+          + (props.kbdFocus ? ' ah-card--kbd-focus' : ''),
+        'data-heat-level': String(Math.max(0, Math.min(5, session.level || 0))),
+        'data-kbd-focus': props.kbdFocus ? 'true' : undefined,
+        'data-flip-id': activeRunning ? undefined : String(session.id),
+        style: buttonStyle,
+        onContextMenu: props.onOpenMenu
+          ? function (event) { event.preventDefault(); props.onOpenMenu(event); }
+          : undefined,
+        onKeyDown: props.onOpenMenu
+          ? function (event) {
+              if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+                event.preventDefault();
+                props.onOpenMenu(event);
+              }
+            }
+          : undefined,
+      },
+      React.createElement('span', {
+        key: 'head',
+        style: { display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flexWrap: 'wrap' },
+      },
+        statusNode,
+        session.open ? React.createElement(CurrentBadge) : null,
+        typeof session.contextPct === 'number' && session.contextPct >= 80
+          ? React.createElement('span', {
+              key: 'ctxalert',
+              className: 'ah-ctx-alert',
+              'data-danger': session.contextPct >= 90 ? 'true' : 'false',
+            }, tt('panel.ctxAlert', { n: session.contextPct }))
+          : null,
+        React.createElement('span', {
+          className: 'ah-card-title',
+          style: {
+            color: 'var(--ah-ink, ' + UI.textPrimary + ')',
+            fontWeight: 500,
+            fontSize: '0.9em',
+            lineHeight: '19px',
+            flex: '1 1 auto',
+            minWidth: 0,
+            overflow: 'hidden',
+            display: '-webkit-box',
+            WebkitBoxOrient: 'vertical',
+            WebkitLineClamp: 2,
+            whiteSpace: 'normal',
+            overflowWrap: 'anywhere',
+          },
+        }, session.title || session.id),
+      ),
+      session.prompt
+        ? React.createElement('span', {
+            key: 'sub',
+            className: 'ah-card-sub',
+            style: {
+              color: 'var(--ah-ink-soft, ' + UI.textSecondary + ')',
+              fontSize: '0.76em',
+              lineHeight: '16px',
+              opacity: 0.78,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            },
+          }, session.prompt)
+        : null,
+      groups.length
+        ? React.createElement('span', {
+            key: 'meta',
+            className: 'ah-card-meta',
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+              color: 'var(--ah-ink-soft, ' + UI.textSecondary + ')',
+              fontSize: '0.76em',
+              lineHeight: '20px',
+              flexWrap: 'wrap',
+            },
+          }, metaRow)
+        : null,
+      React.createElement('span', { key: 'foot', className: AH.boardCardFoot },
+        React.createElement(HeatMeter, { level: session.level, ratio: session.ratio, showLabel: true, width: 92, height: 10 }),
+        React.createElement('span', {
+          className: 'ah-card-time',
+          style: {
+            flex: 'none',
+            fontSize: '0.78em',
+            lineHeight: '16px',
+            color: 'var(--ah-ink-faint, ' + UI.textTertiary + ')',
+            fontVariantNumeric: 'tabular-nums',
+            whiteSpace: 'nowrap',
+          },
+        }, relativeOf(session.at, now)),
+      ),
+    );
+
+    var menuNode = props.menuItems && props.menuItems.length
+      ? React.createElement(ContextMenu, {
+          open: props.menuOpen === true,
+          items: props.menuItems,
+          x: props.menuX,
+          y: props.menuY,
+          label: session.title || session.id,
+          onClose: props.onMenuClose,
+        })
+      : null;
+    var runElapsed = (typeof session.at === 'number' && typeof now === 'number') ? Math.max(0, now - session.at) : 0;
+    var frame = activeRunning ? React.createElement(RunningFrame, { elapsedMs: runElapsed, flipId: String(session.id) }, cardButton) : cardButton;
+    if (!menuNode) return frame;
+    return React.createElement(React.Fragment, null, frame, menuNode);
+  }
+
+  /** 看板模式的工作区列：列头展示工作区与最新热度，列内纵向展示按热度排好序的会话卡。 */
+  function BoardColumn(props) {
+    var col = props.column;
+    var now = props.now;
+    var openable = col.workspaceId !== undefined;
+    var tone = heatToneOf(col.level);
+    var headChildren = [
+      React.createElement('span', { key: 't', className: AH.boardColTitle, title: col.label },
+        openable
+          ? React.createElement('svg', {
+              viewBox: '0 0 16 16', width: 12, height: 12, fill: 'none',
+              stroke: 'currentColor', strokeWidth: 1.4, strokeLinejoin: 'round', strokeLinecap: 'round',
+              'aria-hidden': 'true',
+            }, React.createElement('path', { d: 'M2 4.6c0-.8.6-1.4 1.4-1.4h2.7l1.3 1.6h4.2c.8 0 1.4.6 1.4 1.4v4.4c0 .8-.6 1.4-1.4 1.4H3.4C2.6 11.9 2 11.3 2 10.5z' }))
+          : React.createElement(UngroupedPixelIcon, { size: 16 }),
+        React.createElement('span', {
+          style: { flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+        }, col.label),
+        React.createElement('span', { className: AH.boardColCount }, String(col.count)),
+      ),
+      React.createElement('span', { key: 'm', className: AH.boardColMeta },
+        React.createElement('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } },
+          tt('panel.boardLatest', { time: relativeOf(col.at, now) })),
+        React.createElement('span', {
+          style: { display: 'inline-flex', alignItems: 'center', gap: 5, flex: 'none', color: col.level >= 4 ? HEAT_BLUE : 'var(--dsw-alias-label-secondary, #545557)' },
+        },
+          React.createElement('span', { className: AH.boardHeatDot, style: { backgroundColor: tone }, 'aria-hidden': 'true' }),
+          heatNameOf(col.level),
+        ),
+      ),
+    ];
+
+    var headNode = openable
+      ? React.createElement('button', {
+          type: 'button',
+          className: AH.boardColHead,
+          'data-openable': 'true',
+          'aria-label': tt('card.openWorkspaceTitle', { name: col.label }),
+          onClick: props.onOpenWorkspace,
+          onContextMenu: props.onOpenMenu
+            ? function (event) { event.preventDefault(); props.onOpenMenu(event); }
+            : undefined,
+          onKeyDown: props.onOpenMenu
+            ? function (event) {
+                if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+                  event.preventDefault();
+                  props.onOpenMenu(event);
+                }
+              }
+            : undefined,
+        }, headChildren)
+      : React.createElement('div', {
+          className: AH.boardColHead,
+          'data-openable': 'false',
+          'aria-label': tt('workspace.ungroupedTitle'),
+        }, headChildren);
+
+    var menuNode = openable && props.menuItems && props.menuItems.length
+      ? React.createElement(ContextMenu, {
+          open: props.menuOpen === true,
+          items: props.menuItems,
+          x: props.menuX,
+          y: props.menuY,
+          label: col.label,
+          onClose: props.onMenuClose,
+        })
+      : null;
+
+    var cards = React.createElement('div', { className: AH.boardColList }, props.children);
+    var section = React.createElement('section', {
+      className: AH.boardCol,
+      'data-workspace-key': col.key,
+      'data-flash': props.flashed ? 'true' : undefined,
+    }, headNode, cards);
+    if (!menuNode) return section;
+    return React.createElement(React.Fragment, null, section, menuNode);
+  }
+
+  /**
+   * 看板横向导航容器：取代笨重的底部横向滑块，提供 4 种顺手交互——
+   *   1) 顶部工作区快速跳转 chip（点击平滑滚到对应列并轻闪提示）；
+   *   2) 右上像素风 ‹ / › 翻列按钮（精确步进一列，到头自动禁用）；
+   *   3) 空白区域按住左键拖拽横向平移；
+   *   4) Shift+滚轮横向滚；外层无需纵向滚动时普通滚轮自动转横向滚；索引条上滚轮直接横滚。
+   */
+  function BoardStrip(props) {
+    var columns = props && Array.isArray(props.columns) ? props.columns : [];
+    var boardRef = React.useRef ? React.useRef(null) : { current: null };
+    var navChipsRef = React.useRef ? React.useRef(null) : { current: null };
+    var dragRef = React.useRef ? React.useRef(null) : { current: null };
+    var flashTimerRef = React.useRef ? React.useRef(null) : { current: null };
+
+    var scrollMetaState = React.useState({ left: false, right: false, activeIdx: 0 });
+    var scrollMeta = scrollMetaState[0];
+    var setScrollMeta = scrollMetaState[1];
+    var flashState = React.useState(null);
+    var flashKey = flashState[0];
+    var setFlashKey = flashState[1];
+    var draggingState = React.useState(false);
+    var dragging = draggingState[0];
+    var setDragging = draggingState[1];
+
+    var updateScrollState = function () {
+      var el = boardRef.current;
+      if (!el) return;
+      var maxLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+      var sl = el.scrollLeft || 0;
+      var left = sl > 4;
+      var right = maxLeft - sl > 4;
+      var activeIdx = 0;
+      try {
+        var colNodes = el.querySelectorAll ? el.querySelectorAll('.ah-board-col') : [];
+        var bestDist = Infinity;
+        for (var i = 0; i < colNodes.length; i += 1) {
+          var dist = Math.abs(colNodes[i].offsetLeft - sl);
+          if (dist < bestDist) { bestDist = dist; activeIdx = i; }
+        }
+      } catch (ignored) {}
+      setScrollMeta(function (prev) {
+        if (prev && prev.left === left && prev.right === right && prev.activeIdx === activeIdx) return prev;
+        return { left: left, right: right, activeIdx: activeIdx };
+      });
+    };
+
+    var scrollToOffset = function (nextLeft) {
+      var el = boardRef.current;
+      if (!el) return;
+      var clamped = Math.max(0, Math.min(Math.max(0, el.scrollWidth - el.clientWidth), nextLeft));
+      try {
+        if (typeof el.scrollTo === 'function') el.scrollTo({ left: clamped, behavior: 'smooth' });
+        else el.scrollLeft = clamped;
+      } catch (ignored) { el.scrollLeft = clamped; }
+    };
+
+    var stepByColumn = function (dir) {
+      var el = boardRef.current;
+      if (!el) return;
+      var colEl = el.querySelector ? el.querySelector('.ah-board-col') : null;
+      var step = (colEl && colEl.offsetWidth ? colEl.offsetWidth : 300) + 14;
+      scrollToOffset((el.scrollLeft || 0) + dir * step);
+    };
+
+    var jumpToColumn = function (idx, key) {
+      var el = boardRef.current;
+      if (!el) return;
+      try {
+        var colNodes = el.querySelectorAll ? el.querySelectorAll('.ah-board-col') : [];
+        var target = colNodes[idx];
+        if (target) scrollToOffset(Math.max(0, target.offsetLeft - 2));
+      } catch (ignored) {}
+      setFlashKey(key);
+      if (flashTimerRef.current && typeof clearTimeout === 'function') clearTimeout(flashTimerRef.current);
+      if (typeof setTimeout === 'function') {
+        flashTimerRef.current = setTimeout(function () { setFlashKey(null); }, 420);
+      }
+    };
+
+    React.useEffect(function () {
+      var el = boardRef.current;
+      if (!el) return undefined;
+      updateScrollState();
+      var onScroll = function () { updateScrollState(); };
+      var onWheel = function (ev) {
+        if (!ev) return;
+        var dx = Number(ev.deltaX || 0);
+        var dy = Number(ev.deltaY || 0);
+        // 触控板双指横滑 / 原生横向滚轮：保持默认
+        if (Math.abs(dx) > Math.abs(dy)) return;
+        if (Math.abs(dy) < 1) return;
+        var maxX = Math.max(0, el.scrollWidth - el.clientWidth);
+        if (maxX <= 4) return;
+        // Shift+滚轮：强制横向滚
+        if (ev.shiftKey) {
+          ev.preventDefault();
+          el.scrollLeft = Math.max(0, Math.min(maxX, el.scrollLeft + dy));
+          return;
+        }
+        // 外层列表无需上下滚动时，把普通滚轮转为横向翻列（有纵向内容时绝不劫持！）
+        var listEl = el.closest ? el.closest('.ah-list') : null;
+        var canScrollY = listEl ? (listEl.scrollHeight > listEl.clientHeight + 8) : false;
+        if (!canScrollY) {
+          var next = el.scrollLeft + dy;
+          if ((dy > 0 && el.scrollLeft < maxX - 1) || (dy < 0 && el.scrollLeft > 1)) {
+            ev.preventDefault();
+            el.scrollLeft = Math.max(0, Math.min(maxX, next));
+          }
+        }
+      };
+      if (el.addEventListener) {
+        el.addEventListener('scroll', onScroll, { passive: true });
+        el.addEventListener('wheel', onWheel, { passive: false });
+      }
+      var ro = null;
+      if (typeof ResizeObserver !== 'undefined') {
+        try {
+          ro = new ResizeObserver(updateScrollState);
+          ro.observe(el);
+        } catch (ignored) {}
+      }
+      if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', updateScrollState);
+      return function () {
+        if (el.removeEventListener) {
+          el.removeEventListener('scroll', onScroll);
+          el.removeEventListener('wheel', onWheel);
+        }
+        if (ro) try { ro.disconnect(); } catch (ignored) {}
+        if (typeof window !== 'undefined' && window.removeEventListener) window.removeEventListener('resize', updateScrollState);
+        if (flashTimerRef.current && typeof clearTimeout === 'function') clearTimeout(flashTimerRef.current);
+      };
+    }, [columns.length]);
+
+    React.useEffect(function () {
+      var nav = navChipsRef.current;
+      if (!nav || !nav.addEventListener) return undefined;
+      var onNavWheel = function (ev) {
+        if (!ev || Math.abs(ev.deltaX || 0) > Math.abs(ev.deltaY || 0)) return;
+        var maxX = Math.max(0, nav.scrollWidth - nav.clientWidth);
+        if (maxX <= 2 || Math.abs(ev.deltaY || 0) < 1) return;
+        ev.preventDefault();
+        nav.scrollLeft = Math.max(0, Math.min(maxX, nav.scrollLeft + ev.deltaY));
+      };
+      nav.addEventListener('wheel', onNavWheel, { passive: false });
+      return function () { if (nav.removeEventListener) nav.removeEventListener('wheel', onNavWheel); };
+    }, [columns.length]);
+
+    var onPointerDown = function (ev) {
+      if (!ev || ev.button !== 0) return;
+      var target = ev.target;
+      if (target && target.closest && target.closest('button,a,input,textarea,select,[role="menu"]')) return;
+      var el = boardRef.current;
+      if (!el || el.scrollWidth <= el.clientWidth + 4) return;
+      dragRef.current = { startX: ev.clientX, startLeft: el.scrollLeft || 0, moved: false };
+    };
+    var onPointerMove = function (ev) {
+      var d = dragRef.current;
+      var el = boardRef.current;
+      if (!d || !el) return;
+      var dx = ev.clientX - d.startX;
+      if (!d.moved && Math.abs(dx) > 4) { d.moved = true; setDragging(true); }
+      if (d.moved) {
+        el.scrollLeft = d.startLeft - dx;
+      }
+    };
+    var endDrag = function () {
+      if (dragRef.current && dragRef.current.moved) setDragging(false);
+      dragRef.current = null;
+    };
+
+    var navBar = columns.length > 1
+      ? React.createElement('div', { key: 'nav', className: AH.boardNav },
+          React.createElement('div', {
+            key: 'chips',
+            ref: navChipsRef,
+            className: AH.boardNavChips,
+            onKeyDown: function (ev) {
+              if (!ev) return;
+              if (ev.key === 'ArrowRight') { ev.preventDefault(); stepByColumn(1); }
+              else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepByColumn(-1); }
+            },
+          }, columns.map(function (col, idx) {
+            return React.createElement('button', {
+              key: 'nc-' + col.key,
+              type: 'button',
+              className: AH.boardNavChip,
+              'data-active': scrollMeta.activeIdx === idx ? 'true' : 'false',
+              title: col.label,
+              onClick: function () { jumpToColumn(idx, col.key); },
+            },
+              React.createElement('span', {
+                className: AH.boardHeatDot,
+                style: { backgroundColor: heatToneOf(col.level) },
+                'aria-hidden': 'true',
+              }),
+              React.createElement('span', { className: 'ah-board-nav-chip-name' }, col.label),
+              React.createElement('span', { className: 'ah-board-nav-chip-cnt' }, String(col.count)),
+            );
+          })),
+          React.createElement('div', { key: 'arrows', className: AH.boardNavArrows },
+            React.createElement('button', {
+              key: 'prev',
+              type: 'button',
+              className: AH.boardNavBtn,
+              'aria-label': tt('panel.boardPrev'),
+              disabled: !scrollMeta.left,
+              onClick: function () { stepByColumn(-1); },
+            }, React.createElement('svg', { width: 12, height: 12, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'square', 'aria-hidden': 'true' },
+              React.createElement('path', { d: 'M10 3L5 8l5 5' }))),
+            React.createElement('button', {
+              key: 'next',
+              type: 'button',
+              className: AH.boardNavBtn,
+              'aria-label': tt('panel.boardNext'),
+              disabled: !scrollMeta.right,
+              onClick: function () { stepByColumn(1); },
+            }, React.createElement('svg', { width: 12, height: 12, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'square', 'aria-hidden': 'true' },
+              React.createElement('path', { d: 'M6 3l5 5-5 5' }))),
+          ),
+        )
+      : null;
+
+    var childNodes = Array.isArray(props.children) ? props.children : [props.children];
+    var clonedCols = childNodes.map(function (node, idx) {
+      if (!node || !columns[idx]) return node;
+      var isFlashed = flashKey !== null && columns[idx].key === flashKey;
+      if (!isFlashed) return node;
+      return React.createElement(BoardColumn, Object.assign({}, node.props, { key: node.key || ('bc-' + columns[idx].key), flashed: true }), node.props.children);
+    });
+
+    return React.createElement('div', { className: AH.boardWrap },
+      navBar,
+      React.createElement('div', { key: 'stage', className: 'ah-board-stage' },
+        scrollMeta.left ? React.createElement('span', { key: 'fl', className: AH.boardFadeLeft, 'aria-hidden': 'true' }) : null,
+        React.createElement('div', {
+          key: 'scroller',
+          ref: boardRef,
+          className: AH.board,
+          'data-dragging': dragging ? 'true' : 'false',
+          onPointerDown: onPointerDown,
+          onPointerMove: onPointerMove,
+          onPointerUp: endDrag,
+          onPointerCancel: endDrag,
+          onPointerLeave: endDrag,
+        }, clonedCols),
+        scrollMeta.right ? React.createElement('span', { key: 'fr', className: AH.boardFadeRight, 'aria-hidden': 'true' }) : null,
+      ),
+    );
+  }
+
+  /** 像素风「未分组」图标：16×16 整数栅格虚线文件夹 + 居中问号，单色 currentColor 随主题自适应。 */
+  function UngroupedPixelIcon(props) {
+    var size = (props && typeof props.size === 'number') ? props.size : 16;
+    return React.createElement('svg', {
+      viewBox: '0 0 16 16', width: size, height: size,
+      fill: 'currentColor', shapeRendering: 'crispEdges',
+      className: 'ah-ungrouped-px-icon',
+      'aria-hidden': 'true', style: { flex: 'none' },
+    },
+      React.createElement('path', {
+        fillOpacity: 0.08,
+        d: 'M2 3h4v1h1v1h7v8H2z',
+      }),
+      React.createElement('path', {
+        d: 'M1 2h5v1H1zM6 3h1v1H6zM7 4h2v1H7zM10 4h2v1h-2zM13 4h2v1h-2zM1 3h1v2H1zM1 6h1v2H1zM1 9h1v2H1zM1 12h1v1H1zM14 5h1v2h-1zM14 8h1v2h-1zM14 11h1v2h-1zM1 13h2v1H1zM4 13h2v1H4zM7 13h2v1H7zM10 13h2v1h-2zM13 13h2v1h-2z',
+      }),
+      React.createElement('path', {
+        d: 'M6 6h4v1H6zM5 7h1v1H5zM10 7h1v1h-1zM9 8h1v1H9zM8 9h1v1H8zM8 11h1v1H8z',
+      }),
+    );
+  }
+
+  /** 线性 SVG 图标：列表 / 看板 布局切换用（统一 12px 单色描边，禁用 emoji）。 */
+  function LayoutIcon(props) {
+    var kind = props && props.kind;
+    if (kind === 'board') {
+      return React.createElement('svg', {
+        width: 12, height: 12, viewBox: '0 0 16 16', fill: 'none',
+        stroke: 'currentColor', strokeWidth: 1.5, strokeLinejoin: 'miter',
+        shapeRendering: 'crispEdges',
+        'aria-hidden': 'true', style: { flex: 'none' },
+      },
+        React.createElement('rect', { x: 2, y: 2, width: 3, height: 12 }),
+        React.createElement('rect', { x: 6.5, y: 2, width: 3, height: 8 }),
+        React.createElement('rect', { x: 11, y: 2, width: 3, height: 10 }),
+      );
+    }
+    return React.createElement('svg', {
+      width: 12, height: 12, viewBox: '0 0 16 16', fill: 'none',
+      stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'square',
+      shapeRendering: 'crispEdges',
+      'aria-hidden': 'true', style: { flex: 'none' },
+    },
+      React.createElement('path', { d: 'M2 4h12M2 8h12M2 12h12' }),
+    );
   }
 
   function GroupCard(props) {
@@ -5996,9 +7937,13 @@ function build(require) {
         disabled: !openable,
         onClick: props.onClick,
         'aria-label': openable ? tt('card.openWorkspaceTitle', { name: group.label }) : tt('workspace.ungroupedTitle'),
-        className: running
+        className: (running
           ? AH.card + ' ' + AH.cardGroup + ' ' + AH.cardRunning
-          : AH.card + ' ' + AH.cardGroup,
+          : AH.card + ' ' + AH.cardGroup)
+          + (props.kbdFocus ? ' ah-card--kbd-focus' : ''),
+        'data-heat-level': String(Math.max(0, Math.min(5, group.level || 0))),
+        'data-kbd-focus': props.kbdFocus ? 'true' : undefined,
+        'data-flip-id': running ? undefined : 'g:' + String(group.key),
         'data-openable': openable ? 'true' : 'false',
         // 未分组卡片（openable=false）没有可执行动作，不挂右键
         onContextMenu: openable && props.onOpenMenu
@@ -6136,7 +8081,7 @@ function build(require) {
 
     // 工作区里有正在跑的会话时，与会话卡片使用同一套运行中动效
     var runElapsed = (typeof group.at === 'number' && typeof now === 'number') ? Math.max(0, now - group.at) : 0;
-    var frame = running ? React.createElement(RunningFrame, { elapsedMs: runElapsed }, cardButton) : cardButton;
+    var frame = running ? React.createElement(RunningFrame, { elapsedMs: runElapsed, flipId: 'g:' + String(group.key) }, cardButton) : cardButton;
     if (!menuNode) return frame;
     return React.createElement(React.Fragment, null, frame, menuNode);
   }
@@ -6275,6 +8220,8 @@ function build(require) {
     var onChange = props && props.onChange;
     var compact = props && props.compact === true;
     var text = props && props.variant === 'text';
+    var groupRef = React.useRef ? React.useRef(null) : { current: null };
+    var pill = useActivePill(groupRef, String(value), 260);
     var buttons = options.map(function (option) {
       var picked = value === option.value;
       var style = text
@@ -6311,7 +8258,14 @@ function build(require) {
     // 非文字分段（对象切换）套一层胶囊基底，形成清晰的"分段组"层级；文字分段（范围/数量）裸排布
     return React.createElement(
       'span',
-      { className: text ? AH.countGroup : AH.segGroup },
+      {
+        ref: groupRef,
+        'data-has-pill': pill.ready ? '1' : undefined,
+        className: text ? AH.countGroup : AH.segGroup,
+        role: props && props.ariaLabel ? 'group' : undefined,
+        'aria-label': props && props.ariaLabel ? props.ariaLabel : undefined,
+      },
+      React.createElement('span', { key: 'pill', ref: pill.pillRef, className: 'ah-active-pill', 'aria-hidden': 'true', style: { opacity: 0 } }),
       buttons,
     );
   }
@@ -6327,6 +8281,10 @@ function build(require) {
     var initialRange = props && (props.initialRange === 'archived' || props.initialRange === 'subagent')
       ? props.initialRange
       : (props && props.initialRange === 'active' ? 'active' : prefOf('range', 'active', function (v) { return v === 'active' || v === 'archived' || v === 'subagent'; }));
+    // 会话呈现方式：列表 / 看板（默认列表，保留原有体验）
+    var initialSessionsLayout = props && (props.initialSessionsLayout === 'list' || props.initialSessionsLayout === 'board')
+      ? props.initialSessionsLayout
+      : prefOf('sessionsLayout', 'list', function (v) { return v === 'list' || v === 'board'; });
     // 面板挂载期间才显示在 main slot；快捷键靠这个标记做「进入 / 返回」二次切换。
     React.useEffect(function () {
       panelVisible = true;
@@ -6353,19 +8311,54 @@ function build(require) {
     var rangeState = React.useState(initialRange);
     var range = rangeState[0];
     var setRange = rangeState[1];
-    // 批量选择（仅会话视图）
-    var selectState = React.useState(props && props.initialSelectMode === true);
-    var selectMode = selectState[0];
-    var setSelectMode = selectState[1];
-    var initialSelected = props && Array.isArray(props.initialSelected) ? props.initialSelected : [];
-    var selectedState = React.useState(function () {
-      var map = {};
-      for (var si = 0; si < initialSelected.length; si += 1) map[String(initialSelected[si])] = true;
-      return map;
-    });
-    var selected = selectedState[0];
-    var setSelected = selectedState[1];
-
+    // 会话呈现方式：列表 / 看板（仅会话视图生效）
+    var sessionsLayoutState = React.useState(initialSessionsLayout);
+    var sessionsLayout = sessionsLayoutState[0];
+    var setSessionsLayout = sessionsLayoutState[1];
+    // 搜索 / 状态快筛 / 排序 / 批量治理 / 噪音折叠 / 仪表条 / 热力图 / 看板增强 / 键盘导航
+    var searchState = React.useState('');
+    var searchQuery = searchState[0];
+    var setSearchQuery = searchState[1];
+    var searchInputRef = React.useRef ? React.useRef(null) : { current: null };
+    var stateFilterState = React.useState('all');
+    var stateFilter = stateFilterState[0];
+    var setStateFilter = stateFilterState[1];
+    var sortByState = React.useState('recent');
+    var sortBy = sortByState[0];
+    var setSortBy = sortByState[1];
+    var selectModeState = React.useState(false);
+    var selectMode = selectModeState[0];
+    var setSelectMode = selectModeState[1];
+    var selectedIdsState = React.useState({});
+    var selectedIds = selectedIdsState[0];
+    var setSelectedIds = selectedIdsState[1];
+    var showNoiseState = React.useState(false);
+    var showNoise = showNoiseState[0];
+    var setShowNoise = showNoiseState[1];
+    var showStatsState = React.useState(function () { return prefOf('showStats', true, function (v) { return typeof v === 'boolean'; }); });
+    var showStats = showStatsState[0];
+    var setShowStats = showStatsState[1];
+    var showHeatmapState = React.useState(false);
+    var showHeatmap = showHeatmapState[0];
+    var setShowHeatmap = showHeatmapState[1];
+    var heatmapDaysState = React.useState(14);
+    var heatmapDays = heatmapDaysState[0];
+    var setHeatmapDays = heatmapDaysState[1];
+    var selectedDayState = React.useState('');
+    var selectedDay = selectedDayState[0];
+    var setSelectedDay = selectedDayState[1];
+    var boardSortState = React.useState('recent');
+    var boardSort = boardSortState[0];
+    var setBoardSort = boardSortState[1];
+    var boardHideColdState = React.useState(false);
+    var boardHideCold = boardHideColdState[0];
+    var setBoardHideCold = boardHideColdState[1];
+    var boardUngroupedLastState = React.useState(false);
+    var boardUngroupedLast = boardUngroupedLastState[0];
+    var setBoardUngroupedLast = boardUngroupedLastState[1];
+    var focusedIdxState = React.useState(-1);
+    var focusedIdx = focusedIdxState[0];
+    var setFocusedIdx = focusedIdxState[1];
     // 右键菜单 / 归档确认 / 重命名 / 轻量提示：面板级单例，卡片只负责触发
     var menuState = React.useState(null);
     var menu = menuState[0];
@@ -6379,59 +8372,106 @@ function build(require) {
     var toastState = React.useState(null);
     var toast = toastState[0];
     var setToast = toastState[1];
-    // 背景 / 中间层 / UI 配置（持久化到 localStorage）；open 控制配置中心弹窗（设计系统 V2 默认纯色底 bgEnabled: false）
+    // 主题与功能配置（已移除旧外部背景/中间层设置；主题 Token 支持预设与自由配置）
     var cfgState = React.useState(function () {
       return {
         open: false,
-        bgEnabled: prefOf('bgEnabled', false),
-        bgEmbed: prefOf('bgEmbed', DEFAULT_BG_EMBED),
-        scrimColor: prefOf('scrimColor', '#ffffff'),
-        scrimOpacity: prefOf('scrimOpacity', 0.45),
-        scrimBlur: prefOf('scrimBlur', 10),
-        cardGap: prefOf('cardGap', 12),
-        cardRadius: prefOf('cardRadius', 12),
-        bgOpacity: prefOf('bgOpacity', 1),
+        themePreset: prefOf('themePreset', 'system', function (p) { return typeof p === 'string' && (p === 'custom' || Boolean(findThemePreset(p))); }),
+        themeTokens: normalizeThemeTokens(prefOf('themeTokens', Object.assign({}, THEME_TOKEN_DEFAULTS), function (t) { return Boolean(t && typeof t === 'object'); })),
+        whaleMode: prefOf('whaleMode', WHALE_FX.mode, function (m) { return m === 'dither' || m === 'ascii' || m === 'off'; }),
+        whaleOpacity: prefOf('whaleOpacity', WHALE_FX.opacity),
+        whaleDensity: prefOf('whaleDensity', WHALE_FX.density),
+        noisePatterns: prefOf('noisePatterns', '', function (s) { return typeof s === 'string'; }),
+        heatPreset: prefOf('heatPreset', 'default', function (p) { return p === 'compact' || p === 'default' || p === 'relaxed' || p === 'custom'; }),
+        heatThresholds: prefOf('heatThresholds', HEAT_PRESETS.default.slice(), function (a) { return Array.isArray(a) && a.length === 5; }),
+        price: prefOf('price', Object.assign({}, PRICE_DEFAULTS), function (p) { return Boolean(p && typeof p === 'object'); }),
       };
     });
     var cfg = cfgState[0];
     var setCfg = cfgState[1];
+    // 同步活跃框小鲸鱼背景、热度阈值、费用估算运行参数
+    WHALE_RUNTIME.mode = cfg.whaleMode === 'ascii' || cfg.whaleMode === 'off' ? cfg.whaleMode : 'dither';
+    WHALE_RUNTIME.opacity = cfg.whaleOpacity == null ? WHALE_FX.opacity : Number(cfg.whaleOpacity);
+    WHALE_RUNTIME.density = cfg.whaleDensity == null ? WHALE_FX.density : Number(cfg.whaleDensity);
+    syncHeatRuntime(cfg.heatPreset, cfg.heatThresholds);
+    syncPriceRuntime(cfg.price);
     var readCfgPrefs = function () {
       return {
-        bgEnabled: prefOf('bgEnabled', false),
-        bgEmbed: prefOf('bgEmbed', DEFAULT_BG_EMBED),
-        scrimColor: prefOf('scrimColor', '#ffffff'),
-        scrimOpacity: prefOf('scrimOpacity', 0.45),
-        scrimBlur: prefOf('scrimBlur', 10),
-        cardGap: prefOf('cardGap', 12),
-        cardRadius: prefOf('cardRadius', 12),
-        bgOpacity: prefOf('bgOpacity', 1),
+        themePreset: prefOf('themePreset', 'system', function (p) { return typeof p === 'string' && (p === 'custom' || Boolean(findThemePreset(p))); }),
+        themeTokens: normalizeThemeTokens(prefOf('themeTokens', Object.assign({}, THEME_TOKEN_DEFAULTS), function (t) { return Boolean(t && typeof t === 'object'); })),
+        whaleMode: prefOf('whaleMode', WHALE_FX.mode, function (m) { return m === 'dither' || m === 'ascii' || m === 'off'; }),
+        whaleOpacity: prefOf('whaleOpacity', WHALE_FX.opacity),
+        whaleDensity: prefOf('whaleDensity', WHALE_FX.density),
+        noisePatterns: prefOf('noisePatterns', '', function (s) { return typeof s === 'string'; }),
+        heatPreset: prefOf('heatPreset', 'default', function (p) { return p === 'compact' || p === 'default' || p === 'relaxed' || p === 'custom'; }),
+        heatThresholds: prefOf('heatThresholds', HEAT_PRESETS.default.slice(), function (a) { return Array.isArray(a) && a.length === 5; }),
+        price: prefOf('price', Object.assign({}, PRICE_DEFAULTS), function (p) { return Boolean(p && typeof p === 'object'); }),
       };
     };
-    var openSettings = function () { setCfg(Object.assign({}, cfg, { open: true })); };
-    var closeSettings = function () { var base = readCfgPrefs(); base.open = false; setCfg(base); };
+    var dialogAnchorRef = React.useRef ? React.useRef(null) : { current: null };
+    var dialogTriggerRef = React.useRef ? React.useRef(null) : { current: null };
+    var flipRectsRef = React.useRef ? React.useRef({}) : { current: {} };
+    var listPrevTopRef = React.useRef ? React.useRef(null) : { current: null };
+    var kbdCursorRef = React.useRef ? React.useRef(null) : { current: null };
+    var kbdCursorPrevRef = React.useRef ? React.useRef(null) : { current: null };
+    var kbdCursorReadyState = React.useState(false);
+    var kbdCursorReady = kbdCursorReadyState[0];
+    var setKbdCursorReady = kbdCursorReadyState[1];
+    var captureDialogAnchor = function (el) {
+      try {
+        var target = el || (typeof document !== 'undefined' ? document.activeElement : null);
+        dialogTriggerRef.current = target || null;
+        dialogAnchorRef.current = target && typeof target.getBoundingClientRect === 'function' ? target.getBoundingClientRect() : null;
+      } catch (ignored) { dialogAnchorRef.current = null; }
+    };
+    var restoreDialogFocus = function () {
+      try {
+        var t = dialogTriggerRef.current;
+        if (t && typeof t.focus === 'function') t.focus();
+      } catch (ignored) {}
+    };
+    var openSettings = function (event) {
+      captureDialogAnchor(event && event.currentTarget ? event.currentTarget : null);
+      setCfg(Object.assign({}, cfg, { open: true }));
+    };
+    var closeSettings = function () {
+      var base = readCfgPrefs();
+      base.open = false;
+      setCfg(base);
+      restoreDialogFocus();
+    };
     var saveSettings = function () {
       savePrefs({
-        bgEnabled: cfg.bgEnabled, bgEmbed: cfg.bgEmbed, scrimColor: cfg.scrimColor, scrimOpacity: cfg.scrimOpacity, scrimBlur: cfg.scrimBlur,
-        cardGap: cfg.cardGap, cardRadius: cfg.cardRadius, bgOpacity: cfg.bgOpacity,
+        themePreset: cfg.themePreset, themeTokens: normalizeThemeTokens(cfg.themeTokens),
+        whaleMode: cfg.whaleMode, whaleOpacity: cfg.whaleOpacity, whaleDensity: cfg.whaleDensity,
+        noisePatterns: cfg.noisePatterns, heatPreset: cfg.heatPreset, heatThresholds: normalizeHeatThresholds(cfg.heatThresholds),
+        price: cfg.price,
       });
       setCfg(Object.assign({}, cfg, { open: false }));
     };
     var resetSettings = function () {
-      setCfg({ open: true, bgEnabled: false, bgEmbed: DEFAULT_BG_EMBED, scrimColor: '#ffffff', scrimOpacity: 0.45, scrimBlur: 10, cardGap: 12, cardRadius: 12, bgOpacity: 1 });
+      setCfg({
+        open: true,
+        themePreset: 'system', themeTokens: Object.assign({}, THEME_TOKEN_DEFAULTS),
+        whaleMode: WHALE_FX.mode, whaleOpacity: WHALE_FX.opacity, whaleDensity: WHALE_FX.density,
+        noisePatterns: '', heatPreset: 'default', heatThresholds: HEAT_PRESETS.default.slice(),
+        price: Object.assign({}, PRICE_DEFAULTS),
+      });
     };
     var importSettings = function (obj) {
       if (!obj || typeof obj !== 'object') return;
       var next = Object.assign({}, cfg, { open: true });
       var num = function (v) { return v != null && !isNaN(Number(v)) ? Number(v) : null; };
       var clampN = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
-      if (typeof obj.bgEmbed === 'string') next.bgEmbed = obj.bgEmbed;
-      if (typeof obj.bgEnabled === 'boolean') next.bgEnabled = obj.bgEnabled;
-      if (typeof obj.scrimColor === 'string') next.scrimColor = obj.scrimColor;
-      var so = num(obj.scrimOpacity); if (so !== null) next.scrimOpacity = clampN(so, 0, 1);
-      var sb = num(obj.scrimBlur); if (sb !== null) next.scrimBlur = clampN(sb, 0, 40);
-      var cg = num(obj.cardGap); if (cg !== null) next.cardGap = clampN(cg, 0, 32);
-      var cr = num(obj.cardRadius); if (cr !== null) next.cardRadius = clampN(cr, 0, 24);
-      var bo = num(obj.bgOpacity); if (bo !== null) next.bgOpacity = clampN(bo, 0, 1);
+      if (typeof obj.themePreset === 'string' && (obj.themePreset === 'custom' || findThemePreset(obj.themePreset))) next.themePreset = obj.themePreset;
+      if (obj.themeTokens && typeof obj.themeTokens === 'object') next.themeTokens = normalizeThemeTokens(obj.themeTokens);
+      if (obj.whaleMode === 'dither' || obj.whaleMode === 'ascii' || obj.whaleMode === 'off') next.whaleMode = obj.whaleMode;
+      var wo = num(obj.whaleOpacity); if (wo !== null) next.whaleOpacity = clampN(wo, 0.06, 0.6);
+      var wd = num(obj.whaleDensity); if (wd !== null) next.whaleDensity = clampN(wd, 0.25, 1);
+      if (typeof obj.noisePatterns === 'string') next.noisePatterns = obj.noisePatterns;
+      if (obj.heatPreset === 'compact' || obj.heatPreset === 'default' || obj.heatPreset === 'relaxed' || obj.heatPreset === 'custom') next.heatPreset = obj.heatPreset;
+      if (Array.isArray(obj.heatThresholds) && obj.heatThresholds.length === 5) next.heatThresholds = normalizeHeatThresholds(obj.heatThresholds);
+      if (obj.price && typeof obj.price === 'object') next.price = Object.assign({}, PRICE_DEFAULTS, obj.price);
       setCfg(next);
     };
     // 宿主 open-in-app 目录（本机实际安装的应用）与「打开方式」浮层。
@@ -6466,13 +8506,13 @@ function build(require) {
       return function () {
         for (var i = 0; i < cleanups.length; i += 1) cleanups[i]();
       };
-    }, [view, filter, topCount, groupCount]);
+    }, [view, sessionsLayout, filter, topCount, groupCount]);
 
     // 液态玻璃：列表/视图/数量/分钟刷新后，把材质套到新的卡片上。
     // 尺寸与主题变化由材质引擎内部的 ResizeObserver / MutationObserver 处理。
     React.useEffect(function () {
       try { enhanceGlassCards(listRef.current); } catch (ignored) { /* 降级为纯 CSS 玻璃 */ }
-    }, [view, filter, topCount, groupCount, range, minuteTick]);
+    }, [view, sessionsLayout, filter, topCount, groupCount, range, minuteTick]);
 
     // 选择变化写入偏好（重开面板时恢复）；测试环境无 storage 时 savePrefs 静默跳过。
     React.useEffect(function () { savePrefs({ view: view }); }, [view]);
@@ -6480,6 +8520,7 @@ function build(require) {
     React.useEffect(function () { savePrefs({ groupCount: groupCount }); }, [groupCount]);
     React.useEffect(function () { savePrefs({ filter: filter }); }, [filter]);
     React.useEffect(function () { savePrefs({ range: range }); }, [range]);
+    React.useEffect(function () { savePrefs({ sessionsLayout: sessionsLayout }); }, [sessionsLayout]);
 
     var now = Date.now();
 
@@ -6702,6 +8743,7 @@ function build(require) {
 
     function openRename(session) {
       setRenameDraft(session.title || '');
+      captureDialogAnchor();
       setDialog({ kind: 'rename', session: session, pending: false, error: '' });
     }
 
@@ -6809,83 +8851,6 @@ function build(require) {
       }
     }
 
-    /* ---------------- 批量操作 ---------------- */
-
-    function toggleSelect(sessionId) {
-      setSelected(function (prev) {
-        var next = Object.assign({}, prev);
-        var key = String(sessionId);
-        if (next[key]) delete next[key];
-        else next[key] = true;
-        return next;
-      });
-    }
-
-    function selectedSessions() {
-      return model.allSessions.filter(function (s) { return selected[String(s.id)] === true; });
-    }
-
-    function batchArchive() {
-      if (!uiWorkspace || typeof uiWorkspace.archiveSession !== 'function') {
-        notify(tt('menu.unavailable'), 'error');
-        return;
-      }
-      var list = selectedSessions();
-      if (list.length === 0) return;
-      for (var i = 0; i < list.length; i += 1) {
-        (function (session) {
-          try {
-            // 运行中的会话走「停止并归档」，与宿主行菜单一致
-            var job = session.running === true
-              ? uiWorkspace.archiveSession(session.id, { stopActivity: true })
-              : uiWorkspace.archiveSession(session.id);
-            if (job && typeof job.then === 'function') {
-              job.then(function () {}, function (reason) {
-                ahWarn('[activity-heat] batch archive failed:', reason && reason.message);
-              });
-            }
-          } catch (error) {
-            ahWarn('[activity-heat] batch archive failed:', error && error.message);
-          }
-        })(list[i]);
-      }
-      setSelectMode(false);
-      setSelected({});
-      notify(tt('batch.archived', { count: list.length }));
-    }
-
-    function batchPin() {
-      if (!uiWorkspace || typeof uiWorkspace.pinSession !== 'function') {
-        notify(tt('menu.unavailable'), 'error');
-        return;
-      }
-      var list = selectedSessions();
-      if (list.length === 0) return;
-      for (var i = 0; i < list.length; i += 1) {
-        (function (session) {
-          try {
-            var job = uiWorkspace.pinSession(session.id);
-            if (job && typeof job.then === 'function') {
-              job.then(function () {}, function (reason) {
-                ahWarn('[activity-heat] batch pin failed:', reason && reason.message);
-              });
-            }
-          } catch (error) {
-            ahWarn('[activity-heat] batch pin failed:', error && error.message);
-          }
-        })(list[i]);
-      }
-      setSelectMode(false);
-      setSelected({});
-      notify(tt('batch.pinned', { count: list.length }));
-    }
-
-    function batchCopyIds() {
-      var list = selectedSessions();
-      if (list.length === 0) return;
-      copyWithToast(list.map(function (s) { return s.id; }).join('\n'));
-    }
-
     /** 「打开方式」子菜单：与侧栏浮层共用同一构建器，保证分组 / 文案一致。 */
     function buildOpenWithItems(target) {
       return buildOpenWithMenuItems(target && target.path, apps, {
@@ -6922,7 +8887,7 @@ function build(require) {
     function runSessionAction(actionId, session) {
       if (!session) return;
       if (actionId === 'restore') { closeMenu(); restoreArchived(session.id); return; }
-      if (actionId === 'open') { closeMenu(); markSeen(session.id, session.at); openSession(session.id); return; }
+      if (actionId === 'open') { closeMenu(); openSession(session.id); markSeen(session.id, session.at, true); schedulePersistSeen(); return; }
       if (actionId === 'copy-id') { closeMenu(); copyWithToast(session.id); return; }
       if (actionId === 'copy-title') { closeMenu(); copyWithToast(session.title); return; }
       if (actionId === 'copy-prompt') {
@@ -6937,11 +8902,13 @@ function build(require) {
       if (actionId === 'download') { closeMenu(); downloadLog(session); return; }
       if (actionId === 'archive') {
         closeMenu();
+        captureDialogAnchor();
         setDialog({ kind: 'archive', session: session, pending: false, error: '', stop: false, activity: [] });
         return;
       }
       if (actionId === 'stop-archive') {
         closeMenu();
+        captureDialogAnchor();
         setDialog({ kind: 'archive', session: session, pending: false, error: '', stop: true, activity: [] });
       }
     }
@@ -7113,10 +9080,83 @@ function build(require) {
       return items;
     }
 
-    /** 当前视图的数据源（按数量上限切片后再按热度筛选）。 */
+    /** 噪音折叠 + 统计摘要 + 热力图 + 搜索/状态快筛/日期筛选 + 排序。 */
+    var noisePatterns = view === 'sessions' && range === 'active' ? parseNoisePatterns(cfg.noisePatterns) : [];
+    var foldedNoiseSessions = [];
+    var cleanAllSessions = [];
+    if (view === 'sessions' && noisePatterns.length > 0) {
+      for (var ni = 0; ni < model.allSessions.length; ni += 1) {
+        var cand = model.allSessions[ni];
+        if (matchesNoisePattern(cand, noisePatterns)) foldedNoiseSessions.push(cand);
+        else cleanAllSessions.push(cand);
+      }
+    } else {
+      cleanAllSessions = model.allSessions;
+    }
+    var baseSessionPool = showNoise && foldedNoiseSessions.length > 0 ? model.allSessions : cleanAllSessions;
+
+    // 顶部 KPI 摘要（基于全量会话聚合，零额外请求）
+    var todayKey = dayKeyOf(now);
+    var kpiRunning = 0;
+    var kpiAttention = 0;
+    var kpiToday = 0;
+    var kpiTodayTokens = 0;
+    var kpiCacheSum = 0;
+    var kpiCacheCount = 0;
+    var kpiTodayCost = 0;
+    for (var si = 0; si < model.allSessions.length; si += 1) {
+      var ss = model.allSessions[si];
+      if (ss.primaryState === 'ongoing') kpiRunning += 1;
+      if (isAttentionState(ss.primaryState)) kpiAttention += 1;
+      if (ss.at !== undefined && dayKeyOf(ss.at) === todayKey) {
+        kpiToday += 1;
+        kpiTodayTokens += ss.tokenParts ? Number(ss.tokenParts.total || 0) : Number(ss.tokens || 0);
+        var sc = estimateCostOf(ss.tokenParts);
+        if (sc !== null) kpiTodayCost += sc;
+      }
+      if (ss.cacheRate !== undefined && ss.cacheRate !== '' && isFinite(Number(ss.cacheRate))) {
+        kpiCacheSum += Number(ss.cacheRate);
+        kpiCacheCount += 1;
+      }
+    }
+    var kpiAvgCache = kpiCacheCount > 0 ? Math.round(kpiCacheSum / kpiCacheCount) : null;
+    var heatmapData = showHeatmap && view === 'sessions' ? buildActivityHeatmap(model.allSessions, now, heatmapDays) : null;
+
+    var hasExtraSessionQuery = view === 'sessions' && (String(searchQuery || '').trim() !== '' || stateFilter !== 'all' || selectedDay !== '' || sortBy !== 'recent');
     var allRows = view === 'sessions'
-      ? model.allSessions.slice(0, topCount)
-      : model.groups.slice(0, groupCount);
+      ? (hasExtraSessionQuery ? baseSessionPool : baseSessionPool.slice(0, topCount))
+      : (String(searchQuery || '').trim() !== ''
+          ? model.groups.filter(function (g) {
+              var q = String(searchQuery).trim().toLowerCase();
+              return String(g.label || '').toLowerCase().indexOf(q) !== -1;
+            })
+          : model.groups.slice(0, groupCount));
+
+    if (view === 'sessions') {
+      if (String(searchQuery || '').trim() !== '') {
+        allRows = allRows.filter(function (s) { return sessionMatchesQuery(s, searchQuery); });
+      }
+      if (selectedDay !== '') {
+        allRows = allRows.filter(function (s) { return s.at !== undefined && dayKeyOf(s.at) === selectedDay; });
+      }
+    }
+
+    var stateCounts = { all: allRows.length, attention: 0, running: 0, pending: 0, completed: 0 };
+    if (view === 'sessions') {
+      for (var stc = 0; stc < allRows.length; stc += 1) {
+        var stItem = allRows[stc];
+        if (isAttentionState(stItem.primaryState)) stateCounts.attention += 1;
+        if (stItem.primaryState === 'ongoing') stateCounts.running += 1;
+        if (isPendingState(stItem.primaryState)) stateCounts.pending += 1;
+        if (stItem.primaryState === 'completed') stateCounts.completed += 1;
+      }
+      if (stateFilter !== 'all') {
+        allRows = allRows.filter(function (s) { return matchesStateFilter(s, stateFilter); });
+      }
+      if (sortBy !== 'recent') {
+        allRows = sortSessionsBy(allRows, sortBy);
+      }
+    }
 
     var wanted = null;
     if (filter !== 'all') {
@@ -7127,6 +9167,7 @@ function build(require) {
     var rows = wanted === null
       ? allRows
       : allRows.filter(function (row) { return row.level === wanted; });
+    if (hasExtraSessionQuery) rows = rows.slice(0, topCount);
 
     var counts = { all: allRows.length };
     // 单次遍历分桶：避免每个热度档位各扫一遍 allRows（原 O(F×N)）。
@@ -7142,6 +9183,177 @@ function build(require) {
       if (FILTERS[cf2].level === null) continue;
       counts[FILTERS[cf2].id] = levelBuckets[FILTERS[cf2].level] || 0;
     }
+
+    // 批量治理动作
+    var selectedIdList = [];
+    if (view === 'sessions' && selectMode) {
+      for (var sk in selectedIds) {
+        if (Object.prototype.hasOwnProperty.call(selectedIds, sk) && selectedIds[sk]) selectedIdList.push(sk);
+      }
+    }
+    var toggleSelectSession = function (sid) {
+      var next = Object.assign({}, selectedIds);
+      var key = String(sid);
+      if (next[key]) delete next[key];
+      else next[key] = true;
+      setSelectedIds(next);
+    };
+    var batchPickSessions = function (predicate) {
+      var next = {};
+      for (var bi = 0; bi < rows.length; bi += 1) {
+        if (predicate(rows[bi])) next[String(rows[bi].id)] = true;
+      }
+      setSelectedIds(next);
+    };
+    var batchCopyIds = function () {
+      if (!selectedIdList.length) return;
+      copyText(selectedIdList.join('\n')).then(function (ok) {
+        notify(ok ? tt('toast.copied') : tt('error.copy'), ok ? 'info' : 'error');
+      });
+    };
+    var batchPinSelected = function () {
+      if (!selectedIdList.length || !caps.pin) return;
+      var done = 0;
+      Promise.all(selectedIdList.map(function (sid) {
+        return Promise.resolve().then(function () { return uiWorkspace.pinSession(sid); }).then(function () { done += 1; }, function () {});
+      })).then(function () {
+        if (done > 0) notify(tt('batch.pinned', { count: done }), 'info');
+        setSelectedIds({});
+      });
+    };
+    var batchArchiveSelected = function () {
+      if (!selectedIdList.length || !caps.archive) return;
+      var skipped = 0;
+      var targets = [];
+      for (var bi = 0; bi < selectedIdList.length; bi += 1) {
+        var tid = selectedIdList[bi];
+        var found = null;
+        for (var fi = 0; fi < model.allSessions.length; fi += 1) {
+          if (String(model.allSessions[fi].id) === String(tid)) { found = model.allSessions[fi]; break; }
+        }
+        if (found && found.running === true) { skipped += 1; continue; }
+        targets.push(tid);
+      }
+      var done = 0;
+      Promise.all(targets.map(function (sid) {
+        return Promise.resolve().then(function () { return uiWorkspace.archiveSession(sid); }).then(function () { done += 1; }, function () {});
+      })).then(function () {
+        if (done > 0) notify(tt('batch.archived', { count: done }), 'info');
+        if (skipped > 0) notify(tt('batch.skippedRunning', { count: skipped }), 'error');
+        setSelectedIds({});
+      });
+    };
+
+    // 全键盘流导航：capture 阶段拦截避免子按钮/宿主吞键；滚动跟随；Tab 切换列表与看板
+    var kbdCtxRef = React.useRef ? React.useRef(null) : { current: null };
+    kbdCtxRef.current = {
+      cfgOpen: Boolean(cfg.open),
+      dialog: dialog,
+      menu: menu,
+      searchQuery: searchQuery,
+      selectedDay: selectedDay,
+      selectMode: selectMode,
+      focusedIdx: focusedIdx,
+      rows: rows,
+      view: view,
+      sessionsLayout: sessionsLayout,
+      caps: caps,
+      toggleSelectSession: toggleSelectSession,
+      restoreArchived: restoreArchived,
+      openSession: openSession,
+      openWorkspace: openWorkspace,
+      runSessionAction: runSessionAction,
+    };
+    React.useEffect(function () {
+      if (typeof window === 'undefined' || !window.addEventListener) return undefined;
+      var onKeyDown = function (event) {
+        if (!event) return;
+        var hasShell = panelVisible || (typeof document !== 'undefined' && document.querySelector && document.querySelector('.ah-shell'));
+        if (!hasShell) return;
+        var k = kbdCtxRef.current;
+        if (!k || k.cfgOpen || k.dialog || k.menu) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        var target = event.target;
+        var tag = target && target.tagName ? String(target.tagName).toLowerCase() : '';
+        var inInput = tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable);
+        var key = String(event.key || '');
+        var low = key.toLowerCase();
+        if (key === 'Escape') {
+          if (inInput && target.blur) target.blur();
+          if (k.searchQuery) { setSearchQuery(''); return; }
+          if (k.selectedDay) { setSelectedDay(''); return; }
+          if (k.selectMode) { setSelectMode(false); setSelectedIds({}); return; }
+          if (k.focusedIdx >= 0) setFocusedIdx(-1);
+          return;
+        }
+        if (inInput) return;
+        if (key === 'Tab' && k.view === 'sessions') {
+          event.preventDefault();
+          event.stopPropagation();
+          setSessionsLayout(function (prev) { return prev === 'board' ? 'list' : 'board'; });
+          setFocusedIdx(-1);
+          return;
+        }
+        if (key === '/') {
+          event.preventDefault();
+          if (searchInputRef.current && searchInputRef.current.focus) searchInputRef.current.focus();
+          return;
+        }
+        var maxIdx = k.rows.length - 1;
+        if (low === 'j' || key === 'ArrowDown' || low === 'l' || key === 'ArrowRight') {
+          if (maxIdx < 0) return;
+          event.preventDefault();
+          event.stopPropagation();
+          setFocusedIdx(function (prev) { return prev < 0 ? 0 : Math.min(maxIdx, prev + 1); });
+          return;
+        }
+        if (low === 'k' || key === 'ArrowUp' || low === 'h' || key === 'ArrowLeft') {
+          if (maxIdx < 0) return;
+          event.preventDefault();
+          event.stopPropagation();
+          setFocusedIdx(function (prev) { return prev <= 0 ? 0 : prev - 1; });
+          return;
+        }
+        if (key === '1' || key === '2' || key === '3' || key === '4' || key === '5' || key === '6') {
+          var fi = Number(key) - 1;
+          if (FILTERS[fi]) { event.preventDefault(); setFilter(FILTERS[fi].id); }
+          return;
+        }
+        if (k.focusedIdx >= 0 && k.focusedIdx <= maxIdx) {
+          var cur = k.rows[k.focusedIdx];
+          if (!cur) return;
+          if (key === 'Enter') {
+            event.preventDefault();
+            event.stopPropagation();
+            if (k.view === 'sessions') {
+              if (k.selectMode) { k.toggleSelectSession(cur.id); return; }
+              if (cur.archived === true) k.restoreArchived(cur.id);
+              else { k.openSession(cur.id); markSeen(cur.id, cur.at, true); schedulePersistSeen(); }
+            } else if (cur.workspaceId !== undefined) {
+              k.openWorkspace(cur.workspaceId);
+            }
+            return;
+          }
+          if (key === ' ' && k.view === 'sessions' && k.selectMode) {
+            event.preventDefault();
+            k.toggleSelectSession(cur.id);
+            return;
+          }
+          if (low === 'r' && k.view === 'sessions' && k.caps.rename) {
+            event.preventDefault();
+            k.runSessionAction('rename', cur);
+            return;
+          }
+          if (low === 'a' && k.view === 'sessions' && !cur.archived && k.caps.archive) {
+            event.preventDefault();
+            k.runSessionAction('archive', cur);
+          }
+        }
+      };
+      window.addEventListener('keydown', onKeyDown, true);
+      return function () { window.removeEventListener('keydown', onKeyDown, true); };
+    }, []);
+    // （scrollIntoView 已同步合入游标定位 usePanelIso 内，确保测量坐标与滚动位置严格一致）
 
     ahLog('[activity-heat] panel view=' + view + ' rows=' + rows.length + '/' + allRows.length +
       ' totalSessions=' + model.total + ' groups=' + model.groups.length + ' filter=' + filter);
@@ -7188,20 +9400,26 @@ function build(require) {
         },
       }),
       view === 'sessions'
-        ? React.createElement('button', {
-            type: 'button',
-            className: 'ah-select-toggle',
-            'data-active': selectMode ? 'true' : 'false',
-            onClick: function () {
-              if (selectMode) setSelected({});
-              setSelectMode(!selectMode);
-            },
-            style: {
-              flex: 'none', border: 'none', background: 'transparent', cursor: 'pointer',
-              font: 'inherit', fontSize: '0.76em', padding: '2px 4px', borderRadius: 6,
-              color: selectMode ? 'var(--color-blue-500, #3b82f6)' : UI.textTertiary,
-            },
-          }, tt(selectMode ? 'batch.exit' : 'batch.select'))
+        ? React.createElement(Segmented, {
+            compact: true,
+            ariaLabel: tt('panel.layoutAria'),
+            options: [
+              {
+                value: 'list',
+                label: React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 4 } },
+                  React.createElement(LayoutIcon, { kind: 'list' }),
+                  tt('panel.layoutList')),
+              },
+              {
+                value: 'board',
+                label: React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 4 } },
+                  React.createElement(LayoutIcon, { kind: 'board' }),
+                  tt('panel.layoutBoard')),
+              },
+            ],
+            value: sessionsLayout,
+            onChange: function (next) { setSessionsLayout(next); },
+          })
         : null,
       React.createElement('button', {
         key: 'settings',
@@ -7227,70 +9445,217 @@ function build(require) {
       onPick: setFilter,
     });
 
-    // 顶部整块：主行 + 次行，作为一个 sticky-free 的固定头部
-    var toolbar = React.createElement('div', { key: 'toolbar', className: AH.toolbar }, [header, filterBar]);
+    /* ---------- 像素 KPI 仪表条（可收起） ---------- */
+    var statsStrip = view === 'sessions'
+      ? React.createElement('div', { key: 'stats', className: 'ah-stats-strip' },
+          showStats
+            ? [
+                React.createElement('span', { key: 'sr', className: 'ah-stat-item' }, tt('panel.statsRunning') + ' ', React.createElement('strong', { className: 'ah-stat-val' + (kpiRunning > 0 ? ' ah-stat-val--blue' : '') }, String(kpiRunning))),
+                React.createElement('span', { key: 'sa', className: 'ah-stat-item' }, tt('panel.statsAttention') + ' ', React.createElement('strong', { className: 'ah-stat-val' + (kpiAttention > 0 ? ' ah-stat-val--warn' : '') }, String(kpiAttention))),
+                React.createElement('span', { key: 'st', className: 'ah-stat-item' }, tt('panel.statsToday') + ' ', React.createElement('strong', { className: 'ah-stat-val' }, String(kpiToday))),
+                React.createElement('span', { key: 'stk', className: 'ah-stat-item' }, tt('panel.statsTokens') + ' ', React.createElement('strong', { className: 'ah-stat-val' }, compactNumber(kpiTodayTokens))),
+                kpiAvgCache !== null
+                  ? React.createElement('span', { key: 'sc', className: 'ah-stat-item' }, tt('panel.statsCache') + ' ', React.createElement('strong', { className: 'ah-stat-val' }, kpiAvgCache + '%'))
+                  : null,
+                PRICE_RUNTIME.enabled && kpiTodayCost > 0
+                  ? React.createElement('span', { key: 'sco', className: 'ah-stat-item' }, tt('panel.statsCost') + ' ', React.createElement('strong', { className: 'ah-stat-val' }, formatCost(kpiTodayCost)))
+                  : null,
+              ]
+            : null,
+          React.createElement('span', { key: 'sp', style: { flex: '1 1 auto' } }),
+          selectedDay
+            ? React.createElement('button', {
+                key: 'dayclr', type: 'button', className: 'ah-mini-btn', 'data-active': 'true',
+                onClick: function () { setSelectedDay(''); },
+              }, tt('panel.heatmapDayFilter', { day: selectedDay.slice(5) }) + ' ×')
+            : null,
+          React.createElement('button', {
+            key: 'hmbtn', type: 'button', className: 'ah-mini-btn', 'data-active': showHeatmap ? 'true' : 'false',
+            onClick: function () { setShowHeatmap(!showHeatmap); },
+          }, tt('panel.heatmapToggle')),
+          React.createElement('button', {
+            key: 'stbtn', type: 'button', className: 'ah-mini-btn', 'data-active': showStats ? 'true' : 'false',
+            onClick: function () { var next = !showStats; setShowStats(next); savePrefs({ showStats: next }); },
+          }, tt('panel.statsToggle')),
+        )
+      : null;
 
-    /* ---------- 批量操作条 ---------- */
-    var batchBar = null;
-    if (view === 'sessions' && selectMode) {
-      var selectedCount = 0;
-      for (var sk in selected) {
-        if (Object.prototype.hasOwnProperty.call(selected, sk) && selected[sk]) selectedCount += 1;
-      }
-      var batchButton = function (label, onClick, danger) {
-        return React.createElement('button', {
-          type: 'button',
-          onClick: onClick,
-          style: {
-            flex: 'none', padding: '2px 8px', borderRadius: 6, cursor: 'pointer',
-            font: 'inherit', fontSize: '0.76em', lineHeight: '18px',
-            border: '1px solid color-mix(in srgb, ' + (danger ? 'var(--color-red-500, #ef4444)' : 'var(--color-blue-500, #3b82f6)') + ' 30%, transparent)',
-            background: 'transparent',
-            color: danger ? 'var(--color-red-500, #ef4444)' : 'var(--color-blue-500, #3b82f6)',
-          },
-        }, label);
-      };
-      batchBar = React.createElement('div', {
-        key: 'batch',
-        className: 'ah-batch',
-        style: { display: 'flex', alignItems: 'center', gap: 6, padding: '4px ' + UI.padX + 'px 8px' },
-      },
-        React.createElement('span', { style: { fontSize: '0.76em', color: UI.textSecondary, flex: 'none' } },
-          tt('batch.count', { count: selectedCount })),
-        React.createElement('span', { style: { flex: '1 1 auto' } }),
-        batchButton(tt('batch.archive'), batchArchive, true),
-        batchButton(tt('batch.pin'), batchPin, false),
-        batchButton(tt('batch.copy'), batchCopyIds, false),
-      );
-    }
+    /* ---------- GitHub 风格像素活跃热力图（可展开） ---------- */
+    var heatmapBox = heatmapData
+      ? React.createElement('div', { key: 'hm', className: 'ah-heatmap-box ah-drawer-in' },
+          React.createElement('div', { className: 'ah-hm-head' },
+            React.createElement('span', { key: 't' }, tt('panel.heatmapTitle', { days: heatmapDays })),
+            React.createElement('span', { key: 'sp', style: { flex: '1 1 auto' } }),
+            [7, 14, 30].map(function (d) {
+              return React.createElement('button', {
+                key: 'd' + d, type: 'button', className: 'ah-mini-btn', 'data-active': heatmapDays === d ? 'true' : 'false',
+                onClick: function () { setHeatmapDays(d); },
+              }, d + 'd');
+            }),
+          ),
+          React.createElement('div', { className: 'ah-hm-grid' },
+            heatmapData.cells.map(function (cell, hi) {
+              return React.createElement('button', {
+                key: cell.key, type: 'button', className: 'ah-hm-cell',
+                'data-i': String(cell.intensity),
+                'data-active': selectedDay === cell.key ? 'true' : 'false',
+                style: { '--ah-hi': Math.min(hi, 16) },
+                title: tt('panel.heatmapDayTip', { day: cell.key, count: cell.count }),
+                'aria-label': tt('panel.heatmapDayTip', { day: cell.key, count: cell.count }),
+                onClick: function () { setSelectedDay(selectedDay === cell.key ? '' : cell.key); },
+              });
+            }),
+          ),
+        )
+      : null;
 
-    /* ---------- 列表 ---------- */
+    /* ---------- 工具行：搜索 + 状态快筛 + 排序 + 批量选择开关 ---------- */
+    var utilRow = React.createElement('div', { key: 'util', className: 'ah-util-row' },
+      React.createElement('div', { key: 'sw', className: 'ah-search-wrap' },
+        React.createElement('input', {
+          key: 'si', ref: searchInputRef, type: 'text', className: 'ah-search-input',
+          value: searchQuery, placeholder: tt('panel.searchPlaceholder'),
+          onChange: function (e) { setSearchQuery(e && e.target ? e.target.value : ''); setFocusedIdx(-1); },
+        }),
+        searchQuery
+          ? React.createElement('button', {
+              key: 'sc', type: 'button', className: 'ah-search-clear', 'aria-label': tt('panel.clearSearch'),
+              onClick: function () { setSearchQuery(''); },
+            }, '×')
+          : null,
+      ),
+      view === 'sessions'
+        ? React.createElement('div', { key: 'sf', style: { display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' } },
+            [
+              ['all', 'stateAll', stateCounts.all],
+              ['attention', 'stateAttention', stateCounts.attention],
+              ['running', 'stateRunning', stateCounts.running],
+              ['pending', 'statePending', stateCounts.pending],
+              ['completed', 'stateCompleted', stateCounts.completed],
+            ].map(function (item) {
+              return React.createElement('button', {
+                key: item[0], type: 'button', className: 'ah-mini-btn',
+                'data-active': stateFilter === item[0] ? 'true' : 'false',
+                onClick: function () { setStateFilter(item[0]); setFocusedIdx(-1); },
+              }, tt('panel.' + item[1]) + (item[0] === 'all' ? '' : ' ' + item[2]));
+            }),
+          )
+        : null,
+      view === 'sessions'
+        ? React.createElement('div', { key: 'so', style: { display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginLeft: 'auto' } },
+            React.createElement('span', { key: 'sl', style: { fontSize: '0.73em', color: 'var(--dsw-alias-label-tertiary)' } }, tt('panel.sortLabel')),
+            [
+              ['recent', 'sortRecent'],
+              ['tokens', 'sortTokens'],
+              ['context', 'sortContext'],
+              ['turns', 'sortTurns'],
+              ['duration', 'sortDuration'],
+            ].map(function (item) {
+              return React.createElement('button', {
+                key: item[0], type: 'button', className: 'ah-mini-btn',
+                'data-active': sortBy === item[0] ? 'true' : 'false',
+                onClick: function () { setSortBy(item[0]); setFocusedIdx(-1); },
+              }, tt('panel.' + item[1]));
+            }),
+          )
+        : null,
+      view === 'sessions' && sessionsLayout === 'list'
+        ? React.createElement('button', {
+            key: 'selbtn', type: 'button', className: 'ah-mini-btn ah-select-toggle',
+            'data-active': selectMode ? 'true' : 'false',
+            onClick: function () {
+              if (selectMode) { setSelectMode(false); setSelectedIds({}); }
+              else setSelectMode(true);
+            },
+          }, tt(selectMode ? 'batch.exit' : 'batch.select'))
+        : null,
+    );
+
+    /* ---------- 批量治理栏（仅列表选择模式渲染） ---------- */
+    var batchBar = view === 'sessions' && sessionsLayout === 'list' && selectMode
+      ? React.createElement('div', { key: 'batch', className: 'ah-batch ah-drawer-in' },
+          React.createElement('strong', { key: 'cnt', style: { fontFamily: 'ui-monospace,Consolas,monospace' } }, tt('batch.count', { count: selectedIdList.length })),
+          React.createElement('button', { key: 'pall', type: 'button', className: 'ah-mini-btn', onClick: function () { batchPickSessions(function () { return true; }); } }, tt('batch.selectAll')),
+          React.createElement('button', { key: 'pung', type: 'button', className: 'ah-mini-btn', onClick: function () { batchPickSessions(function (s) { return !s.workspace; }); } }, tt('batch.selectUngrouped')),
+          React.createElement('button', { key: 'pst', type: 'button', className: 'ah-mini-btn', onClick: function () { batchPickSessions(function (s) { return s.level <= 2 && s.primaryState !== 'ongoing'; }); } }, tt('batch.selectStale')),
+          React.createElement('button', { key: 'pclr', type: 'button', className: 'ah-mini-btn', onClick: function () { setSelectedIds({}); } }, tt('batch.clear')),
+          React.createElement('span', { key: 'sp', style: { flex: '1 1 auto' } }),
+          React.createElement('button', { key: 'bcp', type: 'button', className: 'ah-mini-btn', disabled: selectedIdList.length === 0, onClick: batchCopyIds }, tt('batch.copy')),
+          React.createElement('button', { key: 'bpin', type: 'button', className: 'ah-mini-btn', disabled: selectedIdList.length === 0 || !caps.pin, onClick: batchPinSelected }, tt('batch.pin')),
+          React.createElement('button', { key: 'barc', type: 'button', className: 'ah-mini-btn', disabled: selectedIdList.length === 0 || !caps.archive, onClick: batchArchiveSelected }, tt('batch.archive')),
+        )
+      : null;
+
+    // 顶部整块：主行 + 筛选行 + 像素 KPI 条 + 热力图抽屉 + 搜索/快筛/排序行 + 批量栏
+    var toolbar = React.createElement('div', { key: 'toolbar', className: AH.toolbar }, [header, filterBar, statsStrip, heatmapBox, utilRow, batchBar]);
+
+    /* ---------- 列表 / 看板 ---------- */
     var cards = [];
-    if (view === 'sessions') {
-      cards = rows.map(function (session, index) {
-        return React.createElement(SessionCard, {
-          key: session.id,
-          session: session,
-          now: now,
-          index: index,
-          selectMode: selectMode,
-          selected: selected[session.id] === true,
-          onToggleSelect: function () { toggleSelect(session.id); },
-          onClick: function () {
-            // 归档视图里点击不是「打开」，而是恢复（宿主对已归档会话不提供直接打开）
-            if (session.archived === true) { restoreArchived(session.id); return; }
-            // 点击打开即视为已读，立刻清掉「已完成」
-            markSeen(session.id, session.at);
-            openSession(session.id);
-          },
-          menuItems: buildSessionItems(session),
-          menuOpen: Boolean(menu && menu.kind === 'session' && menu.id === session.id),
-          menuX: menu ? menu.x : 0,
-          menuY: menu ? menu.y : 0,
-          onOpenMenu: function (event) { openMenuFor('session', session, event); },
-          onMenuClose: closeMenu,
-        });
-      });
+    var boardColumns = [];
+    var showSectionHeaders = view === 'sessions' && sessionsLayout === 'list' && sortBy === 'recent' && filter === 'all' && stateFilter === 'all' && String(searchQuery || '').trim() === '' && selectedDay === '';
+    var bucketOfLevel = function (lv) { return lv >= 5 ? 'hot' : (lv >= 3 ? 'active' : 'older'); };
+    var sectionLabelOf = function (b) { return tt(b === 'hot' ? 'panel.sectionHot' : (b === 'active' ? 'panel.sectionActive' : 'panel.sectionOlder')); };
+    if (view === 'sessions' && sessionsLayout === 'board') {
+      boardColumns = buildBoardColumns(rows, { sort: boardSort, hideCold: boardHideCold, ungroupedLast: boardUngroupedLast });
+      var flatBoardRows = [];
+      for (var fbi = 0; fbi < boardColumns.length; fbi += 1) {
+        for (var fbj = 0; fbj < boardColumns[fbi].sessions.length; fbj += 1) {
+          flatBoardRows.push(boardColumns[fbi].sessions[fbj]);
+        }
+      }
+      kbdCtxRef.current.rows = flatBoardRows;
+    } else if (view === 'sessions') {
+      var prevBucket = '';
+      var bucketCounts = { hot: 0, active: 0, older: 0 };
+      if (showSectionHeaders) {
+        for (var bci = 0; bci < rows.length; bci += 1) bucketCounts[bucketOfLevel(rows[bci].level)] += 1;
+      }
+      for (var rci = 0; rci < rows.length; rci += 1) {
+        var session = rows[rci];
+        if (showSectionHeaders) {
+          var bk = bucketOfLevel(session.level);
+          if (bk !== prevBucket) {
+            cards.push(React.createElement('div', { key: 'sec-' + bk, className: 'ah-section-head' }, sectionLabelOf(bk) + ' (' + bucketCounts[bk] + ')'));
+            prevBucket = bk;
+          }
+        }
+        (function (sItem, idx) {
+          cards.push(React.createElement(SessionCard, {
+            key: sItem.id,
+            session: sItem,
+            now: now,
+            index: idx,
+            selectMode: selectMode,
+            selected: Boolean(selectedIds[String(sItem.id)]),
+            kbdFocus: focusedIdx === idx,
+            onClick: function () {
+              setFocusedIdx(idx);
+              if (selectMode) { toggleSelectSession(sItem.id); return; }
+              // 归档视图里点击不是「打开」，而是恢复（宿主对已归档会话不提供直接打开）
+              if (sItem.archived === true) { restoreArchived(sItem.id); return; }
+              // 先触发跳转，查看水位异步落盘，避免同步 localStorage 写盘阻塞切换
+              openSession(sItem.id);
+              markSeen(sItem.id, sItem.at, true);
+              schedulePersistSeen();
+            },
+            menuItems: buildSessionItems(sItem),
+            menuOpen: Boolean(menu && menu.kind === 'session' && menu.id === sItem.id),
+            menuX: menu ? menu.x : 0,
+            menuY: menu ? menu.y : 0,
+            onOpenMenu: function (event) { openMenuFor('session', sItem, event); },
+            onMenuClose: closeMenu,
+          }));
+        })(session, rci);
+      }
+      if (foldedNoiseSessions.length > 0) {
+        cards.push(React.createElement('div', { key: 'noise-strip', className: 'ah-noise-strip', 'data-flip-id': '__noise__' },
+          React.createElement('span', { key: 'nt' }, tt('panel.noiseFolded', { count: foldedNoiseSessions.length })),
+          React.createElement('button', {
+            key: 'nb', type: 'button', className: 'ah-mini-btn', 'data-active': showNoise ? 'true' : 'false',
+            onClick: function () { setShowNoise(!showNoise); },
+          }, tt(showNoise ? 'panel.noiseCollapse' : 'panel.noiseExpand')),
+        ));
+      }
     } else {
       cards = rows.map(function (group, index) {
         return React.createElement(GroupCard, {
@@ -7299,6 +9664,7 @@ function build(require) {
           now: now,
           index: index,
           rank: model.rankOf[group.key],
+          kbdFocus: focusedIdx === index,
           onClick: function () { openWorkspace(group.workspaceId); },
           menuItems: buildGroupItems(group),
           menuOpen: Boolean(menu && menu.kind === 'group' && menu.id === group.workspaceId),
@@ -7348,8 +9714,221 @@ function build(require) {
         )
       : null;
 
-    // 列表内容整体淡入：视图 / 筛选 / 数量变化时靠 key 重挂载来重播
-    var listKey = view + '|' + filter + '|' + (view === 'sessions' ? topCount : groupCount);
+    var boardTools = view === 'sessions' && sessionsLayout === 'board'
+      ? React.createElement('div', { key: 'bt', className: 'ah-board-tools' },
+          React.createElement('span', { key: 'bl', style: { color: 'var(--dsw-alias-label-tertiary)' } }, tt('panel.boardSortLabel')),
+          [
+            ['recent', 'boardSortRecent'],
+            ['count', 'boardSortCount'],
+            ['tokens', 'boardSortTokens'],
+          ].map(function (item) {
+            return React.createElement('button', {
+              key: item[0], type: 'button', className: 'ah-mini-btn', 'data-active': boardSort === item[0] ? 'true' : 'false',
+              onClick: function () { setBoardSort(item[0]); },
+            }, tt('panel.' + item[1]));
+          }),
+          React.createElement('button', {
+            key: 'bhc', type: 'button', className: 'ah-mini-btn', 'data-active': boardHideCold ? 'true' : 'false',
+            onClick: function () { setBoardHideCold(!boardHideCold); },
+          }, tt('panel.boardHideCold')),
+          React.createElement('button', {
+            key: 'bul', type: 'button', className: 'ah-mini-btn', 'data-active': boardUngroupedLast ? 'true' : 'false',
+            onClick: function () { setBoardUngroupedLast(!boardUngroupedLast); },
+          }, tt('panel.boardUngroupedLast')),
+        )
+      : null;
+
+    var boardNode = null;
+    if (view === 'sessions' && sessionsLayout === 'board') {
+      boardNode = React.createElement(React.Fragment, null,
+        boardTools,
+        boardColumns.length > 0
+          ? React.createElement(BoardStrip, { columns: boardColumns },
+            boardColumns.map(function (col) {
+              return React.createElement(BoardColumn, {
+                key: 'bc-' + col.key,
+                column: col,
+                now: now,
+                onOpenWorkspace: function () { openWorkspace(col.workspaceId); },
+                menuItems: col.workspaceId !== undefined ? buildGroupItems(col) : null,
+                menuOpen: Boolean(menu && menu.kind === 'group' && menu.id === col.workspaceId),
+                menuX: menu ? menu.x : 0,
+                menuY: menu ? menu.y : 0,
+                onOpenMenu: col.workspaceId !== undefined
+                  ? function (event) { openMenuFor('group', col, event); }
+                  : undefined,
+                onMenuClose: closeMenu,
+              }, col.sessions.map(function (session, index) {
+                var navRows = kbdCtxRef.current ? kbdCtxRef.current.rows : rows;
+                var focusedRow = focusedIdx >= 0 ? navRows[focusedIdx] : null;
+                var isBoardFocused = Boolean(focusedRow && String(focusedRow.id) === String(session.id));
+                return React.createElement(BoardSessionCard, {
+                  key: session.id,
+                  session: session,
+                  now: now,
+                  index: index,
+                  kbdFocus: isBoardFocused,
+                  onClick: function () {
+                    if (session.archived === true) { restoreArchived(session.id); return; }
+                    openSession(session.id);
+                    markSeen(session.id, session.at, true);
+                    schedulePersistSeen();
+                  },
+                  menuItems: buildSessionItems(session),
+                  menuOpen: Boolean(menu && menu.kind === 'session' && menu.id === session.id),
+                  menuX: menu ? menu.x : 0,
+                  menuY: menu ? menu.y : 0,
+                  onOpenMenu: function (event) { openMenuFor('session', session, event); },
+                  onMenuClose: closeMenu,
+                });
+              }));
+            }),
+          )
+        : emptyHint,
+      );
+    }
+
+    // 列表内容整体淡入：视图 / 布局 / 筛选 / 数量变化时靠 key 重挂载来重播（保持列表默认 key 格式不变）
+    var listKey = view === 'sessions' && sessionsLayout === 'board'
+      ? 'sessions:board|' + filter + '|' + topCount
+      : view + '|' + filter + '|' + (view === 'sessions' ? topCount : groupCount);
+
+    // 连续性 FLIP 动画（模式 d / h / 折叠展开）：测量 [data-flip-id] 新旧矩形并用 transform 平滑过渡
+    var usePanelIso = React.useLayoutEffect || React.useEffect;
+    var flipSig = view + '|' + sessionsLayout + '|' + filter + '|' + stateFilter + '|' + sortBy + '|' + searchQuery + '|' + selectedDay + '|' + showNoise + '|' + rows.length;
+    usePanelIso(function () {
+      var listEl = listRef.current;
+      if (!listEl || typeof listEl.querySelectorAll !== 'function') return;
+      var nodes = listEl.querySelectorAll('[data-flip-id]');
+      var prevMap = flipRectsRef.current || {};
+      var nextMap = {};
+      var isLayoutSwitch = sessionsLayout === 'board' || flipSig.indexOf('sessions:board') !== -1;
+      var dur = ahMotionDuration(isLayoutSwitch ? 280 : 240, false);
+      var entering = 0;
+      for (var fi = 0; fi < nodes.length && fi < 60; fi += 1) {
+        var el = nodes[fi];
+        var fid = el.getAttribute('data-flip-id');
+        if (!fid) continue;
+        var rect = ahRelRect(el, listEl);
+        if (!rect) continue;
+        nextMap[fid] = rect;
+        var old = prevMap[fid];
+        if (old) {
+          ahAnimateFlip(el, old, rect, dur, sortBy !== 'recent' ? 'ease-in-out' : AH_EASE_CONTINUOUS);
+        } else if (Object.keys(prevMap).length > 0 && ahCanAnimate(el)) {
+          if (ahPrefersReducedMotion()) {
+            try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: AH_REDUCED_FADE_MS, easing: 'ease-out' }); } catch (ignored) {}
+          } else {
+            var delay = Math.min(entering, 8) * 25;
+            entering += 1;
+            try {
+              el.animate([
+                { opacity: 0, transform: 'translate3d(0,6px,0)' },
+                { opacity: 0, offset: 0.45 },
+                { opacity: 1, transform: 'translate3d(0,0,0)' },
+              ], { duration: dur, delay: delay, easing: AH_EASE_CONTINUOUS });
+            } catch (ignored) {}
+          }
+        }
+      }
+      flipRectsRef.current = nextMap;
+    }, [flipSig]);
+
+    // 抽屉开关（摘要 / 热力图 / 批量栏）驱动列表整体 FLIP translateY，避免动画 height
+    usePanelIso(function () {
+      var listEl = listRef.current;
+      if (!listEl || typeof listEl.getBoundingClientRect !== 'function') return;
+      var nextTop = listEl.getBoundingClientRect().top;
+      var prevTop = listPrevTopRef.current;
+      if (typeof prevTop === 'number' && Math.abs(prevTop - nextTop) >= 2 && ahCanAnimate(listEl) && !ahPrefersReducedMotion()) {
+        ahCancelAnim(listEl);
+        try {
+          var anim = listEl.animate([
+            { transform: 'translate3d(0,' + (prevTop - nextTop).toFixed(1) + 'px,0)' },
+            { transform: 'translate3d(0,0,0)' },
+          ], { duration: ahMotionDuration(240, false), easing: AH_EASE_CONTINUOUS });
+          listEl.__ahAnim = anim;
+          anim.onfinish = anim.oncancel = function () { if (listEl.__ahAnim === anim) listEl.__ahAnim = null; };
+        } catch (ignored) {}
+      }
+      listPrevTopRef.current = nextTop;
+    }, [showStats, showHeatmap, heatmapDays, selectMode]);
+
+    // 共享键盘焦点游标（模式 g 变体）：全程绝对坐标插值（禁止动画到 0,0 导致跳回左上角），支持中途连按接管
+    var placeKbdCursor = function (cursor, rect) {
+      cursor.style.width = rect.width + 'px';
+      cursor.style.height = rect.height + 'px';
+      cursor.style.transformOrigin = 'top left';
+      cursor.style.transform = 'translate3d(' + rect.left.toFixed(1) + 'px,' + rect.top.toFixed(1) + 'px,0)';
+    };
+    usePanelIso(function () {
+      var listEl = listRef.current;
+      var cursor = kbdCursorRef.current;
+      if (!listEl || !cursor) return;
+      if (focusedIdx < 0 || !listEl.querySelector) {
+        ahCancelAnim(cursor);
+        cursor.style.opacity = '0';
+        kbdCursorPrevRef.current = null;
+        return;
+      }
+      var target = listEl.querySelector('[data-kbd-focus="true"]');
+      if (!target) {
+        ahCancelAnim(cursor);
+        cursor.style.opacity = '0';
+        return;
+      }
+      // 若上一帧游标仍在飞行，先读取当前真实视觉坐标实现连按无缝接管
+      var inFlight = cursor.__ahAnim ? ahRelRect(cursor, listEl) : null;
+      var prev = inFlight || kbdCursorPrevRef.current;
+      ahCancelAnim(cursor);
+      // 先滚入可视区再测最终坐标，避免游标与滚动位置错位跳变
+      try {
+        if (typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      } catch (ignored) {}
+      var rect = ahRelRect(target, listEl);
+      if (!rect) return;
+      if (!kbdCursorReady) setKbdCursorReady(true);
+      cursor.style.opacity = '1';
+      placeKbdCursor(cursor, rect);
+      if (prev && ahCanAnimate(cursor) && !ahPrefersReducedMotion()) {
+        var dx = prev.left - rect.left;
+        var dy = prev.top - rect.top;
+        var sx = prev.width / rect.width;
+        var sy = prev.height / rect.height;
+        if (Math.abs(dx) >= 0.75 || Math.abs(dy) >= 0.75 || Math.abs(sx - 1) >= 0.015 || Math.abs(sy - 1) >= 0.015) {
+          try {
+            var kAnim = cursor.animate([
+              { transform: 'translate3d(' + prev.left.toFixed(1) + 'px,' + prev.top.toFixed(1) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' },
+              { transform: 'translate3d(' + rect.left.toFixed(1) + 'px,' + rect.top.toFixed(1) + 'px,0) scale(1,1)' },
+            ], { duration: ahMotionDuration(165, true), easing: AH_EASE_CONTINUOUS });
+            cursor.__ahAnim = kAnim;
+            kAnim.onfinish = kAnim.oncancel = function () { if (cursor.__ahAnim === kAnim) cursor.__ahAnim = null; };
+          } catch (ignored) {}
+        }
+      }
+      kbdCursorPrevRef.current = rect;
+    }, [focusedIdx, sessionsLayout, flipSig]);
+
+    // 滚动时静默贴合焦点游标（避免横向看板/纵向列表滚动时框滞后漂移）
+    React.useEffect(function () {
+      var listEl = listRef.current;
+      if (!listEl || !listEl.addEventListener) return undefined;
+      var syncCursor = function () {
+        var cursor = kbdCursorRef.current;
+        if (!cursor || !listEl.querySelector || cursor.style.opacity === '0') return;
+        var target = listEl.querySelector('[data-kbd-focus="true"]');
+        if (!target) return;
+        var rect = ahRelRect(target, listEl);
+        if (!rect) return;
+        ahCancelAnim(cursor);
+        placeKbdCursor(cursor, rect);
+        kbdCursorPrevRef.current = rect;
+      };
+      listEl.addEventListener('scroll', syncCursor, { passive: true });
+      return function () { listEl.removeEventListener('scroll', syncCursor); };
+    }, []);
 
     var list = React.createElement('div', {
       key: 'list',
@@ -7358,8 +9937,10 @@ function build(require) {
       React.createElement('div', {
         ref: listRef,
         className: 'ah-list',
+        'data-has-cursor': kbdCursorReady && focusedIdx >= 0 ? '1' : undefined,
         style: {
           // 块级流：卡片保持自身高度，数量多时滚动而不是被 flex 压扁
+          position: 'relative',
           display: 'block',
           // 上下留出光晕的呼吸空间：overflow 容器会裁掉卡片外发光，
           // 首尾卡片贴着边缘时动效就看不全了
@@ -7369,8 +9950,9 @@ function build(require) {
           overscrollBehavior: 'contain',
         },
       },
+        React.createElement('span', { key: 'kbd-cursor', ref: kbdCursorRef, className: 'ah-kbd-cursor', 'aria-hidden': 'true', style: { opacity: 0 } }),
         React.createElement('div', { key: listKey, className: AH.listInner },
-          cards.length > 0 ? cards : emptyHint),
+          boardNode !== null ? boardNode : (cards.length > 0 ? cards : emptyHint)),
       ),
       // 上下边缘的柔和遮罩：让滚动内容"淡出"到面板底色，而不是被硬切
       canScroll ? React.createElement('span', { key: 'maskTop', 'aria-hidden': 'true', className: AH.listMaskTop }) : null,
@@ -7384,6 +9966,8 @@ function build(require) {
         key: 'more',
         style: { padding: '2px ' + UI.padX + 'px 10px', fontSize: '0.76em', color: UI.textTertiary },
       }, tt('panel.moreGroups', { count: model.groups.length - groupCount }));
+    } else if (view === 'sessions') {
+      footer = React.createElement('div', { key: 'kbd', className: 'ah-kbd-hint' }, tt('panel.kbdHint'));
     }
 
     // 对话框与提示常驻渲染，open=false 时组件自己返回 null（状态集中在面板，便于键盘/测试）
@@ -7394,7 +9978,8 @@ function build(require) {
       error: dialog ? dialog.error : undefined,
       stop: Boolean(dialog && dialog.stop === true),
       activity: dialog && Array.isArray(dialog.activity) ? dialog.activity : [],
-      onCancel: function () { setDialog(null); },
+      anchorRect: dialogAnchorRef.current,
+      onCancel: function () { setDialog(null); restoreDialogFocus(); },
       onConfirm: confirmArchive,
     });
     var renameNode = React.createElement(RenameDialog, {
@@ -7402,32 +9987,24 @@ function build(require) {
       value: renameDraft,
       pending: Boolean(dialog && dialog.pending),
       error: dialog ? dialog.error : undefined,
+      anchorRect: dialogAnchorRef.current,
       onChange: setRenameDraft,
-      onCancel: function () { setDialog(null); },
+      onCancel: function () { setDialog(null); restoreDialogFocus(); },
       onSave: submitRename,
     });
     var toastNode = React.createElement(PanelToast, { open: Boolean(toast), toast: toast });
 
-    var bgConfig = cfg.bgEnabled === false ? null : parseEmbedConfig(cfg.bgEmbed);
-    var bgNode = cfg.bgEnabled === false ? null : React.createElement('div', {
-      key: 'threads',
-      className: 'ah-threads-bg',
-      'aria-hidden': 'true',
-      style: { opacity: cfg.bgOpacity == null ? 1 : cfg.bgOpacity },
-    }, bgConfig ? React.createElement(ThreadsBackground, { config: bgConfig }) : null);
-    var scrimNode = React.createElement('div', {
-      key: 'scrim',
-      className: 'ah-scrim',
-      'aria-hidden': 'true',
-      style: {
-        backgroundColor: hexToRgba(cfg.scrimColor, cfg.scrimOpacity),
-        WebkitBackdropFilter: 'blur(' + Number(cfg.scrimBlur || 0) + 'px)',
-        backdropFilter: 'blur(' + Number(cfg.scrimBlur || 0) + 'px)',
-      },
-    });
+    var themeVars = resolveThemeVars(cfg.themePreset, cfg.themeTokens);
+    var shellStyle = { display: 'flex', flexDirection: 'column', paddingBottom: 16 };
+    for (var tvk in themeVars) {
+      if (tvk !== 'isCustom' && Object.prototype.hasOwnProperty.call(themeVars, tvk)) {
+        shellStyle[tvk] = themeVars[tvk];
+      }
+    }
     var settingsNode = React.createElement(SettingsDialog, {
       open: Boolean(cfg.open),
       value: cfg,
+      anchorRect: dialogAnchorRef.current,
       onChange: function (next) { setCfg(next); },
       onCancel: closeSettings,
       onSave: saveSettings,
@@ -7437,12 +10014,10 @@ function build(require) {
 
     return React.createElement('div', {
       className: AH.shell,
-      style: {
-        display: 'flex', flexDirection: 'column', paddingBottom: 16,
-        '--ah-card-gap': (Number(cfg.cardGap == null ? 12 : cfg.cardGap)) + 'px',
-        '--ah-card-radius': (Number(cfg.cardRadius == null ? 12 : cfg.cardRadius)) + 'px',
-      },
-    }, [bgNode, scrimNode, toolbar, batchBar, list, footer, archiveNode, renameNode, settingsNode, toastNode]);
+      'data-ah-theme': cfg.themePreset || 'system',
+      'data-ah-theme-custom': themeVars.isCustom ? '1' : undefined,
+      style: shellStyle,
+    }, [toolbar, list, footer, archiveNode, renameNode, settingsNode, toastNode]);
   }
 
   function SessionRowHeat(props) {
@@ -7505,6 +10080,81 @@ function build(require) {
     var sessionId = props && props.sessionId;
     if (!sessionId) return null;
     useMinuteTick();
+    // 运行时定位宿主悬浮卡外框（不依赖 CSS Module hash 或令牌名），强制白底深字并在卸载时清理。
+    var hoverRootRef = React.useRef ? React.useRef(null) : { current: null };
+    var useHoverEffect = React.useLayoutEffect || React.useEffect;
+    useHoverEffect(function () {
+      var root = hoverRootRef.current;
+      if (!root || typeof window === 'undefined' || typeof window.getComputedStyle !== 'function') return undefined;
+      var taggedBgs = [];
+      var taggedInks = [];
+      var cardHost = null;
+      try {
+        var node = root.parentElement;
+        var steps = 0;
+        while (node && steps < 8 && node !== document.body && node !== document.documentElement) {
+          var tag = String(node.tagName || '').toLowerCase();
+          if (tag === 'html' || tag === 'body' || tag === 'main') break;
+          if (node.getAttribute && node.getAttribute('data-row-key')) break;
+          var rect = typeof node.getBoundingClientRect === 'function' ? node.getBoundingClientRect() : null;
+          // 仅限定在悬浮卡尺寸以内，避免误改侧栏或主画布
+          if (rect && (rect.width > 480 || rect.height > 720)) break;
+          var cs = window.getComputedStyle(node);
+          var bgStr = String((cs && cs.backgroundColor) || '').trim();
+          var bg = glassParseColor(bgStr);
+          var beforeBg = null;
+          try {
+            var bcs = window.getComputedStyle(node, '::before');
+            if (bcs && bcs.content && bcs.content !== 'none') beforeBg = glassParseColor(bcs.backgroundColor);
+          } catch (ignored) {}
+          var isOpaqueStr = bgStr !== '' && bgStr !== 'transparent' && bgStr !== 'rgba(0, 0, 0, 0)';
+          var hasBg = Boolean((bg && bg.a > 0.08) || (!bg && isOpaqueStr) || (beforeBg && beforeBg.a > 0.08));
+          if (hasBg) {
+            node.setAttribute('data-ah-hovercard-bg', '1');
+            taggedBgs.push(node);
+            cardHost = node;
+          }
+          node = node.parentElement;
+          steps += 1;
+        }
+        if (cardHost) {
+          cardHost.setAttribute('data-ah-hovercard', '1');
+          if (typeof cardHost.querySelectorAll === 'function') {
+            var els = cardHost.querySelectorAll('*');
+            for (var k = 0; k < els.length; k += 1) {
+              var el = els[k];
+              if (el === root || (root.contains && root.contains(el))) continue;
+              var etag = String(el.tagName || '').toLowerCase();
+              if (etag === 'svg' || etag === 'path' || etag === 'circle' || etag === 'rect') continue;
+              var hasText = false;
+              var nodes = el.childNodes || [];
+              for (var c = 0; c < nodes.length; c += 1) {
+                if (nodes[c].nodeType === 3 && String(nodes[c].nodeValue || '').trim() !== '') {
+                  hasText = true;
+                  break;
+                }
+              }
+              if (!hasText) continue;
+              var ecs = window.getComputedStyle(el);
+              var col = glassParseColor(ecs && ecs.color);
+              if (!col || col.a <= 0.1) continue;
+              var luma = glassRelLuma(col);
+              if (luma > 0.45) {
+                el.setAttribute('data-ah-hover-ink', luma > 0.78 ? 'primary' : 'secondary');
+                taggedInks.push(el);
+              }
+            }
+          }
+        }
+      } catch (ignored) { /* 不影响悬停卡渲染 */ }
+      return function () {
+        try {
+          if (cardHost) cardHost.removeAttribute('data-ah-hovercard');
+          for (var i = 0; i < taggedBgs.length; i += 1) taggedBgs[i].removeAttribute('data-ah-hovercard-bg');
+          for (var j = 0; j < taggedInks.length; j += 1) taggedInks[j].removeAttribute('data-ah-hover-ink');
+        } catch (ignored) {}
+      };
+    }, [sessionId]);
     var useSessions = props && props.useSessions;
     var useWorkspaces = props && props.useWorkspaces;
     var summary = useSessions
@@ -7602,6 +10252,8 @@ function build(require) {
     if (typeof facts.tokens === 'number') cells.push([tt('field.tokens'), tt('fact.tokens', { n: compactNumber(facts.tokens) })]);
     if (facts.cacheRate !== undefined && facts.cacheRate !== '') cells.push([tt('field.cache'), tt('fact.cache', { n: facts.cacheRate })]);
     if (typeof facts.contextPct === 'number') cells.push([tt('field.context'), tt('fact.context', { n: facts.contextPct })]);
+    var hoverCost = estimateCostOf(facts.tokenParts);
+    if (hoverCost !== null && hoverCost > 0) cells.push([tt('panel.statsCost'), tt('panel.costLabel', { cost: formatCost(hoverCost) })]);
 
     var grid = cells.length > 0
       ? React.createElement('div', {
@@ -7655,6 +10307,7 @@ function build(require) {
     }, tt('hover.lastActive', { time: relativeOf(at, now) }));
 
     return React.createElement('div', {
+      ref: hoverRootRef,
       className: 'ah-hover-content',
       style: {
         display: 'flex', flexDirection: 'column', fontSize: '0.84em',
